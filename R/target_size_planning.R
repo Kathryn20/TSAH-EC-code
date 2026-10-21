@@ -18,6 +18,11 @@ check_probability <- function(value, name, closed = FALSE) {
 }
 
 beta_binomial_mass <- function(m, a, b) {
+  check_count(m, "m")
+  if (!is.numeric(a) || length(a) != 1L || !is.numeric(b) || length(b) != 1L) {
+    stop("a and b must each be a single positive finite beta shape parameter.")
+  }
+  check_prior(c(a, b), "beta shapes")
   s <- 0:m
   mass <- exp(lchoose(m, s) + lbeta(a + s, b + m - s) - lbeta(a, b))
   if (any(!is.finite(mass)) || abs(sum(mass) - 1) > 1e-9) {
@@ -30,24 +35,33 @@ beta_binomial_mass <- function(m, a, b) {
 # uses integer a_E when available; otherwise use adaptive integration.
 # a_C and b_C may be noninteger, including 0.45 and 0.55.
 posterior_superiority <- function(a_E, b_E, a_C, b_C) {
-  if (any(!is.finite(c(b_E, a_C, b_C))) ||
+  if (!is.numeric(b_E) || !is.numeric(a_C) || !is.numeric(b_C) ||
+      any(!is.finite(c(b_E, a_C, b_C))) ||
       any(c(b_E, a_C, b_C) <= 0) || length(b_E) != 1L ||
       length(a_C) != length(b_C) || length(a_C) == 0L) {
     stop("Invalid beta posterior parameters.")
   }
-  if (length(a_E) != 1L || !is.finite(a_E) || a_E <= 0) stop("Invalid a_E.")
-  if (a_E != floor(a_E)) {
-    return(vapply(seq_along(a_C), function(j) {
-      integrate(function(z) dbeta(z, a_E, b_E) * pbeta(z, a_C[j], b_C[j]),
-                0, 1, rel.tol = 1e-10, abs.tol = 1e-12,
-                subdivisions = 1000L)$value
-    }, numeric(1)))
+  if (!is.numeric(a_E) || length(a_E) != 1L || !is.finite(a_E) || a_E <= 0) {
+    stop("Invalid a_E.")
   }
-  i <- 0:(a_E - 1)
-  log_terms <- lbeta(outer(a_C, i, "+"), b_E + b_C) - lbeta(a_C, b_C)
-  log_terms <- sweep(log_terms, 2, log(b_E + i) + lbeta(1 + i, b_E), "-")
-  row_max <- apply(log_terms, 1, max)
-  probability <- exp(row_max + log(rowSums(exp(log_terms - row_max))))
+  if (a_E != floor(a_E)) {
+    probability <- vapply(seq_along(a_C), function(j) {
+      integrated <- integrate(function(z) dbeta(z, a_E, b_E) * pbeta(z, a_C[j], b_C[j]),
+                0, 1, rel.tol = 1e-10, abs.tol = 1e-12,
+                subdivisions = 1000L)
+      if (!identical(integrated$message, "OK") ||
+          !is.finite(integrated$abs.error) || integrated$abs.error < 0) {
+        stop("PoP numerical integration did not complete successfully.")
+      }
+      integrated$value
+    }, numeric(1))
+  } else {
+    i <- 0:(a_E - 1)
+    log_terms <- lbeta(outer(a_C, i, "+"), b_E + b_C) - lbeta(a_C, b_C)
+    log_terms <- sweep(log_terms, 2, log(b_E + i) + lbeta(1 + i, b_E), "-")
+    row_max <- apply(log_terms, 1, max)
+    probability <- exp(row_max + log(rowSums(exp(log_terms - row_max))))
+  }
   if (any(!is.finite(probability)) || any(probability < 0) ||
       any(probability > 1 + 1e-9)) stop("PoP calculation failed.")
   pmin(probability, 1)
