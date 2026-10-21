@@ -1,5 +1,5 @@
+source("R/planning_helpers.R")
 source("R/target_size_planning.R")
-source("R/section4_calibration.R")
 
 # Noninteger beta shapes: symmetry and complementary-event identities.
 stopifnot(abs(posterior_superiority(.6, .4, .6, .4) - .5) < 1e-8)
