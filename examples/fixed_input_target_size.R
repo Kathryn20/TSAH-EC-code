@@ -1,6 +1,6 @@
 # Run from the repository root: Rscript examples/fixed_input_target_size.R
 # Working thresholds only: this example is NOT a calibrated design.
-source("R/target_size_planning.R")
+source("R/planning_helpers.R")
 
 result <- select_target_size(
   n_S = 49, x = 30,
@@ -28,7 +28,7 @@ capture.output({
         if (length(eligible)) min(eligible) else "none within 1:150", "\n")
   }
   cat("\nSource checksums:\n")
-  print(tools::md5sum(c("R/target_size_planning.R", "examples/fixed_input_target_size.R")))
+  print(tools::md5sum(c("R/planning_helpers.R", "examples/fixed_input_target_size.R")))
   print(sessionInfo())
 }, file = "results/target_size_example/summary.txt")
 cat(readLines("results/target_size_example/summary.txt"), sep = "\n")
