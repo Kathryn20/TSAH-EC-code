@@ -30,7 +30,9 @@ The fixed input is `n_S = 49`, `x = 30`. Working thresholds are `eta = 0.95`, `t
 
 Files:
 
-- `R/target_size_planning.R`: beta-binomial predictive masses, posterior superiority probabilities, PreP, and target selection. The finite beta-function sum assumes the experimental prior is Beta(1,1).
+- `R/target_size_planning.R`: beta-binomial predictive masses, PoP, PreP, configurable experimental/control priors, and target selection with optional prespecified expansion. Integer experimental posterior shapes use a finite beta-function sum; noninteger shapes use adaptive integration.
+- `R/section4_calibration.R`: all-continuation-path target mapping and Section 4.2 probability aggregation from supplied full-Stage-2 q0/q1 values. Missing q values return pending calibration, not a calibrated M.
+- `docs/section4_review.md`: manuscript-to-code correspondence and remaining calibration dependencies.
 - `examples/fixed_input_target_size.R`: runnable example and alternative working-threshold summaries.
 - `tests/validate_target_size_planning.R`: independent numerical integration checks and input/threshold checks.
 - `results/target_size_example/`: candidate-level PreP and run summary with configuration, source checksums, and R session information.
@@ -58,4 +60,4 @@ On the current Mac, use `/opt/homebrew/bin/Rscript` explicitly: the older `/usr/
 
 At working `theta_U = 0.55`, the smallest qualifying candidate is **M = 71**. Every candidate from 1 through 70 fails the threshold. At alternative working `theta_U = 0.50`, the smallest qualifying candidate is 21; at `theta_U = 0.60`, there is no qualifying candidate within 1:150 and `M = 0` records this status, not a proposed enrollment size. The earlier 80:150 search returned the lower bound 80 at theta_U = 0.55 because it excluded smaller candidates. Numerical failures raise errors and are not treated as zero PreP. Candidate-level PreP need not be monotone.
 
-This component accepts a supplied Stage 1 count. It does not yet implement the Stage 1 gate, complete-design calibration, EC planning, Stage 2 conduct, or final ATE inference. The R implementation passed independent adaptive-integration checks; the displayed values also agree with a separate Python quadrature calculation to the shown precision.
+The single-count example accepts a supplied Stage 1 count. Section 4.2 target maps and aggregation equations are implemented separately, but complete-design probability estimation and validated design selection remain pending. Stage 1 trial generation, EC planning, Stage 2 conduct, and final ATE inference are not implemented here. The R implementation passed independent adaptive-integration checks; the displayed values also agree with a separate Python quadrature calculation to the shown precision.
