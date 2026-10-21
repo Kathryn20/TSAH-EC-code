@@ -37,3 +37,35 @@ stopifnot(inherits(try(predictive_probability(49, 50, 80, c(.45, .55), .95),
 p <- predictive_probability(49, 30, 3, c(.45, .55), .95)
 stopifnot(select_target_size(49, 30, c(.45, .55), .95, p, 3)$M == 3)
 cat("Independent planning probability checks passed.\n")
+
+# Helpers may also be called directly: reject invalid counts and shapes.
+invalid_calls <- list(
+  quote(beta_binomial_mass(-1, 1, 1)),
+  quote(beta_binomial_mass(1.5, 1, 1)),
+  quote(beta_binomial_mass(NA_real_, 1, 1)),
+  quote(beta_binomial_mass(3, 0, 1)),
+  quote(beta_binomial_mass(3, Inf, 1)),
+  quote(beta_binomial_mass(3, c(1, 2), 1)),
+  quote(beta_binomial_mass(3, "1", 1)),
+  quote(posterior_superiority(.6, .4, "1", 1)),
+  quote(posterior_superiority(.6, .4, numeric(0), numeric(0)))
+)
+for (call in invalid_calls) {
+  stopifnot(inherits(try(eval(call), silent = TRUE), "try-error"))
+}
+stopifnot(identical(beta_binomial_mass(0, 1, 1), 1))
+
+# Verify nonfinite/out-of-range integration output cannot escape checks.
+# Override integration only in an isolated copy, without altering the real
+# numerical calculation or the global environment.
+for (bad_value in c(NaN, Inf, -.01, 1.01)) {
+  isolated <- new.env(parent = environment(posterior_superiority))
+  isolated$integrate <- local({
+    value <- bad_value
+    function(...) list(value = value, message = "OK", abs.error = 0)
+  })
+  f <- posterior_superiority
+  environment(f) <- isolated
+  stopifnot(inherits(try(f(.6, .4, .45, .55), silent = TRUE), "try-error"))
+}
+cat("Direct-input and integration-output checks passed.\n")
