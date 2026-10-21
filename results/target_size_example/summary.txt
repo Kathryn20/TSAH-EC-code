@@ -84,7 +84,7 @@ theta_U = 0.6 : none within 1:150
 
 Source checksums:
           R/target_size_planning.R examples/fixed_input_target_size.R 
-"8d878526f5d7074e875f7c907e8a6a08" "e563ee7730ca986369a714277d0b13fe" 
+"18efe2fbdf1205dae3b29d040d3b54c7" "e563ee7730ca986369a714277d0b13fe" 
 R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin27.0.0
 Running under: macOS Golden Gate 27.0.1
