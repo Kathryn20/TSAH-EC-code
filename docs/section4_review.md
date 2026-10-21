@@ -54,8 +54,8 @@ or independent complete-design validation is fabricated here.
 
 ## Run and review
 
-From the repository root, source `R/target_size_planning.R` before
-`R/section4_calibration.R`. Run:
+From the repository root, source `R/planning_helpers.R` before
+`R/target_size_planning.R`. Run:
 
 ```sh
 /opt/homebrew/bin/Rscript tests/validate_target_size_planning.R
