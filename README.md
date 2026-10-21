@@ -21,3 +21,36 @@ Module 2 occurs after the Stage 1 lock and before Stage 2 enrollment. The observ
 Stage 2 begins under the initial allocation plan. At the prespecified enrollment fraction $\kappa$, an outcome-blind reassessment uses baseline data from accrued experimental (E) and CC patients to lock the unique EC set and determine whether a one-way capped CC top-up is needed. Enrollment continues to $n_E=M$ and $n_{CC}=n_{CC}^{\mathrm{final}}$, followed by follow-up and database lock.
 
 After database lock, the final analysis combines randomized CCs with locked ECs reweighted toward the complete Stage 2 randomized population to estimate the primary average treatment effect (ATE) risk difference. If no ECs were locked or EC use is ruled out under the prespecified criteria, the analysis uses randomized CCs alone.
+
+## Exploratory R example: Stage 2 target-size planning
+
+This example implements the planning probabilities in manuscript Section 4.1 and Supplement S1, with the user-selected control prior changed to **Beta(0.45, 0.55)**. Its mean is 0.45 and its concentration is **k = 1**; it is a broad, U-shaped prior, not a prior concentrated near 0.45. The experimental prior remains Beta(1,1).
+
+The fixed input is `n_S = 49`, `x = 30`. Working thresholds are `eta = 0.95`, `theta_U = 0.60`, and `theta_L = 0.10`; every integer candidate from 80 through 150 is evaluated, with no grid expansion. These settings have not undergone complete-design calibration and do not establish error control or power.
+
+Files:
+
+- `R/target_size_planning.R`: beta-binomial predictive masses, posterior superiority probabilities, PreP, and target selection. The finite beta-function sum assumes the experimental prior is Beta(1,1).
+- `examples/fixed_input_target_size.R`: runnable example and alternative working-threshold summaries.
+- `tests/validate_target_size_planning.R`: independent numerical integration checks and input/threshold checks.
+- `results/target_size_example/`: candidate-level PreP and run summary with configuration, source checksums, and R session information.
+
+Run from the repository root using base R; no extra R packages are needed:
+
+```sh
+Rscript tests/validate_target_size_planning.R
+Rscript examples/fixed_input_target_size.R
+```
+
+On the current Mac, use `/opt/homebrew/bin/Rscript` explicitly: the older `/usr/local/bin/Rscript` is incompatible with this machine and shadows the native Homebrew installation.
+
+| Candidate m | PreP (eta = 0.95) |
+|---:|---:|
+| 80 | 0.5539032 |
+| 100 | 0.5606521 |
+| 120 | 0.5658150 |
+| 150 | 0.5713238 |
+
+At working `theta_U = 0.60`, there is **no qualifying candidate within 80:150**; the returned `M = 0` records this status, not a proposed enrollment size. At alternative working `theta_U = 0.50` or `0.55`, the smallest eligible grid value is 80. This is the search lower bound, not proof that smaller sizes are insufficient. Numerical failures raise errors and are not treated as zero PreP. Candidate-level PreP need not be monotone.
+
+This component accepts a supplied Stage 1 count. It does not yet implement the Stage 1 gate, complete-design calibration, EC planning, Stage 2 conduct, or final ATE inference. The R implementation passed independent adaptive-integration checks; the displayed values also agree with a separate Python quadrature calculation to the shown precision.
