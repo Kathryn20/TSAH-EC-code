@@ -1,9 +1,9 @@
 Exploratory fixed-input planning; no design calibration performed.
 $M
-[1] 0
+[1] 71
 
 $status
-[1] "target_size_infeasible_within_grid"
+[1] "selected"
 
 $config
 $config$n_S
@@ -25,13 +25,18 @@ $config$theta_L
 [1] 0.1
 
 $config$theta_U
-[1] 0.6
+[1] 0.55
 
 $config$candidates
- [1]  80  81  82  83  84  85  86  87  88  89  90  91  92  93  94  95  96  97  98
-[20]  99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117
-[39] 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136
-[58] 137 138 139 140 141 142 143 144 145 146 147 148 149 150
+  [1]   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18
+ [19]  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36
+ [37]  37  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53  54
+ [55]  55  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72
+ [73]  73  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90
+ [91]  91  92  93  94  95  96  97  98  99 100 101 102 103 104 105 106 107 108
+[109] 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126
+[127] 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144
+[145] 145 146 147 148 149 150
 
 $config$expansion
 [1] FALSE
@@ -40,19 +45,32 @@ $config$expansion
 
 PreP at selected candidate sizes:
    m      PreP
+   1 0.0000000
+  10 0.4607847
+  20 0.4987505
+  40 0.5294207
+  60 0.5451554
   80 0.5539032
  100 0.5606521
  120 0.5658150
  150 0.5713238
 
+First qualifying candidate and its immediate neighbors:
+  m      PreP
+ 69 0.5492414
+ 70 0.5495800
+ 71 0.5502377
+ 72 0.5507332
+ 73 0.5514667
+
 Smallest eligible size under alternative WORKING theta_U values:
-theta_U = 0.5 : 80 
-theta_U = 0.55 : 80 
-theta_U = 0.6 : none within 80:150 
+theta_U = 0.5 : 21 
+theta_U = 0.55 : 71 
+theta_U = 0.6 : none within 1:150 
 
 Source checksums:
           R/target_size_planning.R examples/fixed_input_target_size.R 
-"f266f7ff984a7bcb633ffb98cb0a2477" "cb09a44161b72355145b5c3d71f60b4b" 
+"f266f7ff984a7bcb633ffb98cb0a2477" "e563ee7730ca986369a714277d0b13fe" 
 R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin27.0.0
 Running under: macOS Golden Gate 27.0.1
