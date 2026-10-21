@@ -5,8 +5,8 @@ source("R/target_size_planning.R")
 result <- select_target_size(
   n_S = 49, x = 30,
   control_prior = c(0.45, 0.55), # Beta shapes; mean 0.45, strength k = 1.
-  eta = 0.95, theta_U = 0.60, theta_L = 0.10,
-  candidates = 80:150
+  eta = 0.95, theta_U = 0.55, theta_L = 0.10,
+  candidates = 1:150
 )
 
 dir.create("results/target_size_example", recursive = TRUE, showWarnings = FALSE)
@@ -15,12 +15,17 @@ capture.output({
   cat("Exploratory fixed-input planning; no design calibration performed.\n")
   print(result[c("M", "status", "config")])
   cat("\nPreP at selected candidate sizes:\n")
-  print(subset(result$grid, m %in% c(80, 100, 120, 150)), row.names = FALSE)
+  print(subset(result$grid, m %in% c(1, 10, 20, 40, 60, 80, 100, 120, 150)), row.names = FALSE)
+  if (result$M > 0) {
+    cat("\nFirst qualifying candidate and its immediate neighbors:\n")
+    print(subset(result$grid, abs(m - result$M) <= 2), row.names = FALSE)
+    stopifnot(all(result$grid$PreP[result$grid$m < result$M] < result$config$theta_U))
+  }
   cat("\nSmallest eligible size under alternative WORKING theta_U values:\n")
   for (threshold in c(0.50, 0.55, 0.60)) {
     eligible <- result$grid$m[result$grid$PreP >= threshold]
     cat("theta_U =", threshold, ":",
-        if (length(eligible)) min(eligible) else "none within 80:150", "\n")
+        if (length(eligible)) min(eligible) else "none within 1:150", "\n")
   }
   cat("\nSource checksums:\n")
   print(tools::md5sum(c("R/target_size_planning.R", "examples/fixed_input_target_size.R")))
