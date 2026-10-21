@@ -1,0 +1,74 @@
+Exploratory fixed-input planning; no design calibration performed.
+$M
+[1] 0
+
+$status
+[1] "target_size_infeasible_within_grid"
+
+$config
+$config$n_S
+[1] 49
+
+$config$x
+[1] 30
+
+$config$experimental_prior
+[1] 1 1
+
+$config$control_prior
+[1] 0.45 0.55
+
+$config$eta
+[1] 0.95
+
+$config$theta_L
+[1] 0.1
+
+$config$theta_U
+[1] 0.6
+
+$config$candidates
+ [1]  80  81  82  83  84  85  86  87  88  89  90  91  92  93  94  95  96  97  98
+[20]  99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117
+[39] 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136
+[58] 137 138 139 140 141 142 143 144 145 146 147 148 149 150
+
+$config$expansion
+[1] FALSE
+
+
+
+PreP at selected candidate sizes:
+   m      PreP
+  80 0.5539032
+ 100 0.5606521
+ 120 0.5658150
+ 150 0.5713238
+
+Smallest eligible size under alternative WORKING theta_U values:
+theta_U = 0.5 : 80 
+theta_U = 0.55 : 80 
+theta_U = 0.6 : none within 80:150 
+
+Source checksums:
+          R/target_size_planning.R examples/fixed_input_target_size.R 
+"f266f7ff984a7bcb633ffb98cb0a2477" "cb09a44161b72355145b5c3d71f60b4b" 
+R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin27.0.0
+Running under: macOS Golden Gate 27.0.1
+
+Matrix products: default
+BLAS:   /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib 
+LAPACK: /opt/homebrew/Cellar/r/4.6.1_1/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/Chicago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.1 tools_4.6.1   
