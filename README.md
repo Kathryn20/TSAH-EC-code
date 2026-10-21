@@ -30,8 +30,8 @@ The fixed input is `n_S = 49`, `x = 30`. Working thresholds are `eta = 0.95`, `t
 
 Files:
 
-- `R/target_size_planning.R`: beta-binomial predictive masses, PoP, PreP, configurable experimental/control priors, and target selection with optional prespecified expansion. Integer experimental posterior shapes use a finite beta-function sum; noninteger shapes use adaptive integration.
-- `R/section4_calibration.R`: all-continuation-path target mapping and Section 4.2 probability aggregation from supplied full-Stage-2 q0/q1 values. Missing q values return pending calibration, not a calibrated M.
+- `R/planning_helpers.R`: beta-binomial predictive masses, PoP, PreP, configurable experimental/control priors, and target selection with optional prespecified expansion. Integer experimental posterior shapes use a finite beta-function sum; noninteger shapes use adaptive integration.
+- `R/target_size_planning.R`: all-continuation-path target mapping and Section 4.2 probability aggregation from supplied full-Stage-2 q0/q1 values. Missing q values return pending calibration, not a calibrated M.
 - `docs/section4_review.md`: manuscript-to-code correspondence and remaining calibration dependencies.
 - `examples/fixed_input_target_size.R`: runnable example and alternative working-threshold summaries.
 - `tests/validate_target_size_planning.R`: independent numerical integration checks and input/threshold checks.
