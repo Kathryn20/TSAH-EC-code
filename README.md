@@ -26,7 +26,7 @@ After database lock, the final analysis combines randomized CCs with locked ECs 
 
 This example implements the planning probabilities in manuscript Section 4.1 and Supplement S1, with the user-selected control prior changed to **Beta(0.45, 0.55)**. Its mean is 0.45 and its concentration is **k = 1**; it is a broad, U-shaped prior, not a prior concentrated near 0.45. The experimental prior remains Beta(1,1).
 
-The fixed input is `n_S = 49`, `x = 30`. Working thresholds are `eta = 0.95`, `theta_U = 0.60`, and `theta_L = 0.10`; every integer candidate from 80 through 150 is evaluated, with no grid expansion. These settings have not undergone complete-design calibration and do not establish error control or power.
+The fixed input is `n_S = 49`, `x = 30`. Working thresholds are `eta = 0.95`, `theta_U = 0.55`, and `theta_L = 0.10`; every integer candidate from 1 through 150 is evaluated, with no grid expansion. These settings have not undergone complete-design calibration and do not establish error control or power.
 
 Files:
 
@@ -46,11 +46,16 @@ On the current Mac, use `/opt/homebrew/bin/Rscript` explicitly: the older `/usr/
 
 | Candidate m | PreP (eta = 0.95) |
 |---:|---:|
+| 20 | 0.4987505 |
+| 40 | 0.5294207 |
+| 60 | 0.5451554 |
+| 70 | 0.5495800 |
+| 71 | 0.5502377 |
 | 80 | 0.5539032 |
 | 100 | 0.5606521 |
 | 120 | 0.5658150 |
 | 150 | 0.5713238 |
 
-At working `theta_U = 0.60`, there is **no qualifying candidate within 80:150**; the returned `M = 0` records this status, not a proposed enrollment size. At alternative working `theta_U = 0.50` or `0.55`, the smallest eligible grid value is 80. This is the search lower bound, not proof that smaller sizes are insufficient. Numerical failures raise errors and are not treated as zero PreP. Candidate-level PreP need not be monotone.
+At working `theta_U = 0.55`, the smallest qualifying candidate is **M = 71**. Every candidate from 1 through 70 fails the threshold. At alternative working `theta_U = 0.50`, the smallest qualifying candidate is 21; at `theta_U = 0.60`, there is no qualifying candidate within 1:150 and `M = 0` records this status, not a proposed enrollment size. The earlier 80:150 search returned the lower bound 80 at theta_U = 0.55 because it excluded smaller candidates. Numerical failures raise errors and are not treated as zero PreP. Candidate-level PreP need not be monotone.
 
 This component accepts a supplied Stage 1 count. It does not yet implement the Stage 1 gate, complete-design calibration, EC planning, Stage 2 conduct, or final ATE inference. The R implementation passed independent adaptive-integration checks; the displayed values also agree with a separate Python quadrature calculation to the shown precision.
