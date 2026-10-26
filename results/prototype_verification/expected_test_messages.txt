@@ -1,0 +1,2 @@
+Execution stopped; same-seed recovery snapshot: /private/var/folders/jw/tmw996hd0r59x6f2j7cg53gr0000gn/T/RtmpRABVh0/prototype_failure_test_11f6f4176e437/seed_20261026_20261026T145308.546_73583.rds
+
