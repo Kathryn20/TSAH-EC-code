@@ -22,7 +22,64 @@ Stage 2 begins under the initial allocation plan. At the prespecified enrollment
 
 After database lock, the final analysis combines randomized CCs with locked ECs reweighted toward the complete Stage 2 randomized population to estimate the primary average treatment effect (ATE) risk difference. If no ECs were locked or EC use is ruled out under the prespecified criteria, the analysis uses randomized CCs alone.
 
-## Exploratory R example: Stage 2 target-size planning
+## Fixed-input EC-to-ATE prototype
+
+The **current fixed-input EC-to-ATE prototype** is documented in
+[`docs/PROTOTYPE_FUNCTION_GUIDE_ZH.md`](docs/PROTOTYPE_FUNCTION_GUIDE_ZH.md) and
+[`docs/FIXED_INPUT_PROTOTYPE_SPEC.md`](docs/FIXED_INPUT_PROTOTYPE_SPEC.md).
+It uses `n_S=49, x=30, M=52`, manuscript commit `254281e`, and one synthetic
+reference-alternative trial. It implements baseline-only EC forecasting,
+initial CC planning, concealed quota randomization, the first simultaneous
+checkpoint, EC screening/review/lock, capped CC top-up, final source weighting,
+hybrid ATE and stratified-bootstrap inference, with deterministic fallback.
+
+Run from the repository root with the native R installation:
+
+```sh
+/opt/homebrew/bin/Rscript scripts/install_prototype_dependencies.R
+/opt/homebrew/bin/Rscript tests/run_prototype_tests.R
+/opt/homebrew/bin/Rscript examples/fixed_input_replicate.R
+```
+
+Dependencies are installed in the ignored, project-local `.prototype-lib/`.
+The estimator uses ordinary logistic regression first, explicit separation
+detection, and one Firth mean-bias-reduction retry (`brglm2`, `AS_mean`).
+See the [package authors' documentation](https://search.r-project.org/CRAN/refmans/brglm2/help/brglm_fit.html).
+Unit tests use base R, so `testthat` is not required.
+
+The debug controls are `B=50`, `B_boot=100`; these are **not production budgets**.
+At `alpha_star=.05`, the manuscript's reported two-sided interval is nominally
+90%. The audit packet in `results/fixed_input_prototype/seed_20261026/` includes
+all input baselines, allocations and lock IDs, outcomes generated after lock,
+fit/retry/fallback events, bootstrap estimates and indices, named RNG streams,
+source checksums, package/session metadata, and stage timings. Existing output
+directories are protected from accidental overwrite. Give the example a new
+directory argument to retain another same-seed replay.
+
+The GitHub copy transports the binary `replicate.rds` as
+`results/prototype_delivery/replicate_20261026.rds.base64`. Restore the original
+byte-identical file (checked against the audit manifest) with:
+
+```sh
+/opt/homebrew/bin/Rscript scripts/restore_audit_rds.R
+```
+
+All other audit files are directly readable in the repository. Restoring this
+snapshot runs no simulation and never overwrites an existing different file.
+
+Statistical numerical failures follow the frozen fallback chain. Terminal
+CC-only inference failure has known `phi2=0`, `analysis_status=no_valid_inference`,
+and no CI/p-value. A data/software error stops and saves a same-seed recovery
+snapshot, and is never counted as a statistical non-rejection. Named RNG streams
+restore supported caller RNG states; Box-Muller/user-supplied RNGs are rejected
+before mutation because hidden state cannot be restored safely.
+
+This is a **single debugging replicate**, not conditional `q_j` estimation,
+complete-design calibration, independent validation, or evidence of power or
+coverage. The current planning grid's feasibility issue remains separate.
+The working-versus-oracle pilot and production Monte Carlo budgets are pending.
+
+### Earlier planning-only example
 
 This example implements the planning probabilities in manuscript Section 4.1 and Supplement S1, with the user-selected control prior changed to **Beta(0.45, 0.55)**. Its mean is 0.45 and its concentration is **k = 1**; it is a broad, U-shaped prior, not a prior concentrated near 0.45. The experimental prior remains Beta(1,1).
 
@@ -60,4 +117,4 @@ On the current Mac, use `/opt/homebrew/bin/Rscript` explicitly: the older `/usr/
 
 At working `theta_U = 0.55`, the smallest qualifying candidate is **M = 71**. Every candidate from 1 through 70 fails the threshold. At alternative working `theta_U = 0.50`, the smallest qualifying candidate is 21; at `theta_U = 0.60`, there is no qualifying candidate within 1:150 and `M = 0` records this status, not a proposed enrollment size. The earlier 80:150 search returned the lower bound 80 at theta_U = 0.55 because it excluded smaller candidates. Numerical failures raise errors and are not treated as zero PreP. Candidate-level PreP need not be monotone.
 
-The single-count example accepts a supplied Stage 1 count. Section 4.2 target maps and aggregation equations are implemented separately, but complete-design probability estimation and validated design selection remain pending. Stage 1 trial generation, EC planning, Stage 2 conduct, and final ATE inference are not implemented here. The R implementation passed independent adaptive-integration checks; the displayed values also agree with a separate Python quadrature calculation to the shown precision.
+The single-count planning example accepts a supplied Stage 1 count. Section 4.2 target maps and aggregation equations are implemented separately, but joint Stage 1 trial generation, complete-design probability estimation and validated design selection remain pending. EC planning, Stage 2 conduct and final ATE inference are now available in the separate fixed-input prototype described above. The planning implementation passed independent adaptive-integration checks; the displayed planning values also agree with a separate Python quadrature calculation to the shown precision.
