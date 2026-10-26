@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "purpose": "Finite single-trial implementation verification",
+  "checks_by_suite": {
+    "data": 77,
+    "trial": 52,
+    "audit": 33
+  },
+  "total_counted_checks": 162,
+  "check_result_lines": ["Simulation-data tests passed: 77 checks. ", "Complete-trial tests passed: 52 checks. ", "Complete-trial audit tests passed: 33 checks. ", "All single-trial simulation fixtures passed; no operating characteristics estimated."],
+  "test_suites": 3,
+  "complete_and_historical_regression": "passed",
+  "actual_debug_trial_path": "stage2_completed",
+  "actual_x": 44,
+  "actual_M": 140,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "calibration_run": false,
+  "validation_run": false,
+  "full_candidate_search_run": false,
+  "time": "2026-10-26 17:35:10 CDT",
+  "elapsed_sec": 8.2230000000000008,
+  "R": "R version 4.6.1 (2026-06-24)"
+}
