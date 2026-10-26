@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "comparison": "exact identical() comparisons; no numerical tolerance",
+  "checks": {
+    "original_input_config_and_provenance": true,
+    "named_random_streams": true,
+    "generated_input_baselines_and_truth": true,
+    "all_prediction_draws_and_selected_ids": true,
+    "accrued_and_completed_randomized_baselines": true,
+    "locked_ec_membership": true,
+    "ec_eligibility": true,
+    "operation_counts_ess_and_recruitment": true,
+    "all_allocation_labels_and_trigger": true,
+    "generated_trial_and_historical_outcomes": true,
+    "all_final_numeric_inference_weights_and_bootstrap": true,
+    "historical_audit_and_verification_unchanged": true
+  },
+  "input": {
+    "n_S": 49,
+    "x": 30,
+    "M": 52,
+    "seed": 20261026,
+    "B": 50,
+    "B_boot": 100
+  },
+  "original_manuscript_commit": "254281e680fd6ee9fa08ff159a92abbe6124d289",
+  "batch2_reviewed_manuscript_commit": "df9e585fae98a6a0570388d68d17a64ac8117f4e",
+  "estimate": 0.16493710402786882,
+  "se": 0.093187528721048421,
+  "phi2": 1,
+  "n_e": 52,
+  "n_cc": 6,
+  "locked_ec_count": 109,
+  "non_numeric_changes": "New design interfaces may add review evidence/status metadata and audit events; timings are not regression targets.",
+  "interpretation": "One historical debug replay; not current-design calibration"
+}
