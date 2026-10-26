@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "purpose": "Finite D1-D6 checks and historical replay",
+  "test_suites": 9,
+  "check_result_lines": ["Design loader/reference interface checks passed: 5 checks ", "D1/D2 stage1 and target-rule tests passed: 62 checks. ", "Design recruitment checks passed: 62  ", "Prototype data/source tests passed: 24 checks. ", "EC prototype component checks passed: 34  ", "Prototype final-analysis tests passed: 40 checks. ", "Fixed-input prototype integration tests passed: 35 checks. ", "Independent planning probability checks passed.", "Direct-input and integration-output checks passed. ", "Section 4 prior, expansion, mapping, pending-calibration and path-decomposition checks passed. ", "All finite design and legacy checks passed. No calibration was run."],
+  "same_seed_regression": "passed",
+  "manuscript_commit": "df9e585fae98a6a0570388d68d17a64ac8117f4e",
+  "manuscript_edit": false,
+  "full_DGP_added": false,
+  "calibration_run": false,
+  "validation_run": false,
+  "full_candidate_search_run": false,
+  "first_batch_config_and_trialrecord": "not implemented; minimal legacy compatibility only",
+  "time": "2026-10-26 16:48:28 CDT",
+  "elapsed_sec": 8.2109999999999985,
+  "R": "R version 4.6.1 (2026-06-24)"
+}
