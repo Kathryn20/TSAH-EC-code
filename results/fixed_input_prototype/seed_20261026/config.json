@@ -1,0 +1,37 @@
+{
+  "scenario": "H1",
+  "n_S": 49,
+  "x": 30,
+  "M": 52,
+  "n_H": 230,
+  "lambda": 0.5,
+  "kappa": 0.5,
+  "rho_min": 0.10000000000000001,
+  "xi": 0.5,
+  "n_cc_cap": 52,
+  "B": 50,
+  "B_boot": 100,
+  "seed": 20261026,
+  "alpha_star": 0.050000000000000003,
+  "r_L": 20,
+  "r_U": 33,
+  "p0": 0.45000000000000001,
+  "p1": 0.59999999999999998,
+  "covariates": ["X1", "X2", "X3", "X4", "X5", "X6"],
+  "beta_X": [0.02, 0.12, -0.14999999999999999, -0.02, 0.28000000000000003, -0.080000000000000002],
+  "quantile_type": 7,
+  "glm_control": {
+    "epsilon": 1e-08,
+    "maxit": 100
+  },
+  "firth_control": {
+    "epsilon": 1e-08,
+    "maxit": 200
+  },
+  "run_type": "fixed_input_debug",
+  "target_status": "not_calibrated",
+  "manuscript_project": "6a31e0df97c5bf29b22afaf8",
+  "manuscript_commit": "254281e680fd6ee9fa08ff159a92abbe6124d289",
+  "input_interpretation": "Stage 1 baselines are unconditional; x is supplied separately. This is not conditional q_j estimation or complete-design calibration.",
+  "budget_interpretation": "Debug controls only; production budgets require a pilot."
+}
