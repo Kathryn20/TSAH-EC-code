@@ -1,0 +1,8 @@
+{
+  "seed": 20261026,
+  "B": 50,
+  "B_boot": 100,
+  "mode": "single_complete_trial_debug",
+  "test_only": true,
+  "not_calibrated": true
+}
