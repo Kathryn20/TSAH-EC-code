@@ -1,0 +1,9 @@
+"stage","elapsed_sec"
+"stage1_joint_generation",0.0299999999999999
+"stage1_gate",0.004
+"target_lookup",0.01
+"stage2_baseline_generation",0.006
+"ec_planning",0.143
+"stage2_implementation",0.0720000000000001
+"stage2_outcome_generation",0.01
+"final_analysis",1.238
