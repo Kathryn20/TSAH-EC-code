@@ -22,9 +22,49 @@ Stage 2 begins under the initial allocation plan. At the prespecified enrollment
 
 After database lock, the final analysis combines randomized CCs with locked ECs reweighted toward the complete Stage 2 randomized population to estimate the primary average treatment effect (ATE) risk difference. If no ECs were locked or EC use is ruled out under the prespecified criteria, the analysis uses randomized CCs alone.
 
-## Fixed-input EC-to-ATE prototype
+## D1-D6 design functions: batch 2
 
-The **current fixed-input EC-to-ATE prototype** is documented in
+The current design review follows remote Overleaf commit `df9e585`.
+See [`docs/DESIGN_BATCH2_REVIEW_ZH.md`](docs/DESIGN_BATCH2_REVIEW_ZH.md)
+for the D1-D6 file map, purpose/inputs/outputs, manuscript rules, A/B/C
+classification and limitations. Load the design rules without a DGP or
+replicate/calibration controller using:
+
+```r
+source("R/load_design.R")
+reference <- design_reference_parameters()
+stage1_gate(41, reference$n_S, reference$r_L, reference$r_U)
+```
+
+The paper's current working settings are `n_S=68, r_L=28, r_U=45`, E
+`Beta(1,1)`, C `Beta(9,11)`, and candidate `M=140:200`. Threshold grids are
+exposed by `design_reference_parameters()`; no threshold pair or target is
+selected by that helper. The illustrative pair `.93/.35` is not calibrated.
+`freeze_target_map()` seals a **planning mapping** for integrity-checked lookup;
+it does not freeze or certify a calibrated complete design.
+
+The three first-batch config classes and `TrialRecord` have not been implemented.
+This batch uses explicit D1/D2 arguments and a minimal compatibility interface
+for existing Stage 2 config lists. New operational/final review interfaces
+require explicit outcome-blind declarations with provenance and reviewed IDs;
+the numerical code does not determine clinical harmonization criteria.
+
+Run the finite checks and one historical same-seed replay in a **new** directory:
+
+```sh
+/opt/homebrew/bin/Rscript scripts/install_prototype_dependencies.R
+/opt/homebrew/bin/Rscript scripts/restore_audit_rds.R
+/opt/homebrew/bin/Rscript scripts/verify_design_batch2.R
+```
+
+These commands do not run a full target-map search, complete-trial simulation,
+calibration or independent validation. Historical audit files and their original
+source-version labels are protected. The historical example below remains a
+debug regression fixture, not the current paper's working fixed-input setting.
+
+## Historical fixed-input EC-to-ATE prototype
+
+The **historical fixed-input EC-to-ATE prototype** is documented in
 [`docs/PROTOTYPE_FUNCTION_GUIDE_ZH.md`](docs/PROTOTYPE_FUNCTION_GUIDE_ZH.md) and
 [`docs/FIXED_INPUT_PROTOTYPE_SPEC.md`](docs/FIXED_INPUT_PROTOTYPE_SPEC.md).
 It uses `n_S=49, x=30, M=52`, manuscript commit `254281e`, and one synthetic
@@ -76,8 +116,10 @@ before mutation because hidden state cannot be restored safely.
 
 This is a **single debugging replicate**, not conditional `q_j` estimation,
 complete-design calibration, independent validation, or evidence of power or
-coverage. The current planning grid's feasibility issue remains separate.
-The working-versus-oracle pilot and production Monte Carlo budgets are pending.
+coverage. Feasibility of a current candidate search must be assessed separately
+under its own recorded priors and grid. The manuscript now specifies planned
+calibration/validation budgets; representative runtime, inner-draw stability,
+and the working-versus-oracle pilot remain unverified.
 
 ### Earlier planning-only example
 
