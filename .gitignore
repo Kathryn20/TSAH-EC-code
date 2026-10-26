@@ -3,3 +3,5 @@
 .RData
 .Ruserdata
 .Rproj.user/
+.prototype-lib/
+results/prototype_failures/
