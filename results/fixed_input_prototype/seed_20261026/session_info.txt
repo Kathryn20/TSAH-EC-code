@@ -1,0 +1,25 @@
+R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin27.0.0
+Running under: macOS Golden Gate 27.0.1
+
+Matrix products: default
+BLAS:   /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib 
+LAPACK: /opt/homebrew/Cellar/r/4.6.1_1/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/Chicago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] backports_1.5.1          lpSolveAPI_5.5.2.0-17.15 numDeriv_2016.8-1.1     
+ [4] brglm2_1.1.1             Matrix_1.7-5             lattice_0.22-9          
+ [7] enrichwith_0.6           nnet_7.3-20              parallel_4.6.1          
+[10] registry_0.5-1           grid_4.6.1               nleqslv_3.3.7           
+[13] statmod_1.5.2            slam_0.1-56              ROI.plugin.lpsolve_1.0-2
+[16] compiler_4.6.1           detectseparation_0.4.0   checkmate_2.3.4         
+[19] jsonlite_2.0.0           MASS_7.3-65              ROI_1.0-2               
