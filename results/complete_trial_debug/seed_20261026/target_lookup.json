@@ -1,0 +1,16 @@
+{
+  "x": 44,
+  "M": 140,
+  "status": "selected",
+  "PreP_at_M": 0.84834272575953451,
+  "max_PreP": 0.84834272575953451,
+  "stage2_should_start": true,
+  "eta": 0.93000000000000005,
+  "theta_U": 0.34999999999999998,
+  "rule_id": "test-only-single-candidate-M140-not-calibrated-386214537f8d",
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "calibration_status": "not_calibrated",
+  "admissible": null,
+  "integrity_md5": "7eadfb49d8a349e39b7a1120b9e64e38",
+  "qualification": "Planning lookup only; not a calibrated or validated final M."
+}
