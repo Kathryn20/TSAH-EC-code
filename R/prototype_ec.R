@@ -56,7 +56,13 @@ prototype_support_indices <- function(reference, historical, radius,
 # Input: target M, randomized-control floor and finite credited ESS.
 # Output: the integer target max(ceil(rho_min*M), ceil(M-credit)).
 prototype_cc_requirement <- function(M, rho_min, ec_credit) {
-  if (length(ec_credit) != 1L || !is.finite(ec_credit) || ec_credit < 0) {
+  prototype_count(M, "M", 1L)
+  if (!is.numeric(rho_min) || length(rho_min) != 1L || !is.finite(rho_min) ||
+      rho_min <= 0 || rho_min > 1) {
+    stop("rho_min must be a finite scalar in (0, 1].", call. = FALSE)
+  }
+  if (!is.numeric(ec_credit) || length(ec_credit) != 1L ||
+      !is.finite(ec_credit) || ec_credit < 0) {
     stop("EC recruitment credit must be one finite nonnegative number.",
          call. = FALSE)
   }
@@ -71,6 +77,9 @@ prototype_summarize_ess <- function(draws, config) {
   if (!is.data.frame(draws) || !all(c("ess", "available") %in% names(draws)) ||
       nrow(draws) != config$B) {
     stop("Predictive draw table does not match the requested B.", call. = FALSE)
+  }
+  if (!is.logical(draws$available) || !is.numeric(draws$ess)) {
+    stop("Predictive availability must be logical and ESS must be numeric.", call. = FALSE)
   }
   if (anyNA(draws$available) || any(!draws$available) ||
       any(!is.finite(draws$ess)) || any(draws$ess < 0)) {
@@ -87,6 +96,9 @@ plan_ec_information <- function(stage1, historical, config, stream,
                                 audit = NULL, faults = list()) {
   stage1 <- prototype_baseline_view(stage1, config)
   historical <- prototype_baseline_view(historical, config)
+  if (any(stage1$id %in% historical$id)) {
+    stop("Stage 1 and historical patients must have distinct IDs.", call. = FALSE)
+  }
   if (nrow(stage1) != config$n_S) {
     stop("Stage 1 baseline count differs from n_S.", call. = FALSE)
   }
@@ -207,6 +219,8 @@ plan_ec_information <- function(stage1, historical, config, stream,
   })
 }
 
+# Historical prototype compatibility helper only. The common D5 engine uses an
+# explicit operational record/provider and never calls this synthetic approval.
 # Purpose: apply synthetic-data provenance/harmonization review before EC credit.
 # Input: screened baseline IDs and an explicit test-only review rejection flag.
 # Output: eligibility and a recorded reason; covariate balance is descriptive.
@@ -222,10 +236,11 @@ prototype_ec_review <- function(screened, stage, audit = NULL,
   list(eligible = passed, reason = reason)
 }
 
-# Purpose: conduct one Stage 2 trajectory without outcome access.
-# Input: baseline-only data, initial CC commitment, fixed operational rules/streams.
-# Output: randomized baseline cohort, immutable locked EC set, counts, allocations
-# and reasons. Source/weight failures change recruitment credit, not missingness.
+# Purpose: adapt a baseline simulation fixture to common D4-D5 design rules.
+# Inputs: pre-generated baseline candidates/history, initial plan and RNG streams.
+# Output: the legacy trajectory/lock/allocation shape. Candidate generation is
+# outside the common design layer. This adapter explicitly supplies a synthetic
+# harmonization assumption; reassess_lock_topup() itself never auto-approves ECs.
 implement_stage2 <- function(data, plan, config, streams, audit = NULL,
                             faults = list()) {
   if (!is.list(data) || !all(c("historical", "trial_candidates") %in% names(data))) {
@@ -235,134 +250,60 @@ implement_stage2 <- function(data, plan, config, streams, audit = NULL,
   historical <- prototype_baseline_view(data$historical, config)
   candidates <- prototype_baseline_view(data$trial_candidates, config)
   n_cc_plan <- plan$n_cc_plan
-  if (length(n_cc_plan) != 1L || !is.numeric(n_cc_plan) ||
-      !is.finite(n_cc_plan) || n_cc_plan != floor(n_cc_plan) || n_cc_plan < 1 ||
-      n_cc_plan > config$n_cc_cap || config$n_cc_cap < 1 ||
-      nrow(candidates) < config$M + config$n_cc_cap) {
-    stop("Initial CC target/cap or candidate baseline stream is invalid.",
+  .validate_design_recruitment_inputs(config$M, n_cc_plan, config$kappa,
+                                       config$n_cc_cap)
+  if (nrow(candidates) < config$M + config$n_cc_cap) {
+    stop("The simulation adapter needs enough candidate baseline rows for its cap.",
          call. = FALSE)
   }
-  initial <- with_prototype_rng(streams$allocation_initial,
-    sample(c(rep("E", config$M), rep("CC", n_cc_plan)), replace = FALSE))
-  threshold_e <- as.integer(ceiling(config$kappa * config$M))
-  threshold_cc <- as.integer(ceiling(config$kappa * n_cc_plan))
-  cumulative_e <- cumsum(initial == "E")
-  cumulative_cc <- cumsum(initial == "CC")
-  hits <- which(cumulative_e >= threshold_e & cumulative_cc >= threshold_cc)
-  if (!length(hits)) stop("No valid operational trigger in initial quotas.", call. = FALSE)
-  trigger <- hits[1L]
+  initial <- design_initial_allocation(config$M, n_cc_plan,
+                                       streams$allocation_initial)
+  trigger <- design_checkpoint_index(initial, config$M, n_cc_plan, config$kappa)
+  if (is.na(trigger)) stop("No valid operational trigger in initial quotas.", call. = FALSE)
   used <- initial[seq_len(trigger)]
+  state <- design_recruitment_state(used, config$M, n_cc_plan, config$kappa,
+                                    n_cc_cap = config$n_cc_cap)
   accrued <- candidates[seq_len(trigger), , drop = FALSE]
   accrued$arm <- used
-  n_e_op <- as.integer(sum(used == "E"))
-  n_cc_op <- as.integer(sum(used == "CC"))
   audit_event(audit, "implementation", "initial_allocation_created",
               list(n_e_target = config$M, n_cc_plan = n_cc_plan,
                    labels = initial, allocation_visibility = "internal_audit_only"))
   audit_event(audit, "operational", "trigger_reached",
-              list(trigger_index = trigger, threshold_e = threshold_e,
-                   threshold_cc = threshold_cc, n_e = n_e_op, n_cc = n_cc_op,
-                   ids = accrued$id, outcome_information_used = FALSE))
-  fit <- NULL
-  screened <- historical[FALSE, , drop = FALSE]
-  screening_available <- FALSE
-  weights <- NULL
-  balance <- NULL
-  if (!nrow(historical)) {
-    op <- list(ess = 0, ec_credit = 0, eligible = FALSE,
-               status = "empty_history", reason = "no_historical_candidates")
-    screening_available <- TRUE
-  } else {
-    op <- tryCatch({
-      fit <- fit_prototype_source(accrued, historical, config, "operational",
-                                  audit = audit, faults = faults[["operational"]])
-      z_trial <- prototype_source_scores(fit, accrued)$logit
-      z_history <- prototype_source_scores(fit, historical)$logit
-      radius <- prototype_support_radius(z_trial, z_history, "operational")
-      index <- prototype_support_indices(z_trial, z_history, radius,
-                                          "operational")
-      screened <- historical[index, , drop = FALSE]
-      screening_available <- TRUE
-      audit_event(audit, "operational", "ec_screened",
-                  list(screened_ids = screened$id, radius = radius,
-                       n_ec_unique = nrow(screened), outcome_information_used = FALSE))
-      review <- prototype_ec_review(screened, "operational", audit,
-                                     prototype_fault(faults, "operational_review"))
-      if (!review$eligible) {
-        list(ess = 0, ec_credit = 0, eligible = FALSE,
-             status = if (nrow(screened)) "review_rejected" else "empty_pool",
-             reason = review$reason)
-      } else {
-        if (prototype_fault(faults, "operational_weights")) {
-          audit_event(audit, "operational", "test_fault_injected",
-                      list(target = "operational_weights"))
-          stop_prototype_numerical("operational", "injected_weight_failure")
-        }
-        weights <- source_odds_weights(fit, screened, config, "operational",
-                                        audit = audit)
-        balance <- prototype_balance(accrued, screened, weights$weights, config)
-        list(ess = weights$ess, ec_credit = weights$ess, eligible = TRUE,
-             status = "available", reason = NULL)
-      }
-    }, tsah_numerical_failure = function(e) {
-      audit_event(audit, "operational", "numerical_fallback",
-                  list(reason = conditionMessage(e), ess = NA_real_, ec_credit = 0,
-                       screened_ids = screened$id,
-                       screening_available = screening_available,
-                       ec_locked_out = TRUE))
-      list(ess = NA_real_, ec_credit = 0, eligible = FALSE,
-           status = "numerical_fallback", reason = conditionMessage(e))
-    })
-  }
-  n_cc_req <- prototype_cc_requirement(config$M, config$rho_min, op$ec_credit)
-  n_cc_final <- as.integer(min(config$n_cc_cap,
-                               max(n_cc_op, n_cc_plan, n_cc_req)))
-  remain_e <- as.integer(config$M - n_e_op)
-  remain_cc <- as.integer(n_cc_final - n_cc_op)
-  if (remain_e < 0L || remain_cc < 0L || n_cc_final < n_cc_plan) {
-    stop("Operational target would reduce prior enrollment/commitment.", call. = FALSE)
-  }
-  # Membership is locked before recruitment resumes, including a rejected pool
-  # whose IDs must remain in the audit rather than silently disappearing.
-  locked <- screened
-  audit_event(audit, "operational", "ec_locked",
-              list(ids = locked$id, eligible = op$eligible, status = op$status,
-                   reason = op$reason, screening_available = screening_available,
+              list(trigger_index = trigger, threshold_e = state$threshold_e,
+                   threshold_cc = state$threshold_cc, n_e = state$n_e,
+                   n_cc = state$n_cc, ids = accrued$id,
                    outcome_information_used = FALSE))
-  audit_event(audit, "operational", "cc_target_confirmed",
-              list(n_cc_plan = n_cc_plan, n_cc_op = n_cc_op, n_cc_req = n_cc_req,
-                   n_cc_final = n_cc_final, ess = op$ess, ec_credit = op$ec_credit,
-                   remaining_e = remain_e, remaining_cc = remain_cc))
-  remaining <- with_prototype_rng(streams$allocation_remaining, {
-    labels <- c(rep("E", remain_e), rep("CC", remain_cc))
-    if (length(labels)) sample(labels, replace = FALSE) else character()
-  })
-  final_labels <- c(used, remaining)
+  synthetic_review <- function(screened) {
+    list(eligible = TRUE, reason = "synthetic_sources_harmonized_by_DGP",
+         provenance = "legacy_prototype_DGP_assumption_not_clinical_review",
+         reviewed_ids = screened$id, review_stage = "operational",
+         outcome_blind = TRUE)
+  }
+  reassessed <- reassess_lock_topup(accrued, historical, n_cc_plan, config,
+    audit = audit, faults = faults, review_record = synthetic_review)
+  resumed <- design_remaining_allocation(state,
+    reassessed$operation$n_cc_final, streams$allocation_remaining)
+  final_labels <- resumed$assignments
   trial <- candidates[seq_along(final_labels), , drop = FALSE]
   trial$arm <- final_labels
   if (sum(trial$arm == "E") != config$M ||
-      sum(trial$arm == "CC") != n_cc_final ||
+      sum(trial$arm == "CC") != reassessed$operation$n_cc_final ||
       !identical(head(final_labels, trigger), used)) {
     stop("Final allocation does not preserve exact quotas/assignments.", call. = FALSE)
   }
   audit_event(audit, "implementation", "enrollment_completed",
-              list(n_e = config$M, n_cc = n_cc_final,
+              list(n_e = config$M, n_cc = reassessed$operation$n_cc_final,
                    n_randomized = nrow(trial), labels = final_labels,
                    ids = trial$id, outcomes_available = FALSE,
-                   locked_ids = locked$id))
-  operation <- list(n_e = n_e_op, n_cc = n_cc_op, ess = op$ess,
-                    ec_credit = op$ec_credit, n_cc_req = n_cc_req,
-                    n_cc_final = n_cc_final, screened_ids = screened$id,
-                    screening_available = screening_available, fit = fit,
-                    weights = weights, balance = balance, status = op$status,
-                    reason = op$reason, ec_eligible = op$eligible)
-  list(trial = trial, locked_ec = locked, ec_eligible = op$eligible,
-       operation = operation,
+                   locked_ids = reassessed$locked_ec$id))
+  list(trial = trial, locked_ec = reassessed$locked_ec,
+       ec_eligible = reassessed$ec_eligible, operation = reassessed$operation,
        allocation = list(initial = initial, initial_used = used,
                          initial_unused = if (trigger < length(initial)) {
                            initial[seq.int(trigger + 1L, length(initial))]
                          } else character(),
-                         resumed = remaining, full = final_labels,
-                         trigger_index = trigger, threshold_e = threshold_e,
-                         threshold_cc = threshold_cc))
+                         resumed = resumed$labels, full = final_labels,
+                         trigger_index = trigger,
+                         threshold_e = state$threshold_e,
+                         threshold_cc = state$threshold_cc))
 }
