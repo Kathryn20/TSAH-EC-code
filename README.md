@@ -22,6 +22,53 @@ Stage 2 begins under the initial allocation plan. At the prespecified enrollment
 
 After database lock, the final analysis combines randomized CCs with locked ECs reweighted toward the complete Stage 2 randomized population to estimate the primary average treatment effect (ATE) risk difference. If no ECs were locked or EC use is ruled out under the prespecified criteria, the analysis uses randomized CCs alone.
 
+## Single complete-trial simulation: batch 3
+
+The single-trial runner now jointly generates Stage 1 baselines and responses,
+applies the gate, queries a precomputed complete mapping, and reuses the D1-D6
+Stage 2 rules. See [`docs/COMPLETE_TRIAL_BATCH3_ZH.md`](docs/COMPLETE_TRIAL_BATCH3_ZH.md).
+The implementation follows Overleaf commit `3862145`; no manuscript or existing
+design formula was changed.
+
+```r
+source("R/load_simulation.R")
+inputs <- build_complete_trial_debug_inputs()
+trial <- do.call(simulate_complete_trial,
+                inputs[c("target_rule", "design_spec", "scenario_spec", "run_spec")])
+```
+
+The predeclared seed `20261026` generated `x=44` among `n_S=68`; mapping lookup
+gave `M=140`, initial CC=50 and final CC=62, with 106 locked ECs and 270 new
+patients in total. This is a **test-only single-candidate mapping** (only
+`m=140`, genuine PreP for all continuation counts), not the paper's full
+`140:200` search, a selected design, or calibration/validation evidence.
+
+The audit is in `results/complete_trial_debug/seed_20261026/`; local tests and
+complete/historical exact replays are recorded in
+`results/complete_trial_verification/20261026T223502Z/`.
+Stage 1 X/Y and conditional probabilities are saved, unused candidates are not
+enrollment, and not-run Stage 2 inference/ESS remain NA. The old ten streams
+are unchanged; a new factory appends a separate Stage 1 outcome stream.
+
+To run a single debug trial, choose a new directory:
+
+```sh
+/opt/homebrew/bin/Rscript examples/single_complete_trial.R results/complete_trial_debug/new_single_trial
+```
+
+The GitHub copy carries the two binary RDS files as base64 transport. Restore
+them and the historical regression snapshot before checking the saved audit:
+
+```sh
+/opt/homebrew/bin/Rscript scripts/restore_audit_rds.R
+/opt/homebrew/bin/Rscript scripts/restore_complete_trial_audit.R
+/opt/homebrew/bin/Rscript scripts/verify_complete_trial.R
+```
+
+These are finite implementation checks and same-seed replays, not an outer
+simulation study. Existing different RDS files and historical audit packets
+are never overwritten.
+
 ## D1-D6 design functions: batch 2
 
 The current design review follows remote Overleaf commit `df9e585`.
@@ -159,4 +206,4 @@ On the current Mac, use `/opt/homebrew/bin/Rscript` explicitly: the older `/usr/
 
 At working `theta_U = 0.55`, the smallest qualifying candidate is **M = 71**. Every candidate from 1 through 70 fails the threshold. At alternative working `theta_U = 0.50`, the smallest qualifying candidate is 21; at `theta_U = 0.60`, there is no qualifying candidate within 1:150 and `M = 0` records this status, not a proposed enrollment size. The earlier 80:150 search returned the lower bound 80 at theta_U = 0.55 because it excluded smaller candidates. Numerical failures raise errors and are not treated as zero PreP. Candidate-level PreP need not be monotone.
 
-The single-count planning example accepts a supplied Stage 1 count. Section 4.2 target maps and aggregation equations are implemented separately, but joint Stage 1 trial generation, complete-design probability estimation and validated design selection remain pending. EC planning, Stage 2 conduct and final ATE inference are now available in the separate fixed-input prototype described above. The planning implementation passed independent adaptive-integration checks; the displayed planning values also agree with a separate Python quadrature calculation to the shown precision.
+The single-count planning example accepts a supplied Stage 1 count. Section 4.2 target maps and aggregation equations are implemented separately. Joint Stage 1 generation and a single complete-trial path are now implemented in batch 3 above; complete-design probability estimation and validated design selection remain pending. EC planning, Stage 2 conduct and final ATE inference are shared with the earlier fixed-input prototype. The planning implementation passed independent adaptive-integration checks; the displayed historical planning values also agree with a separate Python quadrature calculation to the shown precision.
