@@ -1,0 +1,31 @@
+
+Running tests/test_design_interfaces.R 
+Design loader/reference interface checks passed: 5 checks 
+
+Running tests/test_design_stage1_target.R 
+D1/D2 stage1 and target-rule tests passed: 62 checks. 
+
+Running tests/test_design_recruitment.R 
+Design recruitment checks passed: 62  
+
+Running tests/test_prototype_data_source.R 
+Prototype data/source tests passed: 24 checks. 
+
+Running tests/test_prototype_ec.R 
+EC prototype component checks passed: 34  
+
+Running tests/test_prototype_analysis.R 
+Prototype final-analysis tests passed: 40 checks. 
+
+Running tests/test_fixed_input_prototype.R 
+Execution stopped; same-seed recovery snapshot: /private/var/folders/jw/tmw996hd0r59x6f2j7cg53gr0000gn/T/RtmpQuJlBY/prototype_failure_test_17684385413cd/seed_20261026_20261026T164827.012_95876.rds
+Fixed-input prototype integration tests passed: 35 checks. 
+
+Running tests/validate_target_size_planning.R 
+Independent planning probability checks passed.
+Direct-input and integration-output checks passed. 
+
+Running tests/validate_section4.R 
+Section 4 prior, expansion, mapping, pending-calibration and path-decomposition checks passed. 
+
+All finite design and legacy checks passed. No calibration was run.
