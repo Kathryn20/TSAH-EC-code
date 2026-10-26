@@ -1,10 +1,13 @@
 # Section 4 implementation for review
 
-Current authoritative manuscript: remote Overleaf 1021, commit `254281e`.
-This file describes the existing planning-helper layer, which predates that
-manuscript revision. The revised fixed-input EC-to-ATE implementation and its
-scope are specified in `FIXED_INPUT_PROTOTYPE_SPEC.md` and
-`PROTOTYPE_FUNCTION_GUIDE_ZH.md`. The manuscript was not edited during prototype work.
+The latest batch-2 review is based on remote Overleaf commit `df9e585`.
+See [DESIGN_BATCH2_REVIEW_ZH.md](DESIGN_BATCH2_REVIEW_ZH.md) for the current
+working settings and strict no-expansion planning-map interfaces.
+The helper implementation described below is retained for compatibility.
+The earlier fixed-input prototype and audit retain their original `254281e`
+provenance in `FIXED_INPUT_PROTOTYPE_SPEC.md` and
+`PROTOTYPE_FUNCTION_GUIDE_ZH.md`; they are not relabelled as current-design results.
+The manuscript was not edited during either prototype or batch-2 work.
 
 ## Section 4.1
 
