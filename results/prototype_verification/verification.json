@@ -1,0 +1,16 @@
+{
+  "purpose": "Finite unit/integration fixtures, not a simulation study",
+  "status": "passed",
+  "prototype_checks": {
+    "data_source": 24,
+    "ec": 32,
+    "analysis": 21,
+    "integration": 35
+  },
+  "total_prototype_checks": 112,
+  "legacy_planning_validations": "passed",
+  "elapsed_sec": 1.4769999999999999,
+  "time": "2026-10-26 14:53:08 CDT",
+  "expected_error_message_interpretation": "The injected programming-defect fixture deliberately stops and saves a recovery snapshot; the test verifies that this is not converted into a statistical decision.",
+  "R": "R version 4.6.1 (2026-06-24)"
+}
