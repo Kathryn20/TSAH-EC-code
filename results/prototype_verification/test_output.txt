@@ -1,0 +1,17 @@
+Independent planning probability checks passed.
+Direct-input and integration-output checks passed.
+Section 4 prior, expansion, mapping, pending-calibration and path-decomposition checks passed.
+
+Running tests/test_prototype_data_source.R 
+Prototype data/source tests passed: 24 checks.
+
+Running tests/test_prototype_ec.R 
+EC prototype component checks passed: 32 
+
+Running tests/test_prototype_analysis.R 
+Prototype final-analysis tests passed: 21 checks.
+
+Running tests/test_fixed_input_prototype.R 
+Fixed-input prototype integration tests passed: 35 checks.
+
+All fixed-input prototype test scripts passed.
