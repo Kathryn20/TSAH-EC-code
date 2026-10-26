@@ -1,0 +1,10 @@
+{
+  "initial": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E"],
+  "initial_used": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC"],
+  "initial_unused": ["E", "E", "E", "E", "E", "E", "E", "CC", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E"],
+  "resumed": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E"],
+  "full": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "CC", "E", "E", "E", "E", "E", "E", "E", "CC", "E", "E", "E", "E", "E"],
+  "trigger_index": 30,
+  "threshold_e": 26,
+  "threshold_cc": 3
+}
