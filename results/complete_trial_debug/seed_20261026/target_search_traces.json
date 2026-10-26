@@ -1,0 +1,178 @@
+[
+  {
+    "x": 29,
+    "M": 0,
+    "status": "target_size_infeasible_within_grid",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.19903816572865271
+      }
+    ]
+  },
+  {
+    "x": 30,
+    "M": 0,
+    "status": "target_size_infeasible_within_grid",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.23590993673638191
+      }
+    ]
+  },
+  {
+    "x": 31,
+    "M": 0,
+    "status": "target_size_infeasible_within_grid",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.2760012368456306
+      }
+    ]
+  },
+  {
+    "x": 32,
+    "M": 0,
+    "status": "target_size_infeasible_within_grid",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.31897926559617423
+      }
+    ]
+  },
+  {
+    "x": 33,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.36441328983522953
+      }
+    ]
+  },
+  {
+    "x": 34,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.41177640329621756
+      }
+    ]
+  },
+  {
+    "x": 35,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.46045472221367145
+      }
+    ]
+  },
+  {
+    "x": 36,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.50976689857237567
+      }
+    ]
+  },
+  {
+    "x": 37,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.5589937576277656
+      }
+    ]
+  },
+  {
+    "x": 38,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.6074144902044164
+      }
+    ]
+  },
+  {
+    "x": 39,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.6543435889808431
+      }
+    ]
+  },
+  {
+    "x": 40,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.69916263270559675
+      }
+    ]
+  },
+  {
+    "x": 41,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.74134311684791676
+      }
+    ]
+  },
+  {
+    "x": 42,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.7804596605531583
+      }
+    ]
+  },
+  {
+    "x": 43,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.81619545466540189
+      }
+    ]
+  },
+  {
+    "x": 44,
+    "M": 140,
+    "status": "selected",
+    "grid": [
+      {
+        "m": 140,
+        "PreP": 0.84834272575953451
+      }
+    ]
+  }
+]
