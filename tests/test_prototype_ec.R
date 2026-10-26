@@ -3,6 +3,7 @@
 source("R/prototype_core.R")
 source("R/prototype_data.R")
 source("R/prototype_source.R")
+source("R/design_recruitment.R")
 source("R/prototype_ec.R")
 
 local({
@@ -15,7 +16,8 @@ local({
     ans <- tryCatch({ force(expr); NULL }, error = identity)
     inherits(ans, "error") && !inherits(ans, "tsah_numerical_failure")
   }
-  cfg <- prototype_config(B = 5L, B_boot = 5L)
+  # Historical x=30/M=52 regression fixture, not the current working design.
+  cfg <- prototype_config(n_S = 49L, x = 30L, M = 52L, B = 5L, B_boot = 5L)
   streams <- make_prototype_streams(cfg$seed)
   data <- generate_prototype_data(cfg, streams)
 
@@ -173,5 +175,12 @@ local({
   check(ordinary_error(plan_ec_information(data$stage1, duplicate, cfg,
                                            streams$planning_prediction)),
         "duplicate patient IDs are rejected at the pool boundary")
+  overlap <- data$historical; overlap$id[1] <- data$stage1$id[1]
+  check(ordinary_error(plan_ec_information(data$stage1, overlap, cfg,
+                                           streams$planning_prediction)),
+        "Stage 1 and historical patients cannot share a patient ID")
+  bad_availability <- data.frame(ess = c(0, 0, 10), available = c(1, 1, 1))
+  check(ordinary_error(prototype_summarize_ess(bad_availability, qcfg)),
+        "availability status must be logical rather than numeric shorthand")
   cat("EC prototype component checks passed:", checks, "\n")
 })
