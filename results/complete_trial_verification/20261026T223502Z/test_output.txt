@@ -1,0 +1,11 @@
+
+Running tests/test_simulation_data.R 
+Simulation-data tests passed: 77 checks. 
+
+Running tests/test_complete_trial.R 
+Complete-trial tests passed: 52 checks. 
+
+Running tests/test_simulation_audit.R 
+Complete-trial audit tests passed: 33 checks. 
+
+All single-trial simulation fixtures passed; no operating characteristics estimated.
