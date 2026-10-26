@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "comparison": "exact identical() science comparisons; timings/audit metadata excluded",
+  "complete_trial": {
+    "scientific_objects": true,
+    "stage1_gate": true,
+    "realized_mapping_query": true,
+    "complete_trial_record": true,
+    "new_enrollment": true,
+    "actual_x": true,
+    "positive_contributions": true
+  },
+  "historical_n49_x30_M52": {
+    "scientific_objects": true,
+    "original_config": true,
+    "original_stream_factory": true
+  },
+  "main_and_historical_packets_unchanged": true,
+  "single_original_trial_not_independent_replicates": true
+}
