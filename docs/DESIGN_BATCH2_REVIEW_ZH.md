@@ -5,6 +5,11 @@
 与本地 checkout HEAD 一致。阅读范围为 Sections 3–6、相关 predictive/EC safeguards
 补充材料，以及 Section 7.3 的 working 参数。未修改稿件。
 
+收尾远端复核发现新 commit `a4ee3765a82ee2fa3ee5ad422e6ab0061a4cfefb`。
+逐项 diff 确认仅精简 Section 7.3 的解释文字，未改变本批 D1–D6 的公式、规则或 working
+参数。因此本批代码和已完成验证继续保留实际依据 `df9e585`，另记录与 `a4ee376` 的
+兼容性复核；没有改写测试报告或历史结果的来源版本。
+
 ## 依据变化、依赖与最小兼容
 
 最新稿件与上次框架审查的 `b679962` 不同：working Stage 1 为
