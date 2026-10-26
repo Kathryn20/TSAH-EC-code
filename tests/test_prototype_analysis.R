@@ -60,6 +60,18 @@ run_prototype_analysis_tests <- function() {
         hybrid$phi2 == as.integer(hybrid$ci_lower > 0))
   check(identical(external$id, ids_before), identical(trial, trial_before),
         identical(hybrid$locked_ids, ids_before))
+  check(hybrid$final_review$status == "legacy_synthetic_assumption",
+        hybrid$final_review$evidence_class == "C",
+        !hybrid$final_review$record_supplied,
+        !hybrid$final_review$clinical_review_verified)
+
+  final_fits <- Filter(function(e) identical(e$stage, "final") &&
+                         identical(e$event, "source_fit_attempt"), audit$events)
+  check(length(final_fits) >= 1L,
+        all(vapply(final_fits, function(e) e$details$n_trial_rows == 42L,
+                   logical(1))),
+        all(vapply(final_fits, function(e) e$details$n_history_rows == 60L,
+                   logical(1))))
 
   # Resampling a unique EC set creates repeated observations. Its multiplicity
   # must survive both refitting and weighting, not collapse back to unique IDs.
@@ -90,6 +102,87 @@ run_prototype_analysis_tests <- function() {
           identical(z$bootstrap_indices$cc_only, direct_cc$bootstrap_indices$cc_only),
           identical(z$locked_ids, ids_before), nrow(z$weights) == 0L)
   }
+
+  # D6 exposes a data-only design interface. It requires both locked targets
+  # and an independent final review for a nonempty, operationally eligible set.
+  explicit_review <- list(eligible = TRUE, reason = "final_review_test_fixture",
+    provenance = "explicit_test_record_not_a_clinical_review",
+    reviewed_ids = ids_before, review_stage = "final", outcome_blind = TRUE)
+  accepted <- analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = explicit_review)
+  check(identical(accepted$estimate, hybrid$estimate), identical(accepted$se, hybrid$se),
+        identical(accepted$weights, hybrid$weights),
+        identical(accepted$bootstrap_indices, hybrid$bootstrap_indices),
+        accepted$final_review$status == "explicit_accepted",
+        accepted$final_review$record_supplied,
+        accepted$input_integrity$enrollment_target_verified,
+        accepted$input_integrity$lock_membership_verified)
+  reject_review <- explicit_review
+  reject_review$eligible <- FALSE
+  reject_review$reason <- "endpoint_harmonization_rejected_in_test_record"
+  rejected <- analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = reject_review)
+  check(rejected$analysis_status == "cc_only", rejected$omega_ec == 0,
+        identical(rejected$estimate, direct_cc$estimate),
+        identical(rejected$se, direct_cc$se),
+        identical(rejected$bootstrap_indices, direct_cc$bootstrap_indices),
+        identical(rejected$locked_ids, ids_before),
+        rejected$final_review$status == "explicit_rejected",
+        rejected$final_review$provenance == reject_review$provenance,
+        rejected$input_integrity$n_cc == 18L)
+  operational_reject <- analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, operational_eligible = FALSE)
+  check(operational_reject$analysis_status == "cc_only",
+        operational_reject$final_review$status == "not_required",
+        identical(operational_reject$estimate, direct_cc$estimate),
+        identical(operational_reject$locked_ids, ids_before))
+  short_record <- explicit_review[c("eligible", "reason", "provenance", "reviewed_ids")]
+  recorded_gap <- analyze_stage2(trial, external, cfg, streams,
+                                 final_review = short_record)
+  check(recorded_gap$final_review$evidence_class == "C",
+        length(recorded_gap$final_review$evidence_gaps) == 2L,
+        identical(recorded_gap$estimate, hybrid$estimate))
+
+  # Missing provenance declarations stay C only in the compatibility API.
+  # The strict design entry cannot borrow EC on an incomplete final record.
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = short_record))
+  no_stage <- explicit_review
+  no_stage$review_stage <- NULL
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = no_stage))
+  no_blind <- explicit_review
+  no_blind$outcome_blind <- NULL
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = no_blind))
+
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L))
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, final_review = explicit_review))
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 19L, final_review = explicit_review))
+  expected_error(analyze_locked_stage2(trial, external, ids_before[-1L], cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = explicit_review))
+  bad_review <- explicit_review
+  bad_review$provenance <- ""
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = bad_review))
+  duplicate_review <- c(explicit_review, list(eligible = FALSE))
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = duplicate_review))
+  bad_review <- explicit_review
+  bad_review$review_stage <- "operational"
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = bad_review))
+  bad_review <- explicit_review
+  bad_review$outcome_blind <- FALSE
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = bad_review))
+  bad_review <- explicit_review
+  bad_review$reviewed_ids <- ids_before[-1L]
+  expected_error(analyze_locked_stage2(trial, external, ids_before, cfg$M,
+    cfg, streams, n_cc_final = 18L, final_review = bad_review))
 
   # Force failure on the THIRD hybrid resample after two successful estimates.
   # All three attempts remain in evidence; the algorithm then performs a full
@@ -136,6 +229,12 @@ run_prototype_analysis_tests <- function() {
         is.na(terminal$se), is.na(terminal$p_one_sided),
         is.na(terminal$ci_lower), is.na(terminal$ci_upper),
         length(terminal$bootstrap_indices$cc_only) == cfg$B_boot)
+  terminal_design <- analyze_locked_stage2(deterministic, empty, character(),
+    cfg$M, cfg, streams, n_cc_final = 18L)
+  check(terminal_design$analysis_status == "no_valid_inference",
+        terminal_design$phi2 == 0L, !terminal_design$ci_available,
+        is.na(terminal_design$ci_lower), terminal_design$estimate == 1,
+        terminal_design$input_integrity$enrollment_target_verified)
   injected_terminal <- analyze_stage2(trial, external, cfg, streams,
     ec_eligible = FALSE, faults = list(cc_bootstrap = TRUE))
   check(injected_terminal$analysis_status == "no_valid_inference",
