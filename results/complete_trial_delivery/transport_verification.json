@@ -1,0 +1,10 @@
+{
+  "byte_identical_restoration": {
+    "replicate.rds": true,
+    "target_rule.rds": true
+  },
+  "existing_matching_files_verified": true,
+  "different_existing_file_not_overwritten": true,
+  "simulation_run": false,
+  "restoration_reads_RDS_objects": false
+}
