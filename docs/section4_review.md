@@ -1,7 +1,10 @@
 # Section 4 implementation for review
 
-Source: local Overleaf working copy `overleaf_alignment_20260925/template.tex`,
-Section 4.1, Section 4.2 and Supplement S1. The manuscript is unchanged.
+Current authoritative manuscript: remote Overleaf 1021, commit `254281e`.
+This file describes the existing planning-helper layer, which predates that
+manuscript revision. The revised fixed-input EC-to-ATE implementation and its
+scope are specified in `FIXED_INPUT_PROTOTYPE_SPEC.md` and
+`PROTOTYPE_FUNCTION_GUIDE_ZH.md`. The manuscript was not edited during prototype work.
 
 ## Section 4.1
 
@@ -65,6 +68,11 @@ From the repository root, source `R/planning_helpers.R` before
 
 The tiny synthetic q values in the validation script check only algebra,
 missing-path handling and M=0 behavior; they are not scientific results.
+
+The optional expansion interface remains in this older planning helper and its
+tests. The current candidate search uses its explicitly supplied grid without
+expansion. The fixed-input prototype accepts M=52 as a debugging input and does
+not silently rerun or bypass formal design calibration.
 
 The fixed-input example remains an exploratory check (n_S=49, x=30,
 experimental Beta(1,1), control Beta(0.45,0.55), eta=.95, theta_U=.55,
