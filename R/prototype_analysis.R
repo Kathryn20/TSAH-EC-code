@@ -94,6 +94,111 @@ validate_prototype_analysis_data <- function(trial, locked_ec, config) {
   invisible(TRUE)
 }
 
+# Purpose: validate and retain a final-stage, outcome-blind EC usability record.
+# Inputs: explicit review metadata, immutable EC IDs, operational eligibility,
+# and an explicit choice whether the legacy synthetic assumption is permitted.
+# Output: review decision and provenance. This helper does not inspect outcomes,
+# evaluate new clinical criteria, re-screen ECs, or make recruitment decisions.
+resolve_prototype_final_review <- function(final_review, locked_ids,
+                                            operational_eligible,
+                                            audit = NULL,
+                                            require_explicit = FALSE) {
+  if (!is.logical(operational_eligible) || length(operational_eligible) != 1L ||
+      is.na(operational_eligible)) {
+    stop("operational_eligible must be one nonmissing logical value.", call. = FALSE)
+  }
+  if (!is.character(locked_ids) || anyNA(locked_ids) ||
+      any(!nzchar(locked_ids)) || anyDuplicated(locked_ids)) {
+    stop("locked_ids must be unique, nonmissing patient IDs.", call. = FALSE)
+  }
+  needed <- operational_eligible && length(locked_ids) > 0L
+  if (is.null(final_review)) {
+    if (needed && require_explicit) {
+      audit_event(audit, "final_analysis", "final_review_missing",
+                  list(evidence_class = "C", locked_ids = locked_ids,
+                       reason = "An independent final EC review record is required."))
+      stop("An explicit final_review record is required for eligible locked ECs.",
+           call. = FALSE)
+    }
+    out <- if (needed) {
+      list(eligible = TRUE, reason = "legacy_synthetic_sources_assumed_harmonized",
+           provenance = "legacy_prototype_DGP_assumption_not_clinical_review",
+           reviewed_ids = locked_ids, review_stage = "final",
+           outcome_blind = TRUE, record_supplied = FALSE,
+           status = "legacy_synthetic_assumption", clinical_review_verified = FALSE,
+           evidence_class = "C",
+           evidence_gaps = "independent_final_review_record_not_supplied")
+    } else {
+      list(eligible = FALSE,
+           reason = if (!operational_eligible) "operational_ec_ineligible" else "no_locked_ec",
+           provenance = "final_review_not_required_for_excluded_ec_use",
+           reviewed_ids = locked_ids, review_stage = "final",
+           outcome_blind = TRUE, record_supplied = FALSE,
+           status = "not_required", clinical_review_verified = FALSE,
+           evidence_class = NA_character_, evidence_gaps = character())
+    }
+  } else {
+    required <- c("eligible", "reason", "provenance", "reviewed_ids")
+    if (!is.list(final_review) || is.null(names(final_review)) ||
+        anyNA(names(final_review)) || any(!nzchar(names(final_review))) ||
+        anyDuplicated(names(final_review)) ||
+        !all(required %in% names(final_review))) {
+      stop("final_review needs unique named eligible, reason, provenance and reviewed_ids fields.",
+           call. = FALSE)
+    }
+    eligible <- final_review[["eligible"]]
+    if (!is.logical(eligible) || length(eligible) != 1L || is.na(eligible)) {
+      stop("final_review$eligible must be one nonmissing logical value.", call. = FALSE)
+    }
+    for (field in c("reason", "provenance")) {
+      value <- final_review[[field]]
+      if (!is.character(value) || length(value) != 1L || is.na(value) ||
+          !nzchar(trimws(value))) {
+        stop("final_review$", field, " must be a nonempty string.", call. = FALSE)
+      }
+    }
+    reviewed_ids <- final_review[["reviewed_ids"]]
+    if (!is.character(reviewed_ids) || anyNA(reviewed_ids) ||
+        any(!nzchar(reviewed_ids)) || anyDuplicated(reviewed_ids) ||
+        !setequal(reviewed_ids, locked_ids)) {
+      stop("The final review must cover exactly the immutable locked EC IDs.",
+           call. = FALSE)
+    }
+    review_stage <- final_review[["review_stage"]]
+    outcome_blind <- final_review[["outcome_blind"]]
+    if (require_explicit && needed &&
+        (is.null(review_stage) || is.null(outcome_blind))) {
+      stop("The design final review must declare review_stage='final' and outcome_blind=TRUE.",
+           call. = FALSE)
+    }
+    if (!is.null(review_stage) && (!is.character(review_stage) ||
+        length(review_stage) != 1L || is.na(review_stage) || review_stage != "final")) {
+      stop("An operational review cannot substitute for a final-stage review.",
+           call. = FALSE)
+    }
+    if (!is.null(outcome_blind) && (!is.logical(outcome_blind) ||
+        length(outcome_blind) != 1L || is.na(outcome_blind) || !outcome_blind)) {
+      stop("An explicit final review must be outcome-blind.", call. = FALSE)
+    }
+    gaps <- c(if (is.null(review_stage)) "final_stage_not_explicit_in_record",
+              if (is.null(outcome_blind)) "outcome_blind_provenance_not_explicit")
+    out <- list(eligible = eligible, reason = final_review[["reason"]],
+                provenance = final_review[["provenance"]],
+                reviewed_ids = reviewed_ids,
+                review_stage = if (is.null(review_stage)) "final_by_interface_context" else review_stage,
+                outcome_blind = if (is.null(outcome_blind)) NA else outcome_blind,
+                record_supplied = TRUE,
+                status = if (eligible) "explicit_accepted" else "explicit_rejected",
+                clinical_review_verified = FALSE,
+                evidence_class = if (length(gaps)) "C" else NA_character_,
+                evidence_gaps = gaps)
+  }
+  out$effective_eligible <- needed && out$eligible
+  out$clinical_criteria_evaluation <- "external_record_only_not_implemented_here"
+  audit_event(audit, "final_analysis", "final_ec_usability_review", out)
+  out
+}
+
 # Internal hybrid estimate: the source model uses baselines only.
 # Resampled repeated IDs are intentionally retained, not collapsed.
 prototype_hybrid_estimate <- function(trial, external, config, stage,
@@ -199,7 +304,8 @@ bootstrap_prototype_ate <- function(trial, external, config, stream, branch,
 # Inputs: completed Stage 2 E/CC outcomes and the immutable locked EC set.
 # Output: point/inference, a known decision, branch status and bootstrap evidence.
 analyze_stage2 <- function(trial, locked_ec, config, streams, audit = NULL,
-                           ec_eligible = TRUE, faults = list()) {
+                           ec_eligible = TRUE, faults = list(),
+                           final_review = NULL) {
   validate_prototype_analysis_data(trial, locked_ec, config)
   if (!is.logical(ec_eligible) || length(ec_eligible) != 1L || is.na(ec_eligible)) {
     stop("ec_eligible must be one nonmissing logical value.", call. = FALSE)
@@ -208,6 +314,10 @@ analyze_stage2 <- function(trial, locked_ec, config, streams, audit = NULL,
     stop("Independent hybrid and CC bootstrap streams are required.", call. = FALSE)
   }
   locked_ids <- locked_ec$id
+  # The legacy debug entry keeps its historical synthetic assumption only when
+  # no record is supplied; the new design entry below forbids that default.
+  review <- resolve_prototype_final_review(final_review, locked_ids, ec_eligible,
+                                           audit, require_explicit = FALSE)
   audit_event(audit, "final_analysis", "started",
               list(n_e = sum(trial$arm == "E"), n_cc = sum(trial$arm == "CC"),
                    n_locked_ec = nrow(locked_ec), ec_eligible = ec_eligible))
@@ -215,17 +325,24 @@ analyze_stage2 <- function(trial, locked_ec, config, streams, audit = NULL,
   all_draws <- prototype_empty_bootstrap()
   all_indices <- list(hybrid = list(), cc_only = list())
   hybrid_attempt <- NULL
-  use_ec <- nrow(locked_ec) > 0L && ec_eligible
+  use_ec <- nrow(locked_ec) > 0L && ec_eligible && review$eligible
   if (!nrow(locked_ec)) {
     reasons <- c(reasons, "no_locked_ec")
   } else if (!ec_eligible) {
     reasons <- c(reasons, "operational_ec_ineligible")
+  } else if (!review$eligible) {
+    reasons <- c(reasons, "final_review_rejected")
+    audit_event(audit, "final_analysis", "ec_review_rejected",
+                list(reason = review$reason, provenance = review$provenance,
+                     locked_ids = locked_ids))
   } else if (prototype_fault(faults, "final_review")) {
     reasons <- c(reasons, "final_review_rejected")
     use_ec <- FALSE
     audit_event(audit, "final_analysis", "ec_review_rejected",
                 list(reason = "Injected outcome-blind final usability rejection.",
                      locked_ids = locked_ids))
+    review$effective_eligible <- FALSE
+    review$status <- "test_injected_rejection"
   }
 
   fit <- NULL
@@ -329,5 +446,64 @@ analyze_stage2 <- function(trial, locked_ec, config, streams, audit = NULL,
        means = result_mix[c("mu_e", "mu_cc", "mu_ec", "mu_control")],
        weights = final_weights, fit = fit, balance = balance,
        bootstrap = all_draws, bootstrap_indices = all_indices,
-       hybrid_attempt = hybrid_attempt, locked_ids = locked_ids)
+       hybrid_attempt = hybrid_attempt, locked_ids = locked_ids,
+       final_review = review)
+}
+
+# Purpose: expose D6 final analysis without DGP or a simulation runner.
+# Inputs: completed randomized outcomes, locked EC outcomes/IDs, fixed M and
+# legacy config, streams, final CC target, operational eligibility and an
+# independent final review record. Both completed enrollment targets are checked.
+# Output: the unchanged analysis result plus input-integrity/review provenance.
+# Eligible nonempty ECs require an explicit final record; no synthetic default
+# is carried into this shared design interface. No clinical review is invented.
+analyze_locked_stage2 <- function(trial, locked_ec, locked_ids, M, config, streams,
+                                  n_cc_final,
+                                  operational_eligible = TRUE,
+                                  final_review = NULL, audit = NULL,
+                                  faults = list()) {
+  prototype_count(M, "M", 1L)
+  if (missing(n_cc_final)) {
+    stop("The locked final CC enrollment target n_cc_final is required.", call. = FALSE)
+  }
+  prototype_count(n_cc_final, "n_cc_final", 1L)
+  if (!is.list(config) || is.null(config[["M"]]) || length(config[["M"]]) != 1L ||
+      !is.numeric(config[["M"]]) || !is.finite(config[["M"]]) || config[["M"]] != M) {
+    stop("M must agree with the existing fixed design configuration.", call. = FALSE)
+  }
+  validate_prototype_analysis_data(trial, locked_ec, config)
+  if (!is.character(locked_ids) || anyNA(locked_ids) ||
+      any(!nzchar(locked_ids)) || anyDuplicated(locked_ids) ||
+      !setequal(locked_ids, locked_ec$id)) {
+    stop("Final EC rows must match exactly the immutable locked ID snapshot.",
+         call. = FALSE)
+  }
+  # Validate an independent final record before any fitting/bootstrap call.
+  # This is a pure metadata check; analyze_stage2 records its normalized audit.
+  if (is.null(final_review) && isTRUE(operational_eligible) && length(locked_ids)) {
+    audit_event(audit, "final_analysis", "final_review_missing",
+                list(evidence_class = "C", locked_ids = locked_ids,
+                     reason = "An independent final EC review record is required."))
+  }
+  resolve_prototype_final_review(final_review, locked_ids, operational_eligible,
+                                 audit = NULL, require_explicit = TRUE)
+  n_e <- sum(trial$arm == "E")
+  n_cc <- sum(trial$arm == "CC")
+  if (n_cc != n_cc_final) {
+    stop("Observed CC enrollment does not equal the locked final CC target.",
+         call. = FALSE)
+  }
+  integrity <- list(M = M, n_e = n_e, n_cc = n_cc,
+                    n_cc_final = n_cc_final,
+                    final_cc_target_supplied = TRUE,
+                    locked_ids = locked_ids,
+                    input_row_order_preserved = TRUE,
+                    lock_membership_verified = TRUE,
+                    enrollment_target_verified = TRUE)
+  audit_event(audit, "final_analysis", "locked_final_inputs_verified", integrity)
+  out <- analyze_stage2(trial, locked_ec, config, streams, audit,
+                        ec_eligible = operational_eligible, faults = faults,
+                        final_review = final_review)
+  out$input_integrity <- integrity
+  out
 }
