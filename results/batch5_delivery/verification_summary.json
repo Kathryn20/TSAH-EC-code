@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "new_local_checks": {
+    "candidates": 46,
+    "selection": 48,
+    "reservoir_and_context": 28,
+    "controller": 34
+  },
+  "new_total": 156,
+  "batch4_compatibility_checks": 125,
+  "existing_single_trial_checks": 162,
+  "same_sample_legacy_regressions": "passed",
+  "planning_reference_audit_checks": 268,
+  "independent_artifact_audit_checks": 841,
+  "actual_resume_checks": 12,
+  "threshold_pairs": 6,
+  "unique_mappings": 6,
+  "reference_pass": 6,
+  "shortlist": 3,
+  "candidate_trial_executions": 120,
+  "programming_failures": 0,
+  "same_sample_stage2_audit_replays": 1,
+  "additional_random_MC_replicates": 0,
+  "selected_candidate_id": null,
+  "selection_status": "no_candidate_met_debug_MC_criterion",
+  "formal_calibration_run": false,
+  "independent_validation_run": false
+}
