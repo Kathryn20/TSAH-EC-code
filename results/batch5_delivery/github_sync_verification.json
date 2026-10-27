@@ -1,0 +1,137 @@
+{
+  "repository": "Kathryn20/TSAH-EC-code",
+  "method": "authenticated GitHub web editor",
+  "published_paths": [
+    "R/calibration_candidates.R",
+    "R/calibration_selection.R",
+    "R/simulation_reservoir.R",
+    "R/calibration_controller.R",
+    "R/calibration_debug_inputs.R",
+    "R/load_calibration_debug.R",
+    "R/load_simulation.R",
+    "R/simulation_replicates.R",
+    "R/simulate_complete_trial.R",
+    "tests/test_calibration_candidates.R",
+    "tests/test_calibration_selection.R",
+    "scripts/run_batch5_debug.R",
+    "examples/run_hybrid_calibration_debug.R",
+    "tests/run_batch5_tests.R",
+    "tests/test_calibration_controller.R",
+    "tests/test_simulation_reservoir.R",
+    "tests/test_batch4_compatibility.R",
+    "scripts/restore_batch5_audit.py",
+    "docs/HYBRID_CALIBRATION_BATCH5_ZH.md",
+    "README.md",
+    "results/batch5_delivery/README.md",
+    "results/batch5_delivery/verification_summary.json",
+    "results/batch5_delivery/reference_screen.csv",
+    "results/batch5_delivery/hybrid_assessment.csv",
+    "results/batch5_delivery/selection.json",
+    "results/batch5_delivery/search_status.json",
+    "results/batch5_delivery/transport_manifest.json",
+    "results/batch5_delivery/batch5_audits.part01.base64",
+    "results/batch5_delivery/batch5_audits.part02.base64",
+    "results/batch5_delivery/batch5_audits.part03.base64",
+    "results/batch5_delivery/batch5_audits.part04.base64",
+    "results/batch5_delivery/batch5_audits.part05.base64",
+    "results/batch5_delivery/batch5_audits.part06.base64",
+    "results/batch5_delivery/batch5_audits.part07.base64",
+    "results/batch5_delivery/batch5_audits.part08.base64",
+    "results/batch5_delivery/batch5_audits.part09.base64",
+    "results/batch5_delivery/batch5_audits.part10.base64",
+    "results/batch5_delivery/batch5_audits.part11.base64",
+    "results/batch5_delivery/batch5_audits.part12.base64",
+    "results/batch5_delivery/batch5_audits.part13.base64",
+    "results/batch5_delivery/batch5_audits.part14.base64",
+    "results/batch5_delivery/batch5_audits.part15.base64",
+    "results/batch5_delivery/batch5_audits.part16.base64"
+  ],
+  "source_text_checks": [
+    {
+      "path": "R/calibration_candidates.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/calibration_selection.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/simulation_reservoir.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/calibration_controller.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/calibration_debug_inputs.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/load_calibration_debug.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/load_simulation.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/simulation_replicates.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/simulate_complete_trial.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_calibration_candidates.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_calibration_selection.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "scripts/run_batch5_debug.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "examples/run_hybrid_calibration_debug.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/run_batch5_tests.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_calibration_controller.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_simulation_reservoir.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_batch4_compatibility.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "scripts/restore_batch5_audit.py",
+      "textMatchesIgnoringTerminalNewline": true
+    }
+  ],
+  "comparison_note": "GitHub Code view omits terminal newline; exact tested bytes are preserved in the archive.",
+  "archive_members": 464,
+  "remote_parts": 16,
+  "remote_archive_bytes": 5621088,
+  "remote_archive_sha256": "151170544f4afbcf1617dcbca4ca263a017bbf5aeff888725f6e520094e2b84d",
+  "archive_matches_local": true,
+  "manifest_matches_local": true,
+  "candidate_trial_executions": 120,
+  "same_sample_audit_replays": 1,
+  "additional_random_MC_replicates": 0,
+  "selected_candidate_id": null,
+  "selection_status": "no_candidate_met_debug_MC_criterion",
+  "formal_calibration_run": false,
+  "independent_validation_run": false
+}
