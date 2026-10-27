@@ -1,0 +1,102 @@
+{
+  "schema": "batch9_sync_local_integrity_v1",
+  "status": "passed",
+  "checked_utc": "2026-10-27T17:01:10.006916+00:00",
+  "scope": "read-only Python hashing; no R, pilot, tests, bank generation or GitHub mutation",
+  "archive": "results/batch9_delivery/batch9_audits.tar.xz",
+  "archive_bytes": 15683016,
+  "archive_sha256": "c16aa2b15cb705e9f6f6099334bb95d4df149639833b349c0661bee6dc1e77dc",
+  "archive_manifest_sha256": "ce46a574b3692ededf0ba6868b8e513580c09a30c495765af2643168c056717e",
+  "archive_members_checked": 137,
+  "archive_members_match_current_local_files": true,
+  "code_and_report_files_checked": 12,
+  "code_and_report_files": [
+    {
+      "path": "R/load_prediction_pilot.R",
+      "sha256": "f9128134c242e57f2cd60a36df54432b27ed31459ba06ce355cd033db651154c",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "R/pilot_prediction_controller.R",
+      "sha256": "5550f04a534129262f6be908ed6a87985b28d36494c74db65b458e923572b714",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "R/pilot_prediction_models.R",
+      "sha256": "4071b0963563517a8b073e18221bc7fc7aa26081c626a02a861f45c6c499a37f",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "R/pilot_prediction_summary.R",
+      "sha256": "fec447a326205ec21484b2c8454b9ac37ab86509e03fd3c1b6d8639ca4d9523c",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "docs/PREDICTION_OPTIONS_BATCH9_ZH.md",
+      "sha256": "49f455f858c80a1b1ae2e1571947f0b725c9b221cb51afa535083735e1961323",
+      "comparison": "direct archive member"
+    },
+    {
+      "path": "docs/PREDICTION_PILOT_BATCH9_ZH.md",
+      "sha256": "871b0bb3432422d44bcb2346338f03aa8ef6496a69e679ff6dd85b468e3d71b9",
+      "comparison": "direct archive member"
+    },
+    {
+      "path": "scripts/restore_batch9_audit.py",
+      "sha256": "32e441282a90c75de4d4dbf580d495fe93c82348fe569922957c2ff02742119f",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "scripts/run_batch9_pilot.R",
+      "sha256": "25b9714909a0f7509b8c7afddcd39593ce01cae1e6d49ddb0ef592ff8710091d",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "tests/run_batch9_tests.R",
+      "sha256": "6710aceb0727236169127a74ce884a7f37806e9963865a1760acda77a6e4efdf",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "tests/test_prediction9_interfaces.R",
+      "sha256": "bfadf2159a9f44b26c38eadbec7674fef2f5431fbc3247a2adee78db7434ffa5",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "tests/test_prediction_controller.R",
+      "sha256": "158b5bcbc55258fdcfb888d59a0727163c4d4f7198d1f7b6b2cd5d027f9a2289",
+      "comparison": "tested_source copy and archive member"
+    },
+    {
+      "path": "tests/test_prediction_models.R",
+      "sha256": "13c5bb657ae13a06109db7ff029ce28f24c3aa1679495e18e3e2c8ab1137ed92",
+      "comparison": "tested_source copy and archive member"
+    }
+  ],
+  "historical_snapshot_entries": 1754,
+  "historical_originals_checked": 1753,
+  "snapshot_exclusions": {
+    "R/pilot_prediction_models.R": "Batch 9 new file was being created concurrently when the initial snapshot was taken; not a historical original."
+  },
+  "new_pilot_executions": 0,
+  "new_test_executions": 0,
+  "github_mutations": 0,
+  "recommended_direct_sync_files": [
+    "R/load_prediction_pilot.R",
+    "R/pilot_prediction_controller.R",
+    "R/pilot_prediction_models.R",
+    "R/pilot_prediction_summary.R",
+    "docs/PREDICTION_OPTIONS_BATCH9_ZH.md",
+    "docs/PREDICTION_PILOT_BATCH9_ZH.md",
+    "scripts/restore_batch9_audit.py",
+    "scripts/run_batch9_pilot.R",
+    "tests/run_batch9_tests.R",
+    "tests/test_prediction9_interfaces.R",
+    "tests/test_prediction_controller.R",
+    "tests/test_prediction_models.R",
+    "results/batch9_delivery/batch9_audits.tar.xz",
+    "results/batch9_delivery/archive_manifest.json",
+    "results/batch9_delivery/README.md"
+  ],
+  "transport_note": "The binary archive plus SHA256 manifest carries all 137 exact audit/source/report files; base64 and ZIP are optional duplicate transports. Synchronization/readme status may be updated separately, without changing this archive or historical artifacts.",
+  "errors": []
+}
