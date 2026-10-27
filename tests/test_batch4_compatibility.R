@@ -36,9 +36,13 @@ run_batch4_compatibility_tests <- function() {
         "the original complete component list validates")
   check(identical(.Random.seed, caller_seed) && identical(RNGkind(), caller_kind),
         "factory and explicit validation leave caller RNG untouched")
-  check(identical(tail(names(formals(simulate_complete_trial)), 1L), "component_streams") &&
-        is.null(formals(simulate_complete_trial)$component_streams),
-        "optional component_streams is trailing and defaults to NULL")
+  old_formals <- c("target_rule", "design_spec", "scenario_spec", "run_spec",
+    "failure_dir", "test_mode", "stage1_fixture", "fault_controls", "component_streams")
+  check(identical(head(names(formals(simulate_complete_trial)), length(old_formals)), old_formals) &&
+        is.null(formals(simulate_complete_trial)$component_streams) &&
+        identical(tail(names(formals(simulate_complete_trial)), 1L), "stage2_reservoir") &&
+        is.null(formals(simulate_complete_trial)$stage2_reservoir),
+        "old positional arguments/default streams preserved; optional reservoir appended")
   check(rejects(.validate_complete_trial_component_streams(NULL)),
         "NULL is not an explicit component list")
   check(rejects(.validate_complete_trial_component_streams(streams[-11L])),
