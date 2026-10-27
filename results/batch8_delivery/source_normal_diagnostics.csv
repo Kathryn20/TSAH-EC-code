@@ -1,0 +1,13 @@
+"packet_id","method","numeric_stream","score_mean","score_sd","score_skewness","score_excess_kurtosis","prediction_model","oracle_logit_upper_bound","predicted_score_count","oracle_predicted_fraction_above_true_score_bound"
+"packet01","working",1,-0.502861865810811,0.509362029092236,0.243402366202415,-0.0764153619272854,"unchanged_Normal_logit_score_joint_predictive",,35000,
+"packet01","working",2,-0.502861865810811,0.509362029092236,0.243402366202415,-0.0764153619272854,"unchanged_Normal_logit_score_joint_predictive",,35000,
+"packet01","working",3,-0.502861865810811,0.509362029092236,0.243402366202415,-0.0764153619272854,"unchanged_Normal_logit_score_joint_predictive",,35000,
+"packet01","oracle_population_density_ratio",1,-0.525521932565434,0.000216450640428233,-3.00055529961143,8.69781764197699,"unchanged_Normal_logit_score_joint_predictive",-0.525424423187143,35000,0.330371428571429
+"packet01","oracle_population_density_ratio",2,-0.525521932565434,0.000216450640428233,-3.00055529961143,8.69781764197699,"unchanged_Normal_logit_score_joint_predictive",-0.525424423187143,35000,0.332628571428571
+"packet01","oracle_population_density_ratio",3,-0.525521932565434,0.000216450640428233,-3.00055529961143,8.69781764197699,"unchanged_Normal_logit_score_joint_predictive",-0.525424423187143,35000,0.3288
+"packet02","working",1,-0.649874596120947,0.458910219137438,0.00466613822050449,-0.534510821077935,"unchanged_Normal_logit_score_joint_predictive",,35000,
+"packet02","working",2,-0.649874596120947,0.458910219137438,0.00466613822050449,-0.534510821077935,"unchanged_Normal_logit_score_joint_predictive",,35000,
+"packet02","working",3,-0.649874596120947,0.458910219137438,0.00466613822050449,-0.534510821077935,"unchanged_Normal_logit_score_joint_predictive",,35000,
+"packet02","oracle_population_density_ratio",1,-0.525555176111526,0.000589070504996285,-7.14431212771277,52.6346865089831,"unchanged_Normal_logit_score_joint_predictive",-0.525424423187143,35000,0.411142857142857
+"packet02","oracle_population_density_ratio",2,-0.525555176111526,0.000589070504996285,-7.14431212771277,52.6346865089831,"unchanged_Normal_logit_score_joint_predictive",-0.525424423187143,35000,0.413771428571429
+"packet02","oracle_population_density_ratio",3,-0.525555176111526,0.000589070504996285,-7.14431212771277,52.6346865089831,"unchanged_Normal_logit_score_joint_predictive",-0.525424423187143,35000,0.413742857142857
