@@ -2,6 +2,12 @@
 
 Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (TSAH-EC) design.
 
+Batch 4 now adds serial repetition, explicit component streams, checkpoint/resume,
+honest-denominator summaries, and small workflow/runtime pilots. See
+[the Batch 4 report](docs/SIMULATION_BATCH4_ZH.md). Its 70 completed executions
+are implementation/cost checks using a test-only mapping, not calibration or
+independent validation.
+
 ## Design overview
 
 Adapted from Section 2 (Design Overview) of the Overleaf manuscript.
