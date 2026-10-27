@@ -102,11 +102,13 @@ reference pi0=.02208022397、pi1=.84253667845均复现，但该pair没有进入�
 第四批125项兼容检查、既有单条162项及n49/x30/M52/第三批原科学对象精确回放通过。
 第四批参数断言更新为“旧参数顺序保留、新可选参数追加”，继续验证原默认随机流和科学数值。
 初次接口断言及修正后的日志均保留；没有用新数值覆盖旧结果。
-另保存planning/reference算术audit、实际resume及artifact核验报告。
+另有268项planning/reference算术检查、12项实际resume检查及841项artifact/数学核验通过。
 
 完整audit预先指定为各候选H0/H1的replicate1；六条恰好都是early stop或M=0，原包保持不变。
 为检查实际Stage 2链，另对保存顺序中首次进入Stage 2的任务做一次明确标记的同样本audit replay；
 不按最终显著性挑选、不增加Monte Carlo记录、不参与选规则或validation。
+该回放为首个候选H0的replicate3：实际E=140、CC=46、locked EC=113，保留100次bootstrap。
+回放record、streams和科学内容哈希与原checkpoint一致；final Source PS只见186名RCT及113名EC。
 
 本地结果：results/batch5_debug/20261026_batch5/；检查：results/batch5_verification/。
 紧凑GitHub交付及可核验二进制transport：results/batch5_delivery/。
