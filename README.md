@@ -8,6 +8,13 @@ honest-denominator summaries, and small workflow/runtime pilots. See
 are implementation/cost checks using a test-only mapping, not calibration or
 independent validation.
 
+Batch 5 adds candidate mapping/reference screening, paired complete-hybrid
+evaluation, Monte Carlo bounds and debug-only rule selection. See
+[the Batch 5 report](docs/HYBRID_CALIBRATION_BATCH5_ZH.md). The authorized
+six-pair subgrid advanced three mappings; 120 candidate-level executions
+completed with an empty selection under the R20 debug budget. No formal
+calibration or independent validation has been run.
+
 ## Design overview
 
 Adapted from Section 2 (Design Overview) of the Overleaf manuscript.
