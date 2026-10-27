@@ -2,6 +2,8 @@
 
 Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (TSAH-EC) design.
 
+Batch 8 adds isolated working Source PS versus oracle population-density-ratio diagnostics/planning and nested B/B_boot precision pilots. See [the Batch 8 report](docs/SOURCE_PRECISION_PILOT_BATCH8_ZH.md). Two baseline packets supported 12 working fixed-input Stage 2 paths and 12 frozen-data bootstrap jobs; the oracle never enters final analysis. These conditional diagnostics do not certify numerical precision or change production budgets. No formal calibration or validation was run.
+
 Batch 7 connects the production calibration evidence producer, recomputing adapter, winner/frozen-design handoff and explicit independent-validation dispatcher. See [the Batch 7 report](docs/CALIBRATION_VALIDATION_HANDOFF_BATCH7_ZH.md). Local/synthetic checks and 30 calibration-handoff plus 10 independent-fixture debug trials passed their engineering checks; the actual selection remains null and the fixture classification is inconclusive. Formal calibration and formal validation executions are both zero.
 
 Batch 4 now adds serial repetition, explicit component streams, checkpoint/resume,
