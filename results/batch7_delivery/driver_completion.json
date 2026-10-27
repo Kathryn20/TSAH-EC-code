@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "calibration_debug_requested": 30,
+  "validation_fixture_debug_requested": 10,
+  "new_random_trial_count": 40,
+  "calibration_evidence_status": "no_admissible_design",
+  "selected_candidate_id": null,
+  "formal_readiness": "not_ready_no_selected_rule",
+  "validation_debug_classification": "inconclusive",
+  "formal_validation_status": "not_validated",
+  "formal_calibration_trial_executions": 0,
+  "formal_validation_trial_executions": 0,
+  "validation_fixture_is_calibration_winner": false,
+  "elapsed_sec": 36.630000000000003,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262"
+}
