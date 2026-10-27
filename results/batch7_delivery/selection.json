@@ -1,0 +1,16 @@
+{
+  "status": "no_admissible_design",
+  "selected_candidate_id": null,
+  "selected_summary": null,
+  "ranking": [],
+  "search_complete": true,
+  "mode": "calibration_handoff_debug",
+  "test_only": true,
+  "not_calibrated": true,
+  "calibration_status": "not_calibrated",
+  "validation_status": "not_performed",
+  "interpretation": "Workflow/unit output only; not formal calibration evidence.",
+  "calibration_id": "batch7_calibration_handoff_debug_20261027",
+  "search_signature": "4e4746d5567d9d6f1776a1f54a6ec5c8",
+  "reason": "no_candidate_met_MC_and_enrollment_criteria"
+}
