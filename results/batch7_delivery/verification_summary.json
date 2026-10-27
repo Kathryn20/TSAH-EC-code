@@ -1,0 +1,50 @@
+{
+  "batch": 7,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "manuscript_modified": false,
+  "production_capabilities": [
+    "calibration_producer",
+    "recomputing_adapter",
+    "winner_and_frozen_bundle",
+    "explicit_formal_validation_plan_and_dispatcher"
+  ],
+  "actual_selected_candidate_id": null,
+  "formal_readiness": "not_ready_no_selected_rule",
+  "calibration_handoff_debug_trials": 30,
+  "validation_fixture_debug_trials": 10,
+  "random_trial_total": 40,
+  "engineering_errors": 0,
+  "unknown_decisions": 0,
+  "formal_calibration_trial_executions": 0,
+  "formal_validation_trial_executions": 0,
+  "validation_debug_classification": "inconclusive",
+  "formal_validation_status": "not_validated",
+  "new_local_checks": 113,
+  "compatibility_checks": {
+    "batch4": 125,
+    "batch5": 156,
+    "batch6": 152,
+    "single_trial": 162
+  },
+  "same_sample_complete_and_historical_regression": "passed",
+  "synthetic_unit_handoff": "producer_adapter_freeze_succeeded_test_only_formal_rejected",
+  "synthetic_random_complete_trial_calls": 0,
+  "actual_resume_checks": 9,
+  "actual_resume_kernel_calls": 0,
+  "actual_resume_protected_files": 57,
+  "actual_resume_completed_checkpoint_count": 40,
+  "independent_artifact_math_checks": 218,
+  "unchanged_engine_files": 13,
+  "unchanged_candidate_function_expressions": 7,
+  "unchanged_historical_files": 940,
+  "new_component_states": 220,
+  "prior_registered_states": 1430,
+  "additional_random_trials_after_initial_40": 0,
+  "production_runtime_limit": "formal capabilities exercised by local/mocked paths only; no genuine formal winner or formal Monte Carlo execution",
+  "remaining_scientific_work": [
+    "formal calibration and actual eligible winner",
+    "independent formal plan and run only after valid handoff",
+    "previous working Source PS vs oracle and precision-stability pilot",
+    "clinical review specifications beyond explicit synthetic DGP assumption"
+  ]
+}
