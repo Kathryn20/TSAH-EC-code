@@ -1,4 +1,4 @@
-# Batch 6 frozen-rule handoff and readiness only; no RNG or patient generation.
+# Frozen-rule handoff/readiness; checks never allocate RNG or patient data.
 # Source: manuscript 3862145, Section 4.2 and Supplement S2 freeze/validation.
 # Planning-map integrity remains separate from evidence of actual calibration.
 
@@ -53,6 +53,8 @@
 # producer or accepting a manually asserted passed flag. Output is a contract,
 # not a ready/calibrated/validated artifact. No data or RNG are touched.
 validation_handoff_contract <- function() {
+  connected <- exists("adapt_calibration_evidence", mode = "function") &&
+    exists("freeze_calibration_winner", mode = "function")
   list(schema = "tsah_validation_handoff_contract_v1",
     required_calibration_evidence = c("calibration_id", "mode", "search_complete",
       "selected_candidate_id", "selection_provenance", "requested_trial_records",
@@ -66,15 +68,16 @@ validation_handoff_contract <- function() {
       "independent_validation_not_yet_required_to_have_passed"),
     dependencies = c("production_calibration_artifact_producer",
                      "formal_calibration_evidence_adapter"),
-    implemented_scope = "readiness_and_debug_fixture_handoff_only",
-    production_handoff_connected = FALSE)
+    implemented_scope = if (connected) "recomputed_production_evidence_and_frozen_handoff" else
+      "readiness_and_debug_fixture_handoff_only",
+    production_handoff_connected = connected)
 }
 
 # Purpose: stop the formal entry before allocating random streams or data when
 # no genuine calibration winner is available. Inputs: selection and optional
 # frozen bundle/evidence. Output: structured pre-RNG readiness with zero trials.
-# The production calibration producer is not implemented by Batches 5/6; this
-# function deliberately cannot turn arbitrary fields into a formal certificate.
+# With the production loader, the adapter recomputes evidence before declaring
+# readiness. Legacy/debug-only loaders retain an explicit unavailable state.
 check_validation_readiness <- function(selection, frozen_bundle = NULL,
                                        calibration_evidence = NULL) {
   if (is.character(selection) && length(selection) == 1L && !is.na(selection)) {
@@ -114,9 +117,48 @@ check_validation_readiness <- function(selection, frozen_bundle = NULL,
   contract <- validation_handoff_contract()
   evidence_names <- if (is.list(calibration_evidence)) names(calibration_evidence) else character()
   missing <- setdiff(contract$required_calibration_evidence, evidence_names)
-  response("not_ready_formal_calibration_handoff_unavailable",
-    c("Production calibration artifact producer/evidence adapter is not connected.",
-      "Manual status or admissible fields do not substitute for traceable calibration evidence."), missing)
+  if (!contract$production_handoff_connected) {
+    return(response("not_ready_formal_calibration_handoff_unavailable",
+      c("Production calibration artifact producer/evidence adapter is not connected.",
+        "Manual status or admissible fields do not substitute for traceable calibration evidence."), missing))
+  }
+  if (is.null(calibration_evidence)) {
+    return(response("not_ready_missing_calibration_evidence",
+      "The original calibration evidence is required; selected/passed flags are insufficient.", missing))
+  }
+  adapted <- adapt_calibration_evidence(calibration_evidence, verify_sources = TRUE)
+  if (!isTRUE(adapted$ready)) {
+    return(response(if (isTRUE(adapted$test_only)) "not_ready_debug_only_calibration_source" else
+      paste0("not_ready_", adapted$status),
+      paste0("Recomputed calibration handoff status: ", adapted$status)))
+  }
+  if (!identical(id, adapted$selection$selected_candidate_id)) {
+    stop("The supplied selection is not the winner recomputed from calibration evidence.", call. = FALSE)
+  }
+  if (is.null(frozen_bundle)) {
+    return(response("not_ready_missing_frozen_bundle", "Supply the frozen bundle produced from the same calibration evidence."))
+  }
+  if (!identical(frozen_bundle, adapted$frozen_design)) {
+    stop("The supplied frozen bundle differs from the recomputed calibration winner.", call. = FALSE)
+  }
+  if (!identical(frozen_bundle$schema, "tsah_frozen_calibrated_design_v1") ||
+      !identical(frozen_bundle$mode, "formal_validation") ||
+      !identical(frozen_bundle$test_only, FALSE)) {
+    return(response("not_ready_debug_only_frozen_bundle", "Only a production calibration winner can enter formal validation."))
+  }
+  if (!exists(".validate_frozen_calibrated_bundle", mode = "function")) {
+    return(response("not_ready_formal_validation_runtime_unavailable", "Load the production independent-validation entry."))
+  }
+  .validate_frozen_calibrated_bundle(frozen_bundle, verify_sources = TRUE)
+  list(ready = TRUE, status = "ready", stage = "pre_rng_pre_data",
+    formal_trials_planned = 0L, formal_trials_executed = 0L,
+    selected_candidate_id = id, calibration_id = frozen_bundle$calibration_id,
+    evidence_signature = frozen_bundle$evidence_signature,
+    frozen_design_id = frozen_bundle$frozen_design_id,
+    reasons = "Calibration evidence, unique selected winner and frozen implementation recomputed and consistent.",
+    missing_handoff_fields = character(), dependencies = character(),
+    formal_validation_status = "not_performed",
+    interpretation = "Handoff readiness is not independent-validation passing; an explicit sealed validation plan is still required.")
 }
 
 .validate_validation_debug_design <- function(target_rule, design_spec, scenario_specs) {
@@ -220,6 +262,13 @@ make_validation_debug_fixture <- function(
 # Purpose: reject tampering, changed methods/budgets or source drift before data.
 # Input: one sealed outer fixture and explicit mode. Output: TRUE or input error.
 validate_frozen_validation_bundle <- function(bundle, mode = "validation_debug", verify_sources = TRUE) {
+  if (identical(mode, "formal_validation") &&
+      is.list(bundle) && identical(bundle$schema, "tsah_frozen_calibrated_design_v1")) {
+    if (!exists(".validate_frozen_calibrated_bundle", mode = "function")) {
+      stop("Load the production validation bundle validator.", call. = FALSE)
+    }
+    return(.validate_frozen_calibrated_bundle(bundle, verify_sources))
+  }
   if (!identical(mode, "validation_debug")) {
     stop("A debug fixture cannot enter formal validation.", call. = FALSE)
   }
