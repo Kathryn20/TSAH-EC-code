@@ -1,0 +1,13 @@
+{
+  "status": "no_candidate_met_debug_MC_criterion",
+  "selected_candidate_id": null,
+  "selected_summary": null,
+  "ranking": [],
+  "search_complete": true,
+  "mode": "calibration_debug",
+  "test_only": true,
+  "not_calibrated": true,
+  "calibration_status": "not_calibrated",
+  "validation_status": "not_performed",
+  "interpretation": "No rule selected under the debug budget; this is not a rejection of the design under formal budgets."
+}
