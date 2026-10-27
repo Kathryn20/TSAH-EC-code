@@ -1,4 +1,4 @@
-# Small serial workflow/runtime pilots only; not calibration or validation.
+# Finite serial debug trials; no formal calibration or validation.
 # Source: manuscript 3862145 Sections 7.1/7.3 and Supplement S2/S3; budgets
 # below are supplied explicitly by the caller, not chosen from trial outcomes.
 
@@ -115,10 +115,13 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
                                 representative_tasks = character(),
                                 source_files = sort(list.files("R", pattern = "\\.R$",
                                                                full.names = TRUE)),
-                                calibration_context = NULL) {
+                                calibration_context = NULL, validation_context = NULL) {
   if (!is.character(phase) || length(phase) != 1L || is.na(phase) ||
-      !phase %in% c("workflow", "runtime", "calibration_debug")) {
-    stop("phase must be workflow/runtime/calibration_debug.", call. = FALSE)
+      !phase %in% c("workflow", "runtime", "calibration_debug", "validation_debug")) {
+    stop("phase must be workflow/runtime/calibration_debug/validation_debug.", call. = FALSE)
+  }
+  if (!is.null(calibration_context) && !is.null(validation_context)) {
+    stop("Calibration and validation contexts must be separate.", call. = FALSE)
   }
   if (identical(phase, "calibration_debug")) {
     required_context <- c("schema", "task_namespace", "streams", "rng_schedule",
@@ -136,6 +139,26 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   } else if (!is.null(calibration_context)) {
     stop("Historical workflow/runtime phases cannot accept calibration context.", call. = FALSE)
   }
+  if (identical(phase, "validation_debug")) {
+    required_context <- c("schema", "task_namespace", "streams", "rng_schedule",
+      "shared_reservoirs", "frozen_design_id", "validation_id",
+      "validation_plan_signature", "target_rule_id")
+    .simulation_fields(validation_context, required_context, "validation_context")
+    if (!identical(validation_context$schema, "tsah_validation_context_v1")) {
+      stop("Unknown validation debug context schema.", call. = FALSE)
+    }
+    for (name in c("task_namespace", "frozen_design_id", "validation_id",
+                   "validation_plan_signature", "target_rule_id")) {
+      .batch4_string(validation_context[[name]], name)
+    }
+    if (!identical(validation_context$target_rule_id, target_rule$rule_id)) {
+      stop("Validation context does not bind the supplied frozen planning map.", call. = FALSE)
+    }
+  } else if (!is.null(validation_context)) {
+    stop("Only validation_debug accepts a validation context.", call. = FALSE)
+  }
+  # Shared transport logic only; the two identities/schemas remain distinct.
+  provided_context <- if (!is.null(validation_context)) validation_context else calibration_context
   .simulation_fields(scenarios, names(scenarios), "scenarios")
   if (!length(scenarios) || !all(names(scenarios) %in% c("H0", "H1"))) {
     stop("Supply explicitly prepared H0/H1 scenarios.", call. = FALSE)
@@ -158,25 +181,25 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
     scenario <- scenarios[[scenario_id]]
     validate_simulation_scenario(scenario)
     if (!identical(scenario$scenario_id, scenario_id)) stop("Scenario key disagrees with its ID.", call. = FALSE)
-    if (is.null(calibration_context)) {
+    if (is.null(provided_context)) {
       rng <- make_trial_batch_streams(master_seed, phase, scenario_id, max(profiles$R))
     } else {
-      common <- calibration_context$streams[[scenario_id]]
-      reservoirs <- calibration_context$shared_reservoirs[[scenario_id]]
+      common <- provided_context$streams[[scenario_id]]
+      reservoirs <- provided_context$shared_reservoirs[[scenario_id]]
       if (!is.list(common) || !identical(names(common), as.character(seq_len(max(profiles$R)))) ||
           !is.list(reservoirs) || !identical(names(reservoirs), names(common))) {
-        stop("Calibration streams/reservoirs must cover every requested replicate.", call. = FALSE)
+        stop("Explicit debug streams/reservoirs must cover every requested replicate.", call. = FALSE)
       }
       for (rep_id in names(common)) {
         .validate_complete_trial_component_streams(common[[rep_id]])
         validate_stage2_reservoir(reservoirs[[rep_id]], scenario, common[[rep_id]])
       }
-      explicit_schedule <- calibration_context$rng_schedule
+      explicit_schedule <- provided_context$rng_schedule
       if (!is.data.frame(explicit_schedule) ||
           !all(c("scenario_id", "replicate_id", "component", "rng_state") %in% names(explicit_schedule)) ||
           anyNA(explicit_schedule[c("scenario_id", "replicate_id", "component", "rng_state")]) ||
           any(!explicit_schedule$scenario_id %in% names(scenarios))) {
-        stop("Calibration context requires its explicit RNG schedule.", call. = FALSE)
+        stop("Explicit debug context requires its RNG schedule.", call. = FALSE)
       }
       expected_schedule <- do.call(rbind, lapply(names(common), function(rep_id) {
         data.frame(replicate_id = as.integer(rep_id), component = names(common[[rep_id]]),
@@ -190,7 +213,12 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
       if (nrow(actual_schedule) != nrow(expected_schedule) ||
           anyDuplicated(key(actual_schedule)) || anyNA(index) ||
           !identical(actual_schedule$rng_state[index], expected_schedule$rng_state)) {
-        stop("Calibration audit schedule disagrees with actual component streams.", call. = FALSE)
+        stop("Debug audit schedule disagrees with actual component streams.", call. = FALSE)
+      }
+      if (identical(phase, "validation_debug") &&
+          (!"phase" %in% names(explicit_schedule) ||
+           anyNA(explicit_schedule$phase) || any(explicit_schedule$phase != "validation_debug"))) {
+        stop("Validation streams require their own correctly labelled namespace.", call. = FALSE)
       }
       rng <- list(streams = common,
         schedule = explicit_schedule[explicit_schedule$scenario_id == scenario_id, , drop = FALSE])
@@ -204,8 +232,8 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
       validate_complete_trial_inputs(target_rule, design_spec, scenario, run)
       for (rep_id in seq_len(profile$R)) {
         task_id <- paste(phase, scenario_id, profile$profile_id, sprintf("%05d", rep_id), sep = "__")
-        if (!is.null(calibration_context)) {
-          task_id <- paste(calibration_context$task_namespace, task_id, sep = "__")
+        if (!is.null(provided_context)) {
+          task_id <- paste(provided_context$task_namespace, task_id, sep = "__")
         }
         tasks[[length(tasks) + 1L]] <- data.frame(task_id = task_id, phase = phase,
           scenario_id = scenario_id, profile_id = profile$profile_id,
@@ -220,6 +248,11 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   if (!is.null(calibration_context)) {
     tasks$candidate_id <- calibration_context$candidate_id
     tasks$search_signature <- calibration_context$search_signature
+  }
+  if (!is.null(validation_context)) {
+    tasks$frozen_design_id <- validation_context$frozen_design_id
+    tasks$validation_id <- validation_context$validation_id
+    tasks$validation_plan_signature <- validation_context$validation_plan_signature
   }
   if (!is.character(representative_tasks) || anyNA(representative_tasks) ||
       anyDuplicated(representative_tasks) || any(!representative_tasks %in% tasks$task_id)) {
@@ -238,6 +271,10 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   if (!is.null(calibration_context)) {
     out$calibration_context <- calibration_context
     out$rng_scheme <- "explicit_calibration_debug_common_components_and_reservoirs_v1"
+  }
+  if (!is.null(validation_context)) {
+    out$validation_context <- validation_context
+    out$rng_scheme <- "explicit_independent_validation_debug_components_v1"
   }
   out$batch_signature <- .simulation_signature(out)
   out
@@ -284,7 +321,8 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
       stop("Trial record field is not scalar: ", name, call. = FALSE)
     }
     if (name %in% c("task_id", "phase", "scenario_id", "profile_id", "replicate_id",
-        "B", "B_boot", "master_seed", "rule_id", "status", "candidate_id", "search_signature")) next
+        "B", "B_boot", "master_seed", "rule_id", "status", "candidate_id", "search_signature",
+        "frozen_design_id", "validation_id", "validation_plan_signature")) next
     records[[name]][i] <- record[[name]]
   }
   records$status[i] <- status
@@ -442,16 +480,22 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
       run$search_signature <- batch$calibration_context$search_signature
       run$candidate_id <- batch$calibration_context$candidate_id
     }
+    if (!is.null(batch$validation_context)) {
+      run$frozen_design_id <- batch$validation_context$frozen_design_id
+      run$validation_id <- batch$validation_context$validation_id
+      run$validation_plan_signature <- batch$validation_context$validation_plan_signature
+    }
     result <- NULL
     started <- proc.time()
     attempt <- tryCatch({
-      if (is.null(batch$calibration_context)) {
+      run_context <- if (!is.null(batch$validation_context)) batch$validation_context else batch$calibration_context
+      if (is.null(run_context)) {
         result <- runner(batch$target_rule, batch$design_spec, batch$scenarios[[task$scenario_id]],
           run, failure_dir = file.path(path, "failures", id), component_streams = streams)
       } else {
         result <- runner(batch$target_rule, batch$design_spec, batch$scenarios[[task$scenario_id]],
           run, failure_dir = file.path(path, "failures", id), component_streams = streams,
-          stage2_reservoir = batch$calibration_context$shared_reservoirs[[task$scenario_id]][[as.character(task$replicate_id)]])
+          stage2_reservoir = run_context$shared_reservoirs[[task$scenario_id]][[as.character(task$replicate_id)]])
       }
       elapsed <- proc.time() - started
       if (!is.list(result) || !identical(result$run_status, "completed") ||
