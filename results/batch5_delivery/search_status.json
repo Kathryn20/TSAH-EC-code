@@ -1,0 +1,17 @@
+{
+  "search_id": "batch5_debug_20261026",
+  "search_signature": "9c5cfe8266f67f7d8a62e7c2b20b5cf2",
+  "execution_complete": true,
+  "requested_trials": 120,
+  "completed_trials": 120,
+  "failed_trials": 0,
+  "pending_trials": 0,
+  "threshold_pairs": 6,
+  "unique_mappings": 6,
+  "shortlisted_mappings": 3,
+  "selection_status": "no_candidate_met_debug_MC_criterion",
+  "test_only": true,
+  "calibration_status": "not_calibrated",
+  "independent_validation_run": false,
+  "budget_interpretation": "Finite workflow debugging; no formal admissibility conclusion."
+}
