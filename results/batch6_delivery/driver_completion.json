@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "formal_readiness": "not_ready_no_selected_rule",
+  "formal_trial_executions": 0,
+  "validation_debug_trial_executions": 40,
+  "debug_classification": "inconclusive",
+  "formal_validation_status": "not_validated",
+  "preparation_elapsed_sec": 1.2950000000000002,
+  "invocation_elapsed_sec": 35.881,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "formal_calibration_run": false,
+  "formal_validation_run": false,
+  "interpretation": "One unselected, uncalibrated manuscript fixture; workflow evidence only."
+}
