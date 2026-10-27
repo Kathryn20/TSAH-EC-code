@@ -16,7 +16,8 @@ def restore(destination=None):
     repo = Path(__file__).resolve().parents[1]
     delivery = repo / "results/batch4_delivery"
     spec = json.loads((delivery / "transport_manifest.json").read_text())
-    payload = base64.b64decode((delivery / spec["base64_file"]).read_text())
+    payload = base64.b64decode("".join((delivery / part).read_text()
+                                     for part in spec["base64_files"]))
     if hashlib.sha256(payload).hexdigest() != spec["archive_sha256"]:
         raise ValueError("Archive checksum mismatch; nothing extracted")
     destination = Path(destination).resolve() if destination else repo
