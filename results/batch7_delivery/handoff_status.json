@@ -1,0 +1,10 @@
+{
+  "calibration_id": "batch7_calibration_handoff_debug_20261027",
+  "mode": "calibration_handoff_debug",
+  "status": "no_admissible_design",
+  "selected_candidate_id": null,
+  "readiness": "not_ready_debug_only_calibration_source",
+  "formal_calibration_trial_executions": 0,
+  "debug_trial_executions": 30,
+  "formal_validation_trial_executions": 0
+}
