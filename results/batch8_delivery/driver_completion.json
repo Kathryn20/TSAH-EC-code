@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "requested_atomic_tasks": 39,
+  "completed_atomic_tasks": 39,
+  "baseline_packets": 2,
+  "evaluation_rows": 2000,
+  "source_maximum_banks": 12,
+  "working_Stage2_executions": 12,
+  "fixed_B100_datasets": 4,
+  "bootstrap_numeric_jobs": 12,
+  "complete_two_stage_trials": 0,
+  "formal_calibration_trial_executions": 0,
+  "formal_validation_trial_executions": 0,
+  "oracle_in_final_analysis": false,
+  "precision_certified": false,
+  "elapsed_sec": 100.568,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262"
+}
