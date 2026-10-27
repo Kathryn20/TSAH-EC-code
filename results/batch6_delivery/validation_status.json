@@ -1,0 +1,16 @@
+{
+  "validation_id": "batch6_validation_debug_20261027",
+  "frozen_design_id": "validation-fixture-a53f357579c5b86f",
+  "validation_plan_signature": "daed6c3a6657da4bd4d313e8ec9ce701",
+  "execution_complete": true,
+  "requested_trials": 40,
+  "completed_trials": 40,
+  "failed_trials": 0,
+  "pending_trials": 0,
+  "debug_classification": "inconclusive",
+  "formal_validation_status": "not_validated",
+  "formal_trial_executions": 0,
+  "test_only": true,
+  "validation_data_used_for_calibration": false,
+  "interpretation": "Independent workflow debugging of an unselected, uncalibrated fixture only."
+}
