@@ -115,12 +115,15 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
                                 representative_tasks = character(),
                                 source_files = sort(list.files("R", pattern = "\\.R$",
                                                                full.names = TRUE)),
-                                calibration_context = NULL, validation_context = NULL) {
+                                calibration_context = NULL, validation_context = NULL,
+                                production_context = NULL) {
   if (!is.character(phase) || length(phase) != 1L || is.na(phase) ||
-      !phase %in% c("workflow", "runtime", "calibration_debug", "validation_debug")) {
+      !phase %in% c("workflow", "runtime", "calibration_debug", "validation_debug",
+                    "calibration_handoff_debug", "calibration", "validation")) {
     stop("phase must be workflow/runtime/calibration_debug/validation_debug.", call. = FALSE)
   }
-  if (!is.null(calibration_context) && !is.null(validation_context)) {
+  if (sum(!vapply(list(calibration_context, validation_context, production_context),
+                  is.null, logical(1))) > 1L) {
     stop("Calibration and validation contexts must be separate.", call. = FALSE)
   }
   if (identical(phase, "calibration_debug")) {
@@ -157,8 +160,16 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   } else if (!is.null(validation_context)) {
     stop("Only validation_debug accepts a validation context.", call. = FALSE)
   }
-  # Shared transport logic only; the two identities/schemas remain distinct.
-  provided_context <- if (!is.null(validation_context)) validation_context else calibration_context
+  if (!is.null(production_context)) {
+    if (!exists(".production_validate_context", mode = "function")) stop("Load the production runtime contract first.")
+    .production_validate_context(production_context, phase, target_rule)
+  } else if (phase %in% c("calibration_handoff_debug", "calibration", "validation")) {
+    stop("Production phases require a bound execution context.")
+  }
+  # Shared transport only; production identity is a separate explicit contract.
+  provided_context <- if (!is.null(production_context)) production_context else if (!is.null(validation_context)) {
+    validation_context
+  } else calibration_context
   .simulation_fields(scenarios, names(scenarios), "scenarios")
   if (!length(scenarios) || !all(names(scenarios) %in% c("H0", "H1"))) {
     stop("Supply explicitly prepared H0/H1 scenarios.", call. = FALSE)
@@ -254,6 +265,11 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
     tasks$validation_id <- validation_context$validation_id
     tasks$validation_plan_signature <- validation_context$validation_plan_signature
   }
+  if (!is.null(production_context)) {
+    for (name in intersect(c("calibration_id", "candidate_id", "search_signature",
+        "frozen_design_id", "validation_id", "validation_plan_signature", "evidence_signature"),
+        names(production_context))) tasks[[name]] <- production_context[[name]]
+  }
   if (!is.character(representative_tasks) || anyNA(representative_tasks) ||
       anyDuplicated(representative_tasks) || any(!representative_tasks %in% tasks$task_id)) {
     stop("representative_tasks must be unique, predeclared task IDs.", call. = FALSE)
@@ -275,6 +291,12 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   if (!is.null(validation_context)) {
     out$validation_context <- validation_context
     out$rng_scheme <- "explicit_independent_validation_debug_components_v1"
+  }
+  if (!is.null(production_context)) {
+    out$production_context <- production_context
+    out$test_only <- production_context$test_only
+    out$calibration_status <- if (production_context$purpose == "validation") "calibrated" else "not_calibrated"
+    out$rng_scheme <- "explicit_bound_production_components_v1"
   }
   out$batch_signature <- .simulation_signature(out)
   out
@@ -312,6 +334,13 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   records$not_calibrated <- TRUE
   records$calibration_status <- "not_calibrated"
   records$validation_status <- "not_performed"
+  if (!is.null(batch$production_context)) {
+    records$test_only <- batch$production_context$test_only
+    records$calibration_status <- batch$calibration_status
+    records$not_calibrated <- batch$production_context$purpose != "validation"
+    for (name in c("execution_origin", "execution_context_signature", "kernel_record_signature",
+                   "kernel_run_type")) records[[name]] <- NA_character_
+  }
   records
 }
 
@@ -322,7 +351,8 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
     }
     if (name %in% c("task_id", "phase", "scenario_id", "profile_id", "replicate_id",
         "B", "B_boot", "master_seed", "rule_id", "status", "candidate_id", "search_signature",
-        "frozen_design_id", "validation_id", "validation_plan_signature")) next
+        "frozen_design_id", "validation_id", "validation_plan_signature", "calibration_id",
+        "evidence_signature")) next
     records[[name]][i] <- record[[name]]
   }
   records$status[i] <- status
@@ -401,10 +431,13 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
   if (!is.logical(resume) || length(resume) != 1L || is.na(resume) ||
       (!is.null(progress) && !is.function(progress))) stop("Invalid resume/progress control.", call. = FALSE)
   if (!is.null(test_runner) && (!is.function(test_runner) ||
-      !all(startsWith(batch$tasks$profile_id, "unit_test")))) {
+      !all(startsWith(batch$tasks$profile_id, "unit_test")) ||
+      (!is.null(batch$production_context) && !isTRUE(batch$production_context$test_only)))) {
     stop("Injected test runners require unit_test profile IDs.", call. = FALSE)
   }
-  runner <- if (is.null(test_runner)) simulate_complete_trial else test_runner
+  runner <- if (!is.null(test_runner)) test_runner else if (!is.null(batch$production_context)) {
+    simulate_production_trial
+  } else simulate_complete_trial
   if (!requireNamespace("jsonlite", quietly = TRUE)) stop("jsonlite is required.", call. = FALSE)
   path <- .complete_audit_directory(output_dir, must_be_new = !resume)
   if (resume) {
@@ -485,10 +518,20 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
       run$validation_id <- batch$validation_context$validation_id
       run$validation_plan_signature <- batch$validation_context$validation_plan_signature
     }
+    if (!is.null(batch$production_context)) {
+      # Per-trial specs retain small provenance, not every trial's reservoir.
+      run$production_execution_context <- batch$production_context[setdiff(
+        names(batch$production_context), c("streams", "rng_schedule", "shared_reservoirs"))]
+      run$production_execution_context$execution_context_signature <- .simulation_signature(batch$production_context)
+      run$mode <- batch$production_context$mode
+      run$test_only <- batch$production_context$test_only
+    }
     result <- NULL
     started <- proc.time()
     attempt <- tryCatch({
-      run_context <- if (!is.null(batch$validation_context)) batch$validation_context else batch$calibration_context
+      run_context <- if (!is.null(batch$production_context)) batch$production_context else if (!is.null(batch$validation_context)) {
+        batch$validation_context
+      } else batch$calibration_context
       if (is.null(run_context)) {
         result <- runner(batch$target_rule, batch$design_spec, batch$scenarios[[task$scenario_id]],
           run, failure_dir = file.path(path, "failures", id), component_streams = streams)
@@ -514,7 +557,25 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
         # Existing representative packets are preserved after an interrupted
         # write. A retry obtains an explicitly numbered, entirely new packet.
         if (dir.exists(audit_path)) audit_path <- paste0(audit_path, "__attempt", manifest$attempts[[id]])
-        write_complete_trial_audit(result, audit_path)
+        audit_view <- result
+        if (!is.null(result$production_execution)) {
+          # The legacy writer validates its original schema. Preserve that view
+          # exactly, and attach outer runtime evidence as separate artifacts.
+          audit_view$run_type <- "single_complete_trial_debug"
+          audit_view$record <- result$kernel_record
+          audit_view$run_spec <- result$kernel_run_spec
+        }
+        write_complete_trial_audit(audit_view, audit_path)
+        if (!is.null(result$production_execution)) {
+          .batch4_rds(result$production_execution, file.path(audit_path, "production_execution.rds"))
+          .batch4_rds(result$kernel_record, file.path(audit_path, "legacy_kernel_record.rds"))
+          .batch4_rds(result$record, file.path(audit_path, "production_record.rds"))
+          .batch4_rds(result$run_spec, file.path(audit_path, "production_run_spec.rds"))
+          extra <- file.path(audit_path,c("production_execution.rds","legacy_kernel_record.rds",
+            "production_record.rds","production_run_spec.rds"))
+          .batch4_csv(data.frame(file=basename(extra),md5=unname(tools::md5sum(extra)),
+            bytes=as.numeric(file.info(extra)$size)), file.path(audit_path,"production_artifact_manifest.csv"))
+        }
       }
       times <- rbind(times, .batch4_time_rows(task, "representative_audit_io",
                                              proc.time()[["elapsed"]] - io))
@@ -522,6 +583,10 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
       saved <- list(schema = "tsah_ec_pilot_trial_v1", batch_signature = batch$batch_signature,
         task_id = id, task = task, status = "completed", record = result$record,
         streams = streams, run_spec = run, timings = times, runtime = runtime)
+      if (!is.null(result$production_execution)) {
+        saved$production_execution <- result$production_execution
+        saved$kernel_record <- result$kernel_record
+      }
       io <- proc.time()[["elapsed"]]
       checkpoint <- file.path(path, "trials", paste0(id, ".rds"))
       .batch4_rds(saved, checkpoint)
