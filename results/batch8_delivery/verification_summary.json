@@ -1,0 +1,60 @@
+{
+  "batch": 8,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "manuscript_modified": false,
+  "mode": "working_oracle_precision_pilot",
+  "oracle_scope": "unscreened_scores_and_planning_only",
+  "oracle_in_final_analysis": false,
+  "baseline_packets": 2,
+  "evaluation_rows": 2000,
+  "atomic_tasks_completed": 39,
+  "engineering_errors": 0,
+  "source_maximum_banks": 12,
+  "unique_predictive_draws": 3000,
+  "prediction_audit_replay": "same streams, deterministic reconstruction, not independent samples",
+  "working_Stage2_executions": 12,
+  "fixed_B100_datasets": 4,
+  "bootstrap_numeric_jobs": 12,
+  "bootstrap_prefix_rows": 36,
+  "bootstrap_bank_attempts": 6000,
+  "initial_Stage2_bootstrap_attempts": 1200,
+  "complete_two_stage_new_trials": 0,
+  "formal_calibration_trial_executions": 0,
+  "formal_validation_trial_executions": 0,
+  "actual_selected_candidate_id": null,
+  "new_local_checks": 152,
+  "source_Firth_checks": 24,
+  "batch7_compatibility_checks": 113,
+  "legacy_single_trial_checks": 162,
+  "historical_same_seed_regression": "passed",
+  "completed_resume_checks": 5,
+  "completed_resume_provider_calls": 0,
+  "protected_resume_files": 56,
+  "independent_artifact_math_checks": 761,
+  "unchanged_historical_files": 1447,
+  "unchanged_statistical_engine_files": 13,
+  "new_physical_rng_states": 50,
+  "prior_registered_states": 1650,
+  "B_working_downstream": "same recruitment lock cohort outcomes estimate SE for these four cases",
+  "oracle_minus_working_planning_ESS_range": [
+    15.473848328228,
+    18.3150393174928
+  ],
+  "oracle_predicted_score_above_known_bound_fraction_range": [
+    0.3288,
+    0.413771428571429
+  ],
+  "bootstrap_SE_CV_range_at_500": [
+    0.00781379537277196,
+    0.043616294472602
+  ],
+  "precision_certified": false,
+  "formal_B_or_B_boot_changed": false,
+  "additional_Stage2_or_bootstrap_banks_after_initial_run": 0,
+  "remaining": [
+    "Normal logit-score prediction adequacy",
+    "selection-adjusted final oracle definition",
+    "predeclared precision assessment on more datasets and formal inner budgets"
+  ],
+  "runtime_sec": 100.568
+}
