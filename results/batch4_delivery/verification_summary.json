@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "new_local_checks": {
+    "summaries": 43,
+    "replicates_resume": 39,
+    "legacy_stream_compatibility": 31,
+    "runtime_helpers": 12
+  },
+  "new_total": 125,
+  "existing_single_trial_checks": 162,
+  "complete_and_historical_regression": "passed",
+  "independent_artifact_checks": 370,
+  "real_trial_executions": 70,
+  "workflow": 40,
+  "runtime": 30,
+  "engineering_failures": 0,
+  "extra_trials_from_resume": 0,
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "remote_commit_checked_before_and_after_pilot": true,
+  "formal_simulation_run": false,
+  "hybrid_calibration_run": false,
+  "independent_validation_run": false
+}
