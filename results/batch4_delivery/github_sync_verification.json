@@ -1,0 +1,105 @@
+{
+  "repository": "Kathryn20/TSAH-EC-code",
+  "method": "authenticated GitHub web editor",
+  "published_paths": [
+    "R/simulation_summary.R",
+    "R/simulation_replicates.R",
+    "R/simulation_pilot.R",
+    "R/load_simulation_pilots.R",
+    "R/simulate_complete_trial.R",
+    "scripts/run_batch4_pilots.R",
+    "scripts/restore_batch4_audit.py",
+    "examples/run_small_workflow_pilot.R",
+    "examples/run_runtime_pilot.R",
+    "tests/run_batch4_tests.R",
+    "tests/test_simulation_summary.R",
+    "tests/test_simulation_replicates.R",
+    "tests/test_batch4_compatibility.R",
+    "tests/test_simulation_pilot.R",
+    "docs/SIMULATION_BATCH4_ZH.md",
+    "README.md",
+    "results/batch4_delivery/README.md",
+    "results/batch4_delivery/verification_summary.json",
+    "results/batch4_delivery/workflow_summary.csv",
+    "results/batch4_delivery/runtime_summary_statistics.csv",
+    "results/batch4_delivery/runtime_costs.csv",
+    "results/batch4_delivery/transport_manifest.json",
+    "results/batch4_delivery/batch4_audits.part01.base64",
+    "results/batch4_delivery/batch4_audits.part02.base64",
+    "results/batch4_delivery/batch4_audits.part03.base64",
+    "results/batch4_delivery/batch4_audits.part04.base64",
+    "results/batch4_delivery/batch4_audits.part05.base64",
+    "results/batch4_delivery/batch4_audits.part06.base64"
+  ],
+  "core_and_entry_text_verification": [
+    {
+      "path": "R/simulate_complete_trial.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/simulation_replicates.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/simulation_summary.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/simulation_pilot.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "R/load_simulation_pilots.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "scripts/run_batch4_pilots.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "scripts/restore_batch4_audit.py",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "examples/run_small_workflow_pilot.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "examples/run_runtime_pilot.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/run_batch4_tests.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_simulation_summary.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_simulation_replicates.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_batch4_compatibility.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "tests/test_simulation_pilot.R",
+      "textMatchesIgnoringTerminalNewline": true
+    },
+    {
+      "path": "results/batch4_delivery/verification_summary.json",
+      "textMatchesIgnoringTerminalNewline": true
+    }
+  ],
+  "comparison_note": "GitHub Code view omits terminal newline; tested-source archive preserves exact bytes.",
+  "remote_transport_parts": 6,
+  "remote_archive_bytes": 987535,
+  "remote_archive_sha256": "f34d8f3d1fdb6b9daf40487682cadfcaacc99f6b0f86cecab70e5daf9091a794",
+  "remote_archive_matches_local": true,
+  "remote_manifest_matches_local": true,
+  "exact_archive_members": 239,
+  "calibration_run": false,
+  "independent_validation_run": false
+}
