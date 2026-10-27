@@ -1,0 +1,135 @@
+{
+  "schema": "tsah_batch6_github_sync_verification_v1",
+  "verified_at_utc": "2026-10-27T14:15:01.767Z",
+  "repository": "Kathryn20/TSAH-EC-code",
+  "branch": "main",
+  "method": "authenticated_github_web_editor",
+  "published_paths": [
+    "R/validation_frozen.R",
+    "R/validation_entry.R",
+    "R/validation_assessment.R",
+    "R/simulation_replicates.R",
+    "R/validation_controller.R",
+    "R/load_validation_debug.R",
+    "scripts/run_batch6_debug.R",
+    "examples/run_independent_validation_debug.R",
+    "tests/run_batch6_tests.R",
+    "tests/test_validation_frozen.R",
+    "tests/test_validation_assessment.R",
+    "tests/test_validation_controller.R",
+    "tests/test_validation_interfaces.R",
+    "scripts/restore_batch6_audit.py",
+    "docs/INDEPENDENT_VALIDATION_BATCH6_ZH.md",
+    "README.md",
+    "results/batch6_delivery/README.md",
+    "results/batch6_delivery/verification_summary.json",
+    "results/batch6_delivery/formal_readiness.json",
+    "results/batch6_delivery/debug_classification.json",
+    "results/batch6_delivery/validation_status.json",
+    "results/batch6_delivery/summary_groups.csv",
+    "results/batch6_delivery/driver_completion.json",
+    "results/batch6_delivery/transport_manifest.json",
+    "results/batch6_delivery/batch6_audits.part01.base64",
+    "results/batch6_delivery/batch6_audits.part02.base64",
+    "results/batch6_delivery/batch6_audits.part03.base64",
+    "results/batch6_delivery/batch6_audits.part04.base64",
+    "results/batch6_delivery/batch6_audits.part05.base64",
+    "results/batch6_delivery/batch6_audits.part06.base64",
+    "results/batch6_delivery/batch6_audits.part07.base64",
+    "results/batch6_delivery/batch6_audits.part08.base64",
+    "results/batch6_delivery/batch6_audits.part09.base64",
+    "results/batch6_delivery/batch6_audits.part10.base64"
+  ],
+  "source_checks": [
+    {
+      "path": "R/validation_frozen.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/validation_entry.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/validation_assessment.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/simulation_replicates.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/validation_controller.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/load_validation_debug.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "scripts/run_batch6_debug.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "examples/run_independent_validation_debug.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/run_batch6_tests.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_validation_frozen.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_validation_assessment.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_validation_controller.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_validation_interfaces.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "scripts/restore_batch6_audit.py",
+      "normalized_text_matches": true
+    }
+  ],
+  "source_comparison": "visible GitHub code view text, terminal whitespace normalized; archive bytes exact",
+  "result_checks": [
+    {
+      "path": "formal_readiness.json",
+      "matches": true
+    },
+    {
+      "path": "debug_classification.json",
+      "matches": true
+    },
+    {
+      "path": "validation_status.json",
+      "matches": true
+    },
+    {
+      "path": "verification_summary.json",
+      "matches": true
+    }
+  ],
+  "archive": {
+    "bytes": 3213804,
+    "sha256": "32ace4f1e0401875de24401b6b77e5ccf900496cb2af37b0a59799c77f72ace1",
+    "matches_manifest": true,
+    "members": 251,
+    "base64_parts": 10
+  },
+  "formal_trial_executions": 0,
+  "validation_debug_trial_executions": 40,
+  "debug_classification": "inconclusive",
+  "formal_validation_status": "not_validated",
+  "pending": [
+    "production calibration winner and evidence producer/adapter",
+    "formal validation execution dispatch and explicit budget"
+  ]
+}
