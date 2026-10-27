@@ -152,7 +152,8 @@ complete_trial_record <- function(context, design_spec, scenario_spec, run_spec,
 simulate_complete_trial <- function(target_rule, design_spec, scenario_spec,
                                      run_spec, failure_dir = "results/simulation_failures",
                                      test_mode = FALSE, stage1_fixture = NULL,
-                                     fault_controls = list(), component_streams = NULL) {
+                                     fault_controls = list(), component_streams = NULL,
+                                     stage2_reservoir = NULL) {
   context <- new.env(parent = emptyenv())
   context$data <- list(stage1 = NULL, historical = NULL, trial_candidates = NULL,
                        truth = NULL)
@@ -205,6 +206,10 @@ simulate_complete_trial <- function(target_rule, design_spec, scenario_spec,
       .validate_complete_trial_component_streams(component_streams)
       streams <- component_streams
     }
+    if (!is.null(stage2_reservoir)) {
+      validate_stage2_reservoir(stage2_reservoir, scenario_spec, streams)
+      context$shared_stage2_reservoir <- stage2_reservoir
+    }
     audit_event(audit, "complete_trial", "started", list(
       run_type = run_spec$mode, source_commit = design_spec$manuscript_commit,
       rule_id = target_rule$rule_id, seed = run_spec$seed, test_mode = test_mode,
@@ -235,8 +240,13 @@ simulate_complete_trial <- function(target_rule, design_spec, scenario_spec,
     config <- make_stage2_compat_config(design_spec, scenario_spec, run_spec,
                                         x = x, M = context$target$M)
     context$stage2_config <- config
-    baselines <- stage("stage2_baseline_generation",
-      generate_stage2_baselines(config$M, scenario_spec, streams, audit))
+    baselines <- stage("stage2_baseline_generation", {
+      if (is.null(stage2_reservoir)) {
+        generate_stage2_baselines(config$M, scenario_spec, streams, audit)
+      } else {
+        consume_stage2_reservoir(config$M, scenario_spec, streams, stage2_reservoir, audit)
+      }
+    })
     context$data$historical <- baselines$historical
     context$data$trial_candidates <- baselines$trial_candidates
     stage1_baseline <- context$data$stage1[c("id", config$covariates)]
