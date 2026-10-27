@@ -1,0 +1,67 @@
+{
+  "schema": "tsah_batch11_transport_v1",
+  "archive_bytes": 489214272,
+  "archive_sha256": "cb0d3d19817c246c711394684f927fa9f1bff488166048e4ba0c56f984573cb1",
+  "manifest_sha256": "284d916e4cad4e9a0c607e490ecbf501620ecf074e510fbbb09647c3085d5b5f",
+  "payload_file_count": 219,
+  "archive_members": 220,
+  "max_volume_bytes": 47185920,
+  "parts": [
+    {
+      "file": "batch11_audits.tar.xz.part01",
+      "bytes": 47185920,
+      "sha256": "4dfa0a224df7131d57dd7610a0d92da98d7fb3e2d09af57dc40ad9c1fba25fde"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part02",
+      "bytes": 47185920,
+      "sha256": "ba621d9874c8d45a940a1217a2cfbe57c6620cb9144ca1df355c6b23a8781280"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part03",
+      "bytes": 47185920,
+      "sha256": "89bf4766659b613a57f6d5a351cb2aa1292d6fdf37ac3c467446c916a51f5e75"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part04",
+      "bytes": 47185920,
+      "sha256": "a7f0fdd82c7b9570693e29fc86efa54432014db940be49a4daf615e9cbc86bec"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part05",
+      "bytes": 47185920,
+      "sha256": "36684e26e44799e2eb9bc14e3d3a494691e1de463291b5c9d6c464ea05e7f5fe"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part06",
+      "bytes": 47185920,
+      "sha256": "78ab99d666194a56f19a578ef2ecdec46644d861c97b9bb707779c143126628c"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part07",
+      "bytes": 47185920,
+      "sha256": "d3fee5fd925a87b766ef196fe6156f6b2e81b1c8b9a1b697982045e3932e247d"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part08",
+      "bytes": 47185920,
+      "sha256": "54ca94ad842c84f07fba3e67c99cd8c39b0057fd69fede38d00f4ae133ddbba9"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part09",
+      "bytes": 47185920,
+      "sha256": "c996eb4bfa8105dca35e8881beda28096fedac566e92aaee997a12c0f08590e0"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part10",
+      "bytes": 47185920,
+      "sha256": "f3266ed79e48ba0a4dd49eee78c05240521bf31b2e7aaac0c708b1b59808e5a9"
+    },
+    {
+      "file": "batch11_audits.tar.xz.part11",
+      "bytes": 17355072,
+      "sha256": "39b162b56ac3884541196d4fd3a8d8cd4350504d02b29b08ab46a92ef2c67c4a"
+    }
+  ],
+  "R_or_simulation_executions": 0
+}
