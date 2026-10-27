@@ -2,6 +2,8 @@
 
 Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (TSAH-EC) design.
 
+Batch 7 connects the production calibration evidence producer, recomputing adapter, winner/frozen-design handoff and explicit independent-validation dispatcher. See [the Batch 7 report](docs/CALIBRATION_VALIDATION_HANDOFF_BATCH7_ZH.md). Local/synthetic checks and 30 calibration-handoff plus 10 independent-fixture debug trials passed their engineering checks; the actual selection remains null and the fixture classification is inconclusive. Formal calibration and formal validation executions are both zero.
+
 Batch 4 now adds serial repetition, explicit component streams, checkpoint/resume,
 honest-denominator summaries, and small workflow/runtime pilots. See
 [the Batch 4 report](docs/SIMULATION_BATCH4_ZH.md). Its 70 completed executions
