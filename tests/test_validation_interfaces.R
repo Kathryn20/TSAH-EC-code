@@ -9,9 +9,9 @@ check <- function(x, label) {
 rejects <- function(expr) inherits(tryCatch({force(expr); NULL}, error = identity), "error")
 check(!exists("prepare_calibration_candidates", mode = "function"), "loader excludes candidate construction")
 check(!exists("run_hybrid_calibration_debug", mode = "function"), "loader excludes calibration controller")
-check(identical(tail(names(formals(prepare_trial_batch)), 2L),
-                 c("calibration_context", "validation_context")),
-      "new validation context appended after original arguments")
+check(identical(tail(names(formals(prepare_trial_batch)), 3L),
+                 c("calibration_context", "validation_context", "production_context")),
+      "historical contexts retain their order before the appended production context")
 check(is.null(formals(prepare_trial_batch)$validation_context), "validation context defaults to NULL")
 selection <- jsonlite::read_json("results/batch5_debug/20261026_batch5/selection.json",
                                 simplifyVector = TRUE)
