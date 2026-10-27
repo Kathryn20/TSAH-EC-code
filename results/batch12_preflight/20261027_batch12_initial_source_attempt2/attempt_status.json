@@ -1,0 +1,9 @@
+{
+  "status": "incomplete_preflight_JSON_null_serialization_error",
+  "error": "Old shared audit JSON helper serializes R NULL as object_type NULL. RDS and calculations valid but JSON null contract not met.",
+  "remedy": "New isolated plain JSON writer with explicit null regression test; old helper and historical outputs unchanged.",
+  "all_patient_bootstrap_trial_formal_execution_counts": 0,
+  "source_snapshot": "source_snapshot",
+  "superseded_by": "../20261027_batch12",
+  "recorded_at": "2026-10-27T21:54:41.628332+00:00"
+}

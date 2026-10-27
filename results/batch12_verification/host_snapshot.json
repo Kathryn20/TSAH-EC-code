@@ -1,0 +1,14 @@
+{
+  "logical_cpus": 8,
+  "physical_cpus": 8,
+  "ram_bytes": 17179869184,
+  "disk_available_bytes": 6938468352,
+  "project_root": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2",
+  "observed_at": "2026-10-27T21:50:23.110739+00:00",
+  "R_version": "R version 4.6.1 (2026-06-24)",
+  "package_versions": {
+    "brglm2": "1.1.1",
+    "detectseparation": "0.4.0",
+    "jsonlite": "2.0.0"
+  }
+}

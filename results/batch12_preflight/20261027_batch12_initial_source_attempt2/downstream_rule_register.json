@@ -1,0 +1,124 @@
+{
+  "schema": "tsah_ec_frozen_downstream_preflight12_v1",
+  "design": {
+    "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+    "kappa": 0.5,
+    "rho_min": 0.10000000000000001,
+    "alpha_star": 0.050000000000000003,
+    "xi": 0.5,
+    "cc_cap_rule": "M",
+    "source_model": "six_main_effects",
+    "test_only": false,
+    "not_calibrated": true
+  },
+  "budget": {
+    "R": 2000,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "main_method": {
+    "source_ps": "working_six_main_effects_MLE_Firth_retry",
+    "prediction": "original_Normal_reference_prior_shared_mu_sigma2",
+    "sensitivity_BB": "excluded_from_formal_primary_search",
+    "empirical": "benchmark_only_excluded",
+    "oracle": "excluded"
+  },
+  "rule_source_fingerprints": [
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_recruitment.R",
+      "md5": "4bbdaee3a98868e83170c3c26b7eba2d"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_stage1.R",
+      "md5": "1d5041be5f045d260762cd733bc94ef5"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_target_size.R",
+      "md5": "460e1cd2447322300ef3ddd0846481cb"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/planning_helpers.R",
+      "md5": "18efe2fbdf1205dae3b29d040d3b54c7"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_analysis.R",
+      "md5": "a73a00658cf5139aef6b12ba5faea090"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_core.R",
+      "md5": "f1c966213dbd6f12630daf88cba616aa"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_data.R",
+      "md5": "bd04d331a705b4408a1dea019c7c513c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_ec.R",
+      "md5": "2604d62d381f15afb0ab5594b15b7b0f"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_source.R",
+      "md5": "a78f2e036aed71464b360c1b6a3de0a5"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulate_complete_trial.R",
+      "md5": "87128cf8cfd234ef17d1a73c4a3f8b7c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_data.R",
+      "md5": "be10fdfb1efa15dddfffc3987ef72415"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_reservoir.R",
+      "md5": "982de838ee93de2dcff9a7bcbb46e596"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/target_size_planning.R",
+      "md5": "d68cd602ec7c0476ffbe45056dd54391"
+    }
+  ],
+  "numerical_controls": "Bound to unchanged prototype config/SourcePS/review/ESS/mixing/bootstrap implementation by file fingerprints; no numeric override",
+  "review": "Existing explicit outcome-blind synthetic-DGP harmonization review; no new clinical exclusion threshold",
+  "preserved": ["Stage1 gate and all continuation paths", "baseline-only EC prediction", "simultaneous checkpoint and pause", "operational screening review ESS lock", "fixed M initial CC commitment and capped top-up", "locked IDs versus eligibility", "final review/PS weights ESS mixing Stage2-only ATE", "bootstrap duplicates and per-resample PS refit", "MLE/Firth retry whole-analysis CC-only fallback", "program/data errors stop and save现场"],
+  "map_integrity_is_calibration_qualification": false,
+  "historical_reference_snapshot": {
+    "manuscript_project": "6a31e0df97c5bf29b22afaf8",
+    "manuscript_commit": "df9e585fae98a6a0570388d68d17a64ac8117f4e",
+    "status": "working_reference_not_calibrated",
+    "n_S": 68,
+    "r_L": 28,
+    "r_U": 45,
+    "experimental_prior": [1, 1],
+    "control_prior": [9, 11],
+    "candidates": [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200],
+    "eta_range": [0.90000000000000002, 0.91000000000000003, 0.92000000000000004, 0.93000000000000005, 0.93999999999999995, 0.94999999999999996, 0.95999999999999996, 0.96999999999999997, 0.97999999999999998, 0.98999999999999999],
+    "theta_U_range": [0.34999999999999998, 0.40000000000000002, 0.45000000000000001, 0.5, 0.55000000000000004, 0.59999999999999998],
+    "theta_L": 0.10000000000000001,
+    "eta": {
+      "object_type": "NULL",
+      "definition": "NULL"
+    },
+    "theta_U": {
+      "object_type": "NULL",
+      "definition": "NULL"
+    },
+    "M": {
+      "object_type": "NULL",
+      "definition": "NULL"
+    },
+    "alpha_star": 0.050000000000000003,
+    "kappa": 0.5,
+    "rho_min": 0.10000000000000001,
+    "cc_cap_rule": "M",
+    "illustration": {
+      "x": 41,
+      "eta": 0.93000000000000005,
+      "theta_U": 0.34999999999999998,
+      "interpretation": "Manuscript illustration only; not a selected mapping"
+    },
+    "calibration_status": "not_performed",
+    "validation_status": "not_performed"
+  },
+  "historical_snapshot_parameter_equivalence_verified_by": ".production_calibration_profile checks all formal fields; old manuscript label preserved",
+  "validation_requires_same_B_Bboot_and_engine": true
+}

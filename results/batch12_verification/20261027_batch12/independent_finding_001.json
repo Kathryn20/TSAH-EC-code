@@ -1,0 +1,11 @@
+{
+  "finding_id": "batch12-independent-001",
+  "status_at_detection": "failed",
+  "check": "manifest_integrity",
+  "observation": "The first saved manifest.rds was NULL and manifest.json represented NULL.",
+  "cause": "The no-data guard returns list(value=list(manifest=...),guard=...). The driver accessed result$manifest instead of result$value$manifest.",
+  "scope": "New Batch 12 driver and new audit output only; candidate preparation and RNG reservations already completed deterministically.",
+  "required_recovery": "Correct nested access; recover from original candidate checkpoint without recomputing grid, drawing variates, or launching trials; rebuild payload checksums and verify resume.",
+  "prior_checks_passed": "All 60 mappings, saved minimum-M traces, aliases, independently enumerated reference probabilities/ranking, 70 alternative-identity PreP values, CP cutoff inversion, and 44000 RNG state transitions were checked before this failure.",
+  "scientific_execution_counts": {"patients": 0, "bootstrap_draws": 0, "trials": 0, "formal_calibration": 0, "formal_validation": 0}
+}

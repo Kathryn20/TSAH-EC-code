@@ -1,0 +1,245 @@
+{
+  "schema": "tsah_ec_preflight12_resource_plan_v1",
+  "resource_readiness": "not_ready",
+  "source_version": "386214537f8dac33967dbc7576053ab533f0e262",
+  "host_snapshot": {
+    "logical_cpus": 8,
+    "physical_cpus": 8,
+    "ram_bytes": 17179869184,
+    "disk_available_bytes": 6938468352,
+    "project_root": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2",
+    "observed_at": "2026-10-27T21:50:23.110739+00:00",
+    "R_version": "R version 4.6.1 (2026-06-24)",
+    "package_versions": {
+      "brglm2": "1.1.1",
+      "detectseparation": "0.4.0",
+      "jsonlite": "2.0.0"
+    }
+  },
+  "profile": {
+    "profile_id": "local_serial_workers1",
+    "location": "current_local_host",
+    "workers": 1,
+    "parallel_enabled": false,
+    "scheduler": "none",
+    "cloud_or_ssh_submission": false,
+    "formal_launch_permitted": false
+  },
+  "budget": {
+    "R": 2000,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "workload": {
+    "shortlisted_candidates": 3,
+    "shortlist_cap": 3,
+    "scenarios": [
+      "H0",
+      "H1"
+    ],
+    "R_per_candidate_per_scenario": 2000,
+    "B": 1000,
+    "B_boot": 1000,
+    "requested_trial_tasks": 12000,
+    "requested_trial_tasks_cap": 12000,
+    "stage2_execution_range": {
+      "minimum": 0,
+      "maximum": 12000
+    },
+    "planning_cohort_range": {
+      "minimum": 0,
+      "maximum": 12000000
+    },
+    "primary_bootstrap_draw_range": {
+      "minimum": 0,
+      "maximum": 12000000
+    },
+    "including_whole_analysis_fallback_attempt_range": {
+      "minimum": 0,
+      "maximum": 24000000
+    },
+    "full_shortlist_cap": {
+      "stage2": 12000,
+      "planning_cohorts": 12000000,
+      "primary_bootstrap_draws": 12000000,
+      "both_branch_bootstrap_attempts": 24000000
+    },
+    "candidate_reference_expectations": [
+      {
+        "candidate_id": "candidate-d41571aa845b9bc1",
+        "H0_probability_of_stage2": 0.17046586984759407,
+        "H1_probability_of_stage2": 0.75925422644707763,
+        "expected_stage2_tasks_reference_only": 1859.4401925893433,
+        "interpretation": "Binomial gate/M>0 workload expectation; not hybrid positive-decision probabilities."
+      },
+      {
+        "candidate_id": "candidate-14fda275016c3fbd",
+        "H0_probability_of_stage2": 0.17046586984759407,
+        "H1_probability_of_stage2": 0.75925422644707763,
+        "expected_stage2_tasks_reference_only": 1859.4401925893433,
+        "interpretation": "Binomial gate/M>0 workload expectation; not hybrid positive-decision probabilities."
+      },
+      {
+        "candidate_id": "candidate-f13917f6fc9d8930",
+        "H0_probability_of_stage2": 0.17046586984759407,
+        "H1_probability_of_stage2": 0.75925422644707763,
+        "expected_stage2_tasks_reference_only": 1859.4401925893433,
+        "interpretation": "Binomial gate/M>0 workload expectation; not hybrid positive-decision probabilities."
+      }
+    ],
+    "shared_reservoirs_eager_preparation": 4000,
+    "capacity_M": 200,
+    "rows_per_reservoir": 630,
+    "numeric_covariate_payload_bytes_only": 90720000,
+    "numeric_payload_interpretation": "Arithmetic for three integer and three double columns; excludes IDs, component labels, lists, streams, signatures, serialized copies and R overhead; not peak memory."
+  },
+  "cost_table": {
+    "observed_kernel_rates": {
+      "planning_seconds": 112.337,
+      "planning_cohorts": 80000,
+      "bootstrap_seconds": 1225.1460000000004,
+      "bootstrap_draws": 80000,
+      "source": "results/batch11_pilot/20261027_batch11/runtime.json",
+      "applicability": "Observed working/Normal hybrid pilot kernels; no Firth/fallback; excludes formal preparation/hash/I/O overhead."
+    },
+    "planning_seconds_per_cohort": 0.0014042125000000001,
+    "hybrid_bootstrap_seconds_per_draw": 0.015314325000000005,
+    "illustrative_planning_seconds_if_all_stage2": 16850.550000000003,
+    "illustrative_primary_hybrid_bootstrap_seconds_if_all_stage2": 183771.90000000005,
+    "illustrative_sum_hours_if_all_stage2": 55.728458333333364,
+    "both_branch_hybrid_rate_work_equivalent_hours": 102.09550000000003,
+    "measured_formal_context_hash_seconds": null,
+    "runtime_guarantee": false,
+    "interpretation": "Work-unit arithmetic only; gates can reduce work; fallback/Firth/full-context hashing/I/O/preparation can add costs. Both-branch figure reuses hybrid rate for illustration, not a runtime upper bound."
+  },
+  "storage_table": {
+    "policy": "all compact checkpoints; predeclared H0/H1 replicate 1 full audits per mapping; all failure snapshots",
+    "compact_checkpoints": 12000,
+    "representative_full_audits": 6,
+    "representative_selection": "scenario H0/H1, replicate 00001, before outcomes",
+    "checkpoint_proxy_bytes_at_observed_debug_maximum": 52212000,
+    "representative_proxy_bytes_at_observed_debug_maximum": 5921022,
+    "full_budget_representative_audit_bound_bytes": null,
+    "failure_storage_bound_bytes": null,
+    "metadata_reservoir_and_atomic_copy_bound_bytes": null,
+    "storage_reserve_bytes": null,
+    "use_batch11_per_draw_full_audit_as_formal_multiplier": false,
+    "interpretation": "Debug size proxies are not an allocation or capacity certificate; failure/metadata/copy and full-budget audit sizes remain unbounded.",
+    "historical_evidence": {
+      "source_directory": "results/batch7_debug/20261027_batch7/calibration_handoff_debug",
+      "compact": {
+        "count": 30,
+        "minimum_bytes": 4099,
+        "median_bytes": 4318,
+        "maximum_bytes": 4351,
+        "total_bytes": 127078
+      },
+      "representative_audits": {
+        "count": 6,
+        "minimum_bytes": 864315,
+        "median_bytes": 876733,
+        "maximum_bytes": 986837,
+        "total_bytes": 5358230
+      },
+      "compact_envelope_metadata": {
+        "schema": "tsah_ec_pilot_trial_v1",
+        "B": 50,
+        "B_boot": 100,
+        "field_names": [
+          "schema",
+          "batch_signature",
+          "task_id",
+          "task",
+          "status",
+          "record",
+          "streams",
+          "run_spec",
+          "timings",
+          "runtime",
+          "production_execution",
+          "kernel_record"
+        ],
+        "production_execution_fields": [
+          "schema",
+          "execution_origin",
+          "task_id",
+          "purpose",
+          "mode",
+          "test_only",
+          "source_fingerprints",
+          "context_signature",
+          "kernel_record_signature",
+          "kernel_mode",
+          "source_identity_unchanged",
+          "integrity_signature"
+        ],
+        "compact_contains_raw_prediction_or_bootstrap_draws": false
+      },
+      "metadata_files": [
+        {
+          "file": "search_spec.rds",
+          "bytes": 812135,
+          "md5": "9eb075c58bccc4b686c17847fda58073"
+        },
+        {
+          "file": "calibration_evidence.rds",
+          "bytes": 819732,
+          "md5": "46c27c0a64b92fa0f945d0a8a4f1f41e"
+        }
+      ],
+      "applicability": "Observed Batch 7 R=5/B=50/B_boot=100 envelopes only; not a formal-budget storage or peak-memory bound. No old artifact is modified."
+    }
+  },
+  "static_engine_assessment": {
+    "source_files": [
+      {
+        "file": "R/calibration_production.R",
+        "exists": true,
+        "md5": "07f64d59d26f3383f9fb8538df0b9f97"
+      },
+      {
+        "file": "R/simulation_replicates.R",
+        "exists": true,
+        "md5": "3a5736e29f1ad8446d178e30e9e7cd4f"
+      },
+      {
+        "file": "R/simulation_reservoir.R",
+        "exists": true,
+        "md5": "982de838ee93de2dcff9a7bcbb46e596"
+      }
+    ],
+    "eagerly_prepares_all_scenario_replicate_reservoirs": true,
+    "hashes_full_production_context_per_trial": true,
+    "compact_all_trials": true,
+    "representative_tasks_are_predeclared": true,
+    "failure_snapshot_includes_completed_result": true,
+    "execution_is_serial": true,
+    "full_context_hash_includes_reservoirs": true,
+    "formal_preparer_called_by_this_assessment": false
+  },
+  "readiness_issues": [
+    {
+      "code": "formal_peak_memory_unmeasured",
+      "severity": "blocking",
+      "detail": "No measured formal-context peak memory or serialization-copy bound; 16 GiB availability alone is insufficient evidence."
+    },
+    {
+      "code": "formal_storage_reserve_unallocated",
+      "severity": "blocking",
+      "detail": "No justified full-budget representative/failure/metadata/copy bound or reserved disk allocation is frozen."
+    },
+    {
+      "code": "full_context_hash_cost_unmeasured",
+      "severity": "blocking",
+      "detail": "Current runner hashes the complete shared-reservoir context per trial; formal-scale runtime and transient serialization cost are unmeasured."
+    }
+  ],
+  "preflight_execution_counts": {
+    "patient_generations": 0,
+    "reservoir_generations": 0,
+    "bootstrap_draws": 0,
+    "complete_trial_executions": 0,
+    "formal_calibration": 0,
+    "formal_validation": 0
+  }
+}

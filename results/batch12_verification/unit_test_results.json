@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "total_checks": 92,
+  "suites": [
+    {
+      "name": "contracts",
+      "command": [
+        "/opt/homebrew/bin/Rscript",
+        "tests/test_preflight12.R"
+      ],
+      "exit_code": 0,
+      "checks": 29,
+      "elapsed_sec": 0.34260320791509
+    },
+    {
+      "name": "candidates",
+      "command": [
+        "/opt/homebrew/bin/Rscript",
+        "tests/test_preflight12_candidates.R"
+      ],
+      "exit_code": 0,
+      "checks": 38,
+      "elapsed_sec": 0.5111029999097809
+    },
+    {
+      "name": "resources",
+      "command": [
+        "/opt/homebrew/bin/Rscript",
+        "-e",
+        "source(\"R/calibration_preflight12_resources.R\");source(\"tests/test_preflight12_resources.R\");print(run_preflight12_resource_tests())"
+      ],
+      "exit_code": 0,
+      "checks": 25,
+      "elapsed_sec": 0.29314399999566376
+    }
+  ],
+  "patient_bootstrap_trial_executions": 0
+}

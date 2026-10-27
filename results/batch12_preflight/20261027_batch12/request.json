@@ -1,0 +1,442 @@
+{
+  "specification": {
+    "schema": "tsah_ec_calibration_preflight12_spec_v1",
+    "preflight_id": "batch12_preflight_20261027",
+    "calibration_id": "formal_calibration_reserved_20261027",
+    "mode": "preflight_only",
+    "launch_authorized": false,
+    "search_config": {
+      "n_S": 68,
+      "r_L": 28,
+      "r_U": 45,
+      "experimental_prior": [1, 1],
+      "control_prior": [9, 11],
+      "theta_L": 0.10000000000000001,
+      "candidates": [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200],
+      "eta_grid": [0.90000000000000002, 0.91000000000000003, 0.92000000000000004, 0.93000000000000005, 0.93999999999999995, 0.94999999999999996, 0.95999999999999996, 0.96999999999999997, 0.97999999999999998, 0.98999999999999999],
+      "theta_U_grid": [0.34999999999999998, 0.40000000000000002, 0.45000000000000001, 0.5, 0.55000000000000004, 0.59999999999999998],
+      "p0": 0.45000000000000001,
+      "p1": 0.59999999999999998,
+      "alpha_star": 0.050000000000000003,
+      "c0": 0.050000000000000003,
+      "c1": 0.80000000000000004,
+      "reference_c0": 0.10000000000000001,
+      "reference_c1": 0.80000000000000004,
+      "max_shortlist": 3,
+      "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+      "grid_scope": "manuscript_grid"
+    },
+    "budget": {
+      "R": 2000,
+      "B": 1000,
+      "B_boot": 1000
+    },
+    "master_seed": 20261106,
+    "methods": {
+      "source_ps": "working_six_main_effects_MLE_Firth_retry",
+      "prediction": "original_Normal_reference_prior_shared_mu_sigma2",
+      "sensitivity_BB": "excluded_from_formal_primary_search",
+      "empirical": "benchmark_only_excluded",
+      "oracle": "excluded"
+    },
+    "downstream": {
+      "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+      "kappa": 0.5,
+      "rho_min": 0.10000000000000001,
+      "alpha_star": 0.050000000000000003,
+      "xi": 0.5,
+      "cc_cap_rule": "M",
+      "source_model": "six_main_effects",
+      "test_only": false,
+      "not_calibrated": true
+    },
+    "mc": {
+      "confidence": 0.94999999999999996,
+      "endpoint_one_sided_confidence": 0.97499999999999998,
+      "null_upper_max": 0.050000000000000003,
+      "alternative_lower_min": 0.80000000000000004,
+      "denominator": "all 2000 requested slots in each candidate/scenario, including early/M=0",
+      "unknown": "L uses r; U uses r+u; incomplete execution cannot produce winner",
+      "bounds": "exact Clopper-Pearson, not Wald",
+      "adaptive_R_seed_threshold_or_grid_changes": false,
+      "multiplicity_adjustment": "none; candidate-specific MC constraints, then separate independent validation"
+    },
+    "selection": ["min expected H1 actual new enrollment", "max unrounded conservative H1 positive proportion r1/R", "min max M over all continuation paths", "min mean M including zeros", "min eta", "min theta_U"],
+    "scientific_interpretation": "pi0+/pi1+ include benchmark-based Stage1 early positives; not uniform ATE-null control or comparative power",
+    "validation": {
+      "status": "not_planned_or_executed",
+      "requires_real_winner": true,
+      "new_independent_streams": true,
+      "streams_reserved_this_batch": false
+    }
+  },
+  "source_fingerprints": [
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_candidates.R",
+      "md5": "f879d4b6a19a8bbf8343cf896762d7cd"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_contract.R",
+      "md5": "766eb3424920e8cec5de634bb8c0d4ef"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_controller.R",
+      "md5": "9a05676c7e038c7b61857a45c310499c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_debug_inputs.R",
+      "md5": "245be7ac95f58353cbd960511ace7dd3"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_handoff.R",
+      "md5": "c5d99be53e253e2b2ff2877ad01bf17b"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_preflight12_candidates.R",
+      "md5": "5f3f74ccc8da46350287fcbadbc0cf8d"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_preflight12_resources.R",
+      "md5": "7dcec793c671af768e2f02efb36fa6cc"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_preflight12.R",
+      "md5": "809496de8f6a53608c6ea722236ed9a1"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_production.R",
+      "md5": "07f64d59d26f3383f9fb8538df0b9f97"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration_selection.R",
+      "md5": "e724c8f68e911a3c7945d6a7025c0eda"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_recruitment.R",
+      "md5": "4bbdaee3a98868e83170c3c26b7eba2d"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_reference.R",
+      "md5": "e1bee5092311bd3c8f656fcb37e199b9"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_stage1.R",
+      "md5": "1d5041be5f045d260762cd733bc94ef5"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design_target_size.R",
+      "md5": "460e1cd2447322300ef3ddd0846481cb"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_calibration_debug.R",
+      "md5": "b5fb320c4a695b8ce4a342a823fd1758"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_calibration_preflight12.R",
+      "md5": "7c3b43269922da41574417402b380a01"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_calibration.R",
+      "md5": "d3db4b95953793db884ddac8bd0fe860"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_design.R",
+      "md5": "e6f5a84161a3bcd0af1287ab4a6c7dca"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_fixed_input_prototype.R",
+      "md5": "12503d1abd7bcfaaaf45d9681399a932"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_precision_pilot.R",
+      "md5": "4f6e92432b570130d5da34217f6940fb"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_precision11_pilot.R",
+      "md5": "fba83d64382fd4dfbd9f91d6d890e08c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_prediction_pilot.R",
+      "md5": "9781f53045b6c67abdf01fffb3c091e2"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_simulation_pilots.R",
+      "md5": "fea74bf1dfc097335592f9da40e7fbc3"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_simulation.R",
+      "md5": "6be7986dfe87ca58b37df89fd542a644"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_true_x_pilot.R",
+      "md5": "64c01cd837fac5410cb75f0a81d39a7e"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_validation_debug.R",
+      "md5": "053f16e39474918f5a324410a8cd2514"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_validation.R",
+      "md5": "823c70411525e044c27c729ec1ee0469"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_bootstrap_precision.R",
+      "md5": "b8cca1e6adcec0455b7ad96c7d245fdf"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_precision_controller.R",
+      "md5": "4df999550b73420bb9de8429dbe4174b"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_precision_summary.R",
+      "md5": "1a68e0e25b1d08faf571bb9bbbbea838"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_precision11_adapters.R",
+      "md5": "bbbce97a54acd33b98f714e933a3eef8"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_precision11_controller.R",
+      "md5": "2a8878047c1b3a4dc9290c190a9091a8"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_precision11_metrics.R",
+      "md5": "0208595fe532c176a5c61aa3eff59599"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_prediction_controller.R",
+      "md5": "6a108214ba90d7f527fe840d3e997863"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_prediction_models.R",
+      "md5": "c603e6d1cdbce9e3e0c6bac691c0d9f0"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_prediction_summary.R",
+      "md5": "8589c3fd3c24ba5f9e166914de2c010d"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_source_oracle.R",
+      "md5": "84918863c29b13168576486a66464cc8"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_true_x_controller.R",
+      "md5": "8db128b062bfdfd0cd3a9e1fa149ad5b"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_true_x_models.R",
+      "md5": "eb4d501ea545a6adf69d845ce59158d4"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/pilot_true_x_summary.R",
+      "md5": "2927e1799a24a319f6e6563b1fe2654d"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/planning_helpers.R",
+      "md5": "18efe2fbdf1205dae3b29d040d3b54c7"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/production_runtime.R",
+      "md5": "ce5a8898cc27c29c9014dbcf31c553b0"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_analysis.R",
+      "md5": "a73a00658cf5139aef6b12ba5faea090"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_core.R",
+      "md5": "f1c966213dbd6f12630daf88cba616aa"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_data.R",
+      "md5": "bd04d331a705b4408a1dea019c7c513c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_ec.R",
+      "md5": "2604d62d381f15afb0ab5594b15b7b0f"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_run.R",
+      "md5": "d7e6e0c316e229a288afdeb3418e7669"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/prototype_source.R",
+      "md5": "a78f2e036aed71464b360c1b6a3de0a5"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulate_complete_trial.R",
+      "md5": "87128cf8cfd234ef17d1a73c4a3f8b7c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_audit.R",
+      "md5": "cd68ac39fe2418f47f05e4d25f043b92"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_data.R",
+      "md5": "be10fdfb1efa15dddfffc3987ef72415"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_debug_rule.R",
+      "md5": "a9e0b0d716e83674295c6bee18ac1096"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_pilot.R",
+      "md5": "0c85d1ed7bcf4c6cb119233401b7d566"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_replicates.R",
+      "md5": "3a5736e29f1ad8446d178e30e9e7cd4f"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_reservoir.R",
+      "md5": "982de838ee93de2dcff9a7bcbb46e596"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation_summary.R",
+      "md5": "76be82bf6cb7b9cf5123229a5f8a321c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/target_size_planning.R",
+      "md5": "d68cd602ec7c0476ffbe45056dd54391"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation_assessment.R",
+      "md5": "03e2b7a4bf789c5cf36e2222d98f32af"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation_controller.R",
+      "md5": "af27b003c23d7b53d8bdd2c167c139f6"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation_entry.R",
+      "md5": "f6f1cc11d7319d1f449492acf06e4530"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation_frozen.R",
+      "md5": "b83a9f5f87f6a28b3ebac502db5ae88c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation_production.R",
+      "md5": "df4fa39f4ee93e8c6d9c8308ae2c72fd"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/scripts/run_batch12_preflight.R",
+      "md5": "7e5824b7814af53c8b0432ce091ed90c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/tests/test_preflight12_candidates.R",
+      "md5": "781b257f144ce8608c6d998d96476fda"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/tests/test_preflight12_resources.R",
+      "md5": "608d767aa35e077da8b8bd0505258697"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/tests/test_preflight12.R",
+      "md5": "2bd685040e0ab90a56b32f0d760fec9e"
+    }
+  ],
+  "manuscript": {
+    "project": "6a31e0df97c5bf29b22afaf8",
+    "local_checkout": "/Users/yixinkang/Documents/TSAH-EC manuscript revision/section4_2_revision_20261026",
+    "local_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+    "remote_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+    "clean": true,
+    "template_sha256": "debf0a36742437916266b0b7dc5e4ba599c28a0dc0ff679b1cff11171d10a082",
+    "verified_at": "2026-10-27T21:50:23.110739+00:00",
+    "sections_read": ["3", "4.1", "4.2", "5", "6", "S2", "S3"],
+    "manuscript_modified": false
+  },
+  "host": {
+    "logical_cpus": 8,
+    "physical_cpus": 8,
+    "ram_bytes": 17179869184,
+    "disk_available_bytes": 6938468352,
+    "project_root": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2",
+    "observed_at": "2026-10-27T21:50:23.110739+00:00",
+    "R_version": "R version 4.6.1 (2026-06-24)",
+    "package_versions": {
+      "brglm2": "1.1.1",
+      "detectseparation": "0.4.0",
+      "jsonlite": "2.0.0"
+    }
+  },
+  "prior_rng_sources": [
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch10_pilot/20261027_batch10/rng_schedule.csv",
+      "md5": "6125b19d7dc8ca051adb571300ed815b"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch11_pilot/20261027_batch11/rng_schedule.csv",
+      "md5": "bd09af990380bc9e86adf0fe2805456a"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch4_pilots/20261026_batch4/runtime/rng_schedule.csv",
+      "md5": "8c11b354edb3fe6228f386997833dcb4"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch4_pilots/20261026_batch4/workflow/rng_schedule.csv",
+      "md5": "e8ce176d26064c226c0ac70df024aa76"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch5_debug/20261026_batch5/candidates/candidate-291f1d80cb3ef25b/rng_schedule.csv",
+      "md5": "07aaa3930e5925951179cc199e1e4d69"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch5_debug/20261026_batch5/candidates/candidate-b3f5c471eaf32458/rng_schedule.csv",
+      "md5": "07aaa3930e5925951179cc199e1e4d69"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch5_debug/20261026_batch5/candidates/candidate-beba58100b8aecbe/rng_schedule.csv",
+      "md5": "07aaa3930e5925951179cc199e1e4d69"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch5_debug/20261026_batch5/rng_schedule.csv",
+      "md5": "07aaa3930e5925951179cc199e1e4d69"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch6_debug/20261027_batch6/validation_debug/rng_schedule.csv",
+      "md5": "5b8855ba484a2dacaf66542c8fb70707"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch6_debug/20261027_batch6/validation_debug/trials/rng_schedule.csv",
+      "md5": "5b8855ba484a2dacaf66542c8fb70707"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch7_debug/20261027_batch7/calibration_handoff_debug/candidates/candidate-291f1d80cb3ef25b/rng_schedule.csv",
+      "md5": "9e73b7aee61348f8fdb0b0af2f53d006"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch7_debug/20261027_batch7/calibration_handoff_debug/candidates/candidate-b3f5c471eaf32458/rng_schedule.csv",
+      "md5": "9e73b7aee61348f8fdb0b0af2f53d006"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch7_debug/20261027_batch7/calibration_handoff_debug/candidates/candidate-beba58100b8aecbe/rng_schedule.csv",
+      "md5": "9e73b7aee61348f8fdb0b0af2f53d006"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch7_debug/20261027_batch7/calibration_handoff_debug/rng_schedule.csv",
+      "md5": "9e73b7aee61348f8fdb0b0af2f53d006"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch7_debug/20261027_batch7/validation_handoff_debug/rng_schedule.csv",
+      "md5": "7e068c1e6ee905d5db39ab6a5305736a"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch7_debug/20261027_batch7/validation_handoff_debug/trials/rng_schedule.csv",
+      "md5": "7e068c1e6ee905d5db39ab6a5305736a"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch8_pilot/20261027_batch8/rng_schedule.csv",
+      "md5": "ebc3f9880a07cedee0962d6906e92ff2"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch9_pilot/20261027_batch9_initial_control_failure/rng_schedule.csv",
+      "md5": "d212a718f3e5a878ac1515c34260fb50"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/batch9_pilot/20261027_batch9/rng_schedule.csv",
+      "md5": "d212a718f3e5a878ac1515c34260fb50"
+    }
+  ]
+}

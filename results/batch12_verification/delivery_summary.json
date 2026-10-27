@@ -1,0 +1,60 @@
+{
+  "status": "preflight_completed_not_ready_for_launch",
+  "main_method": "working_Source_PS_original_Normal",
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "threshold_pairs": 60,
+  "unique_mappings": 59,
+  "reference_shortlist_ids": [
+    "candidate-d41571aa845b9bc1",
+    "candidate-14fda275016c3fbd",
+    "candidate-f13917f6fc9d8930"
+  ],
+  "selected_candidate_id": null,
+  "budget": {
+    "R": 2000,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "reserved_unconsumed_component_states": 44000,
+  "unstarted_requested_tasks": 12000,
+  "local_unit_checks_passed": 92,
+  "independent_checks_passed": 3238,
+  "completed_resume_payload_files_unchanged": 29,
+  "tampered_mapping_rng_budget_rejected": true,
+  "historical_files_unchanged": 2211,
+  "resource_readiness": "not_ready",
+  "launch_authorized": false,
+  "readiness_issues": [
+    {
+      "code": "formal_peak_memory_unmeasured",
+      "severity": "blocking",
+      "detail": "No measured formal-context peak memory or serialization-copy bound; 16 GiB availability alone is insufficient evidence."
+    },
+    {
+      "code": "formal_storage_reserve_unallocated",
+      "severity": "blocking",
+      "detail": "No justified full-budget representative/failure/metadata/copy bound or reserved disk allocation is frozen."
+    },
+    {
+      "code": "full_context_hash_cost_unmeasured",
+      "severity": "blocking",
+      "detail": "Current runner hashes the complete shared-reservoir context per trial; formal-scale runtime and transient serialization cost are unmeasured."
+    }
+  ],
+  "preflight_attempts": {
+    "final_complete": 1,
+    "preserved_initial_technical_attempts": 2,
+    "same_single_reservation_recomputed_without_consumption": true
+  },
+  "execution_counts": {
+    "patients": 0,
+    "reservoirs": 0,
+    "predictive_cohorts": 0,
+    "bootstrap_draws": 0,
+    "complete_trials": 0,
+    "formal_calibration": 0,
+    "formal_validation": 0
+  },
+  "recorded_at": "2026-10-27T21:57:29.050220+00:00",
+  "sync_verification_receipt": "Separate post-push receipt: results/batch12_sync_verification/sync_status_complete.json"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "completed_preflight_reused_without_recomputation",
+  "manifest_signature": "b62b2f3b3e73317e9423a8fc28fdd523",
+  "candidates_recomputed": 0,
+  "streams_rereserved": 0,
+  "patients": 0,
+  "bootstrap_draws": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0
+}

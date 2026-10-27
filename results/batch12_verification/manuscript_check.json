@@ -1,0 +1,19 @@
+{
+  "project": "6a31e0df97c5bf29b22afaf8",
+  "local_checkout": "/Users/yixinkang/Documents/TSAH-EC manuscript revision/section4_2_revision_20261026",
+  "local_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "remote_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "clean": true,
+  "template_sha256": "debf0a36742437916266b0b7dc5e4ba599c28a0dc0ff679b1cff11171d10a082",
+  "verified_at": "2026-10-27T21:50:23.110739+00:00",
+  "sections_read": [
+    "3",
+    "4.1",
+    "4.2",
+    "5",
+    "6",
+    "S2",
+    "S3"
+  ],
+  "manuscript_modified": false
+}

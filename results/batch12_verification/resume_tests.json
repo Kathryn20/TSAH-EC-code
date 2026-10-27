@@ -1,0 +1,24 @@
+{
+  "completed_resume_exit_code": 0,
+  "completed_payload_files_unchanged": 29,
+  "candidates_recomputed": 0,
+  "streams_rereserved": 0,
+  "scientific_executions": 0,
+  "tamper_cases": [
+    {
+      "case": "mapping",
+      "rejected_before_scientific_execution": true,
+      "exit_code": 1
+    },
+    {
+      "case": "rng",
+      "rejected_before_scientific_execution": true,
+      "exit_code": 1
+    },
+    {
+      "case": "budget",
+      "rejected_before_scientific_execution": true,
+      "exit_code": 1
+    }
+  ]
+}

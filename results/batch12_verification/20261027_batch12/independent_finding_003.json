@@ -1,0 +1,8 @@
+{
+  "finding_id": "batch12-independent-003",
+  "detected_by": "Root during pre-delivery checks; independently incorporated into final verification",
+  "scope": "Batch 12 JSON writer",
+  "observation": "The legacy generic audit sanitizer treats NULL as a pairlist, converting a valid NULL winner to an object representation rather than actual JSON null.",
+  "required_recovery": "Use an isolated Batch 12 plain JSON writer preserving null, leave historical sanitizer unchanged, add an explicit null serialization test, and independently require both the selected_candidate_id JSON key and parsed NULL value.",
+  "scientific_execution_counts": {"patients": 0, "bootstrap_draws": 0, "trials": 0, "formal_calibration": 0, "formal_validation": 0}
+}

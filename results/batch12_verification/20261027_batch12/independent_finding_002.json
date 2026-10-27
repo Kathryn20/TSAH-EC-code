@@ -1,0 +1,9 @@
+{
+  "finding_id": "batch12-independent-002",
+  "scope": "Independent verifier only; not the guarded preflight operation",
+  "observation": "The first independent verifier loaded parallel for deterministic nextRNGStream checks without explicitly setting R_PARALLEL_PORT. parallel startup ordinarily samples a socket port. That verifier then stopped at the NULL manifest before its final RNG assertion.",
+  "initial_incidental_port_sampling": "not_certified_zero; not replayed to investigate",
+  "scientific_sampling": "No patients, prediction cohorts, bootstrap resamples, or Monte Carlo trials were constructed by the verifier.",
+  "correction": "The verifier now sets R_PARALLEL_PORT=11000 before loading parallel, restores the prior environment afterward, and requires its entire RNG state to remain unchanged on final success.",
+  "publication_interpretation": "No failed verifier result is used as scientific calibration or validation evidence."
+}

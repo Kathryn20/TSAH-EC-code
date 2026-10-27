@@ -1,0 +1,40 @@
+{
+  "confidence": 0.94999999999999996,
+  "endpoint_one_sided_confidence": 0.97499999999999998,
+  "null_upper_max": 0.050000000000000003,
+  "alternative_lower_min": 0.80000000000000004,
+  "denominator": "all 2000 requested slots in each candidate/scenario, including early/M=0",
+  "unknown": "L uses r; U uses r+u; incomplete execution cannot produce winner",
+  "bounds": "exact Clopper-Pearson, not Wald",
+  "adaptive_R_seed_threshold_or_grid_changes": false,
+  "multiplicity_adjustment": "none; candidate-specific MC constraints, then separate independent validation",
+  "max_null_positive_plus_unknown": 80,
+  "min_alternative_positive": 1636,
+  "boundary_rows": [
+    {
+      "r": 80,
+      "R": 2000,
+      "L": 0.031842557311098078,
+      "U": 0.049538342247466227
+    },
+    {
+      "r": 81,
+      "R": 2000,
+      "L": 0.032290556573200631,
+      "U": 0.050088548950005807
+    },
+    {
+      "r": 1635,
+      "R": 2000,
+      "L": 0.79986072427071431,
+      "U": 0.83420314827544717
+    },
+    {
+      "r": 1636,
+      "R": 2000,
+      "L": 0.8003779873522775,
+      "U": 0.83468439209396117
+    }
+  ],
+  "endpoint_margins_are_MC_conservatism_not_new_scientific_thresholds": true
+}

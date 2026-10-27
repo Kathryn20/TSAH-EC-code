@@ -1,0 +1,10 @@
+{
+  "status": "incomplete_preflight_implementation_output_error",
+  "error": "Driver wrote result$manifest rather than result$value$manifest; manifest was NULL. Not eligible as final preflight.",
+  "other_fix": "Preserve unique failure snapshots; remove row-name-only CSV assembly warnings by explicit row repetition.",
+  "all_patient_bootstrap_trial_formal_execution_counts": 0,
+  "source_snapshot": "source_snapshot",
+  "prior_completed_artifacts_preserved": true,
+  "superseded_by": "../20261027_batch12",
+  "recorded_at": "2026-10-27T21:52:42.388351+00:00"
+}

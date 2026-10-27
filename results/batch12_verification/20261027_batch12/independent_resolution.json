@@ -1,0 +1,13 @@
+{
+  "schema": "batch12_independent_findings_resolution_v1",
+  "final_independent_audit": "independent_audit.json",
+  "final_check_count": 3238,
+  "final_elapsed_seconds": 1.131854125,
+  "final_status": "passed",
+  "resolutions": [
+    {"finding_id": "batch12-independent-001", "status": "resolved", "evidence": "Final manifest RDS is a valid integrity-locked object and all completed payload hashes match. The initial failed attempt remains separately preserved."},
+    {"finding_id": "batch12-independent-002", "status": "prevented_in_final_verifier", "evidence": "Final verifier explicitly sets the parallel namespace port and proves the entire caller RNG state is unchanged. The initial failed verifier's incidental port sampling remains uncertified and is not relabeled."},
+    {"finding_id": "batch12-independent-003", "status": "resolved", "evidence": "Final JSON has the selected_candidate_id key with actual JSON null; source fingerprints match the isolated plain JSON writer and completed hashes."}
+  ],
+  "qualification": "Deterministic preflight audit only; no candidate has hybrid calibration evidence or independent validation evidence."
+}
