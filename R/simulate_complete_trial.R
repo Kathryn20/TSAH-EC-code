@@ -1,4 +1,4 @@
-# One complete two-stage trial, not a replicate loop or calibration controller.
+# One complete two-stage trial; outer repetition remains in a separate module.
 # Source: Overleaf 3862145, Sections 3-6, 7.1/7.3 and Supplement S2/S3.
 
 # Purpose: bind the supplied planning artifact to explicit runtime specifications.
@@ -130,6 +130,20 @@ complete_trial_record <- function(context, design_spec, scenario_spec, run_spec,
       "estimates, selected primary rule or independent validation is established."))
 }
 
+# Purpose: validate an explicitly scheduled set of eleven independent components.
+# Input: the exact named L'Ecuyer-CMRG states; output: validation only.
+# Source: Supplement S2 complete hybrid simulation component-stream requirement.
+.validate_complete_trial_component_streams <- function(streams) {
+  expected <- names(make_complete_trial_streams(1L))
+  .simulation_streams(streams, expected)
+  if (!identical(names(streams), expected) ||
+      anyDuplicated(vapply(streams, function(x) paste(x, collapse = ","), character(1)))) {
+    stop("Explicit trial components require exactly eleven named, distinct RNG states.",
+         call. = FALSE)
+  }
+  invisible(TRUE)
+}
+
 # Purpose: simulate exactly one joint Stage 1 -> gate -> M(x) -> Stage 2 path.
 # Inputs: a precomputed complete mapping, explicit specifications and named seed;
 # fixtures/faults require test_mode. Output: completed stages, record and audit.
@@ -138,7 +152,7 @@ complete_trial_record <- function(context, design_spec, scenario_spec, run_spec,
 simulate_complete_trial <- function(target_rule, design_spec, scenario_spec,
                                      run_spec, failure_dir = "results/simulation_failures",
                                      test_mode = FALSE, stage1_fixture = NULL,
-                                     fault_controls = list()) {
+                                     fault_controls = list(), component_streams = NULL) {
   context <- new.env(parent = emptyenv())
   context$data <- list(stage1 = NULL, historical = NULL, trial_candidates = NULL,
                        truth = NULL)
@@ -183,7 +197,14 @@ simulate_complete_trial <- function(target_rule, design_spec, scenario_spec,
         ((!is.null(stage1_fixture) || length(fault_controls)) && !test_mode)) {
       stop("Fixtures/faults require explicit test_mode=TRUE.", call. = FALSE)
     }
-    streams <- make_complete_trial_streams(run_spec$seed)
+    # Explicit scheduling supports repeated runs; NULL preserves the historical
+    # single-trial factory and its original eleven streams exactly.
+    if (is.null(component_streams)) {
+      streams <- make_complete_trial_streams(run_spec$seed)
+    } else {
+      .validate_complete_trial_component_streams(component_streams)
+      streams <- component_streams
+    }
     audit_event(audit, "complete_trial", "started", list(
       run_type = run_spec$mode, source_commit = design_spec$manuscript_commit,
       rule_id = target_rule$rule_id, seed = run_spec$seed, test_mode = test_mode,
