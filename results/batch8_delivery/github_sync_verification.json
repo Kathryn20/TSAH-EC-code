@@ -1,0 +1,655 @@
+{
+  "schema": "tsah_batch8_github_sync_verification_v1",
+  "verified_at_utc": "2026-10-27T16:12:29.184Z",
+  "repository": "Kathryn20/TSAH-EC-code",
+  "branch": "main",
+  "method": "authenticated_github_web_editor",
+  "published_paths": [
+    "R/pilot_source_oracle.R",
+    "R/pilot_bootstrap_precision.R",
+    "R/pilot_precision_controller.R",
+    "R/pilot_precision_summary.R",
+    "R/load_precision_pilot.R",
+    "tests/test_pilot_source_oracle.R",
+    "tests/test_pilot_bootstrap_precision.R",
+    "tests/test_pilot8_interfaces.R",
+    "tests/test_precision_controller.R",
+    "tests/run_batch8_tests.R",
+    "scripts/run_batch8_pilot.R",
+    "scripts/restore_batch8_audit.py",
+    "docs/SOURCE_PRECISION_PILOT_BATCH8_ZH.md",
+    "README.md",
+    "results/batch8_delivery/README.md",
+    "results/batch8_delivery/verification_summary.json",
+    "results/batch8_delivery/driver_completion.json",
+    "results/batch8_delivery/pilot_status.json",
+    "results/batch8_delivery/source_error_summary.csv",
+    "results/batch8_delivery/source_method_paired_differences.csv",
+    "results/batch8_delivery/source_normal_diagnostics.csv",
+    "results/batch8_delivery/stage2_summary.csv",
+    "results/batch8_delivery/bootstrap_numeric_variability.csv",
+    "results/batch8_delivery/transport_manifest.json",
+    "results/batch8_delivery/batch8_audits.part01.base64",
+    "results/batch8_delivery/batch8_audits.part02.base64",
+    "results/batch8_delivery/batch8_audits.part03.base64",
+    "results/batch8_delivery/batch8_audits.part04.base64",
+    "results/batch8_delivery/batch8_audits.part05.base64",
+    "results/batch8_delivery/batch8_audits.part06.base64",
+    "results/batch8_delivery/batch8_audits.part07.base64",
+    "results/batch8_delivery/batch8_audits.part08.base64",
+    "results/batch8_delivery/batch8_audits.part09.base64",
+    "results/batch8_delivery/batch8_audits.part10.base64",
+    "results/batch8_delivery/batch8_audits.part11.base64",
+    "results/batch8_delivery/batch8_audits.part12.base64",
+    "results/batch8_delivery/batch8_audits.part13.base64",
+    "results/batch8_delivery/batch8_audits.part14.base64",
+    "results/batch8_delivery/batch8_audits.part15.base64",
+    "results/batch8_delivery/batch8_audits.part16.base64",
+    "results/batch8_delivery/batch8_audits.part17.base64",
+    "results/batch8_delivery/batch8_audits.part18.base64",
+    "results/batch8_delivery/batch8_audits.part19.base64",
+    "results/batch8_delivery/batch8_audits.part20.base64",
+    "results/batch8_delivery/batch8_audits.part21.base64",
+    "results/batch8_delivery/batch8_audits.part22.base64",
+    "results/batch8_delivery/batch8_audits.part23.base64",
+    "results/batch8_delivery/batch8_audits.part24.base64",
+    "results/batch8_delivery/batch8_audits.part25.base64",
+    "results/batch8_delivery/batch8_audits.part26.base64",
+    "results/batch8_delivery/batch8_audits.part27.base64",
+    "results/batch8_delivery/batch8_audits.part28.base64",
+    "results/batch8_delivery/batch8_audits.part29.base64",
+    "results/batch8_delivery/batch8_audits.part30.base64",
+    "results/batch8_delivery/batch8_audits.part31.base64",
+    "results/batch8_delivery/batch8_audits.part32.base64",
+    "results/batch8_delivery/batch8_audits.part33.base64",
+    "results/batch8_delivery/batch8_audits.part34.base64",
+    "results/batch8_delivery/batch8_audits.part35.base64",
+    "results/batch8_delivery/batch8_audits.part36.base64",
+    "results/batch8_delivery/batch8_audits.part37.base64",
+    "results/batch8_delivery/batch8_audits.part38.base64",
+    "results/batch8_delivery/batch8_audits.part39.base64",
+    "results/batch8_delivery/batch8_audits.part40.base64",
+    "results/batch8_delivery/batch8_audits.part41.base64",
+    "results/batch8_delivery/batch8_audits.part42.base64",
+    "results/batch8_delivery/batch8_audits.part43.base64",
+    "results/batch8_delivery/batch8_audits.part44.base64",
+    "results/batch8_delivery/batch8_audits.part45.base64",
+    "results/batch8_delivery/batch8_audits.part46.base64",
+    "results/batch8_delivery/batch8_audits.part47.base64",
+    "results/batch8_delivery/batch8_audits.part48.base64",
+    "results/batch8_delivery/batch8_audits.part49.base64",
+    "results/batch8_delivery/batch8_audits.part50.base64",
+    "results/batch8_delivery/batch8_audits.part51.base64",
+    "results/batch8_delivery/batch8_audits.part52.base64",
+    "results/batch8_delivery/batch8_audits.part53.base64",
+    "results/batch8_delivery/batch8_audits.part54.base64",
+    "results/batch8_delivery/batch8_audits.part55.base64",
+    "results/batch8_delivery/batch8_audits.part56.base64",
+    "results/batch8_delivery/batch8_audits.part57.base64",
+    "results/batch8_delivery/batch8_audits.part58.base64",
+    "results/batch8_delivery/batch8_audits.part59.base64",
+    "results/batch8_delivery/batch8_audits.part60.base64",
+    "results/batch8_delivery/batch8_audits.part61.base64",
+    "results/batch8_delivery/batch8_audits.part62.base64",
+    "results/batch8_delivery/batch8_audits.part63.base64",
+    "results/batch8_delivery/batch8_audits.part64.base64",
+    "results/batch8_delivery/batch8_audits.part65.base64",
+    "results/batch8_delivery/batch8_audits.part66.base64",
+    "results/batch8_delivery/batch8_audits.part67.base64",
+    "results/batch8_delivery/batch8_audits.part68.base64",
+    "results/batch8_delivery/batch8_audits.part69.base64",
+    "results/batch8_delivery/batch8_audits.part70.base64",
+    "results/batch8_delivery/batch8_audits.part71.base64",
+    "results/batch8_delivery/batch8_audits.part72.base64",
+    "results/batch8_delivery/batch8_audits.part73.base64",
+    "results/batch8_delivery/batch8_audits.part74.base64",
+    "results/batch8_delivery/batch8_audits.part75.base64",
+    "results/batch8_delivery/batch8_audits.part76.base64",
+    "results/batch8_delivery/batch8_audits.part77.base64",
+    "results/batch8_delivery/batch8_audits.part78.base64",
+    "results/batch8_delivery/batch8_audits.part79.base64",
+    "results/batch8_delivery/batch8_audits.part80.base64",
+    "results/batch8_delivery/batch8_audits.part81.base64",
+    "results/batch8_delivery/batch8_audits.part82.base64",
+    "results/batch8_delivery/batch8_audits.part83.base64",
+    "results/batch8_delivery/batch8_audits.part84.base64",
+    "results/batch8_delivery/batch8_audits.part85.base64",
+    "results/batch8_delivery/batch8_audits.part86.base64",
+    "results/batch8_delivery/batch8_audits.part87.base64",
+    "results/batch8_delivery/batch8_audits.part88.base64"
+  ],
+  "source_checks": [
+    {
+      "path": "R/pilot_source_oracle.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/pilot_bootstrap_precision.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/pilot_precision_controller.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/pilot_precision_summary.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/load_precision_pilot.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_pilot_source_oracle.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_pilot_bootstrap_precision.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_pilot8_interfaces.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_precision_controller.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/run_batch8_tests.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "scripts/run_batch8_pilot.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "scripts/restore_batch8_audit.py",
+      "normalized_text_matches": true
+    }
+  ],
+  "source_comparison": "visible GitHub file text with terminal whitespace normalized; exact bytes in tested-source archive",
+  "result_checks": [
+    {
+      "path": "results/batch8_delivery/verification_summary.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch8_delivery/driver_completion.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch8_delivery/pilot_status.json",
+      "matches": true
+    }
+  ],
+  "archive": {
+    "bytes": 31606836,
+    "sha256": "470b7295712bb503bafd6314964c2249b2fc6d1d7bc8803c2e0c4342c10cb9a3",
+    "matches_manifest": true,
+    "parts_read_back": 88,
+    "members": 186,
+    "local_restore_verified": true
+  },
+  "part_checks": [
+    {
+      "name": "batch8_audits.part01.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part02.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part03.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part04.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part05.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part06.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part07.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part08.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part09.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part10.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part11.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part12.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part13.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part14.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part15.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part16.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part17.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part18.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part19.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part20.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part21.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part22.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part23.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part24.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part25.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part26.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part27.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part28.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part29.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part30.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part31.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part32.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part33.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part34.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part35.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part36.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part37.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part38.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part39.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part40.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part41.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part42.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part43.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part44.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part45.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part46.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part47.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part48.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part49.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part50.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part51.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part52.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part53.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part54.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part55.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part56.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part57.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part58.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part59.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part60.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part61.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part62.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part63.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part64.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part65.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part66.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part67.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part68.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part69.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part70.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part71.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part72.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part73.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part74.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part75.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part76.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part77.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part78.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part79.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part80.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part81.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part82.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part83.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part84.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part85.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part86.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part87.base64",
+      "decoded_bytes": 360000,
+      "matches": true
+    },
+    {
+      "name": "batch8_audits.part88.base64",
+      "decoded_bytes": 286836,
+      "matches": true
+    }
+  ],
+  "baseline_packets": 2,
+  "working_Stage2_executions": 12,
+  "bootstrap_numeric_jobs": 12,
+  "unique_prediction_draws": 3000,
+  "conditional_bootstrap_bank_attempts": 6000,
+  "formal_calibration_trial_executions": 0,
+  "formal_validation_trial_executions": 0,
+  "complete_two_stage_new_trials": 0,
+  "oracle_in_final_analysis": false,
+  "precision_certified": false,
+  "production_B_or_B_boot_changed": false,
+  "new_local_checks": 152,
+  "source_Firth_checks": 24,
+  "batch7_compatibility_checks": 113,
+  "legacy_checks": 162,
+  "independent_artifact_math_checks": 761,
+  "resume_provider_calls": 0,
+  "unchanged_historical_files": 1447,
+  "unchanged_statistical_engine_files": 13
+}
