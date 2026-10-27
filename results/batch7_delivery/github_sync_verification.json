@@ -1,0 +1,182 @@
+{
+  "schema": "tsah_batch7_github_sync_verification_v1",
+  "verified_at_utc": "2026-10-27T15:00:59.344Z",
+  "repository": "Kathryn20/TSAH-EC-code",
+  "branch": "main",
+  "method": "authenticated_github_web_editor",
+  "published_paths": [
+    "R/production_runtime.R",
+    "R/calibration_contract.R",
+    "R/calibration_candidates.R",
+    "R/calibration_handoff.R",
+    "R/calibration_production.R",
+    "R/validation_production.R",
+    "R/simulation_replicates.R",
+    "R/validation_frozen.R",
+    "R/validation_entry.R",
+    "R/load_calibration.R",
+    "R/load_validation.R",
+    "tests/test_production_runtime.R",
+    "tests/test_calibration_handoff.R",
+    "tests/test_handoff_production.R",
+    "tests/run_batch7_tests.R",
+    "tests/test_validation_interfaces.R",
+    "scripts/run_batch7_debug.R",
+    "scripts/restore_batch7_audit.py",
+    "docs/CALIBRATION_VALIDATION_HANDOFF_BATCH7_ZH.md",
+    "README.md",
+    "results/batch7_delivery/README.md",
+    "results/batch7_delivery/verification_summary.json",
+    "results/batch7_delivery/driver_completion.json",
+    "results/batch7_delivery/formal_readiness.json",
+    "results/batch7_delivery/selection.json",
+    "results/batch7_delivery/candidate_assessments.csv",
+    "results/batch7_delivery/handoff_status.json",
+    "results/batch7_delivery/validation_debug_classification.json",
+    "results/batch7_delivery/validation_status.json",
+    "results/batch7_delivery/validation_summary_groups.csv",
+    "results/batch7_delivery/transport_manifest.json",
+    "results/batch7_delivery/batch7_audits.part01.base64",
+    "results/batch7_delivery/batch7_audits.part02.base64",
+    "results/batch7_delivery/batch7_audits.part03.base64",
+    "results/batch7_delivery/batch7_audits.part04.base64",
+    "results/batch7_delivery/batch7_audits.part05.base64",
+    "results/batch7_delivery/batch7_audits.part06.base64",
+    "results/batch7_delivery/batch7_audits.part07.base64",
+    "results/batch7_delivery/batch7_audits.part08.base64",
+    "results/batch7_delivery/batch7_audits.part09.base64",
+    "results/batch7_delivery/batch7_audits.part10.base64",
+    "results/batch7_delivery/batch7_audits.part11.base64",
+    "results/batch7_delivery/batch7_audits.part12.base64",
+    "results/batch7_delivery/batch7_audits.part13.base64",
+    "results/batch7_delivery/batch7_audits.part14.base64",
+    "results/batch7_delivery/batch7_audits.part15.base64",
+    "results/batch7_delivery/batch7_audits.part16.base64"
+  ],
+  "source_checks": [
+    {
+      "path": "R/production_runtime.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/calibration_contract.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/calibration_candidates.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/calibration_handoff.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/calibration_production.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/validation_production.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/simulation_replicates.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/validation_frozen.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/validation_entry.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/load_calibration.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "R/load_validation.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_production_runtime.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_calibration_handoff.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_handoff_production.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/run_batch7_tests.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "tests/test_validation_interfaces.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "scripts/run_batch7_debug.R",
+      "normalized_text_matches": true
+    },
+    {
+      "path": "scripts/restore_batch7_audit.py",
+      "normalized_text_matches": true
+    }
+  ],
+  "source_comparison": "visible GitHub code view text with terminal whitespace normalized; audit archive exact bytes",
+  "result_checks": [
+    {
+      "path": "results/batch7_delivery/verification_summary.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch7_delivery/formal_readiness.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch7_delivery/selection.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch7_delivery/handoff_status.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch7_delivery/validation_debug_classification.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch7_delivery/validation_status.json",
+      "matches": true
+    },
+    {
+      "path": "results/batch7_delivery/driver_completion.json",
+      "matches": true
+    }
+  ],
+  "archive": {
+    "bytes": 5757764,
+    "sha256": "ff96b287c8941115e326d65696e9a6d01aeeff6fd4dcd3bcdc0a06f37b93e304",
+    "matches_manifest": true,
+    "members": 567,
+    "base64_parts": 16,
+    "local_restore_verified": true
+  },
+  "actual_selected_candidate_id": null,
+  "formal_readiness": "not_ready_no_selected_rule",
+  "new_local_checks": 113,
+  "independent_checks": 218,
+  "resume_kernel_calls": 0,
+  "calibration_handoff_debug_trials": 30,
+  "validation_fixture_debug_trials": 10,
+  "formal_calibration_trial_executions": 0,
+  "formal_validation_trial_executions": 0,
+  "validation_debug_classification": "inconclusive",
+  "formal_validation_status": "not_validated",
+  "production_execution_coverage": "local and synthetic/mock paths; no actual formal Monte Carlo execution",
+  "unchanged_historical_files": 940
+}
