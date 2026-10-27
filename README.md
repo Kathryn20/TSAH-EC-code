@@ -15,6 +15,14 @@ six-pair subgrid advanced three mappings; 120 candidate-level executions
 completed with an empty selection under the R20 debug budget. No formal
 calibration or independent validation has been run.
 
+Batch 6 adds frozen-design handoff/readiness and an independent validation
+workflow. The real null selection stops the formal entry before RNG/data
+generation (zero formal trials). A predeclared unselected manuscript fixture
+completed 40 fresh validation_debug trials with an inconclusive debug
+classification. See [the Batch 6 report](docs/INDEPENDENT_VALIDATION_BATCH6_ZH.md).
+Formal calibration evidence/production handoff remains a prerequisite; this
+workflow result is not formal independent validation.
+
 ## Design overview
 
 Adapted from Section 2 (Design Overview) of the Overleaf manuscript.
