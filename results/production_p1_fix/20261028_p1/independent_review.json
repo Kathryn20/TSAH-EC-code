@@ -1,0 +1,386 @@
+{
+  "status": "passed",
+  "review_mode": "independent_static_python_only_no_R_or_network",
+  "reviewed_at": "2026-10-28T17:15:29.332437+00:00",
+  "baseline_source_files": 208,
+  "baseline_R_files": 166,
+  "runtime_files_changed": [
+    "R/calibration/calibration_production.R",
+    "R/common/production_runtime.R",
+    "R/simulation/simulation_replicates.R"
+  ],
+  "all_other_preexisting_R_files_unchanged": 163,
+  "strict_debug_validator_and_scientific_source_groups": {
+    "R/design/": {
+      "files": 9,
+      "all_sha256_unchanged": true
+    },
+    "R/simulation/prototype_data.R": {
+      "files": 1,
+      "all_sha256_unchanged": true
+    },
+    "R/simulation/simulation_data.R": {
+      "files": 1,
+      "all_sha256_unchanged": true
+    },
+    "R/simulation/simulation_reservoir.R": {
+      "files": 1,
+      "all_sha256_unchanged": true
+    },
+    "R/simulation/simulate_complete_trial.R": {
+      "files": 1,
+      "all_sha256_unchanged": true
+    },
+    "R/simulation/simulation_audit.R": {
+      "files": 1,
+      "all_sha256_unchanged": true
+    },
+    "R/validation/": {
+      "files": 4,
+      "all_sha256_unchanged": true
+    }
+  },
+  "local_contract_test_results": {
+    "adapter_checks": 51,
+    "early_preparer_checks": 2,
+    "total_checks": 53,
+    "mock_kernel_calls": 4,
+    "mock_completed_batch_tasks": 1,
+    "intentional_mock_failed_tasks": 1,
+    "actual_trial_kernel_executions": 0,
+    "patient_generations": 0,
+    "prediction_draws": 0,
+    "bootstrap_draws": 0,
+    "formal_calibration_executions": 0,
+    "formal_validation_executions": 0,
+    "qualification": "test_only_synthetic_adapter_contract_NOT_FORMAL_EVIDENCE",
+    "formal_budget_rejection_covered_by_actual_local_R_unit_report": true,
+    "R1_context_is_formal_budget_evidence": false
+  },
+  "test_evidence": [
+    {
+      "path": "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01/test_result.json",
+      "sha256": "7f658a61a1d856f9624d1c3cbc1c9d55f3467eb17de96147dc31ab89dce56b08"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1/local_tests/early_preparer_attempt01/test_result.json",
+      "sha256": "687799be3450f322aed049006906ece96a5237e1c506467678a58369c7a00a4e"
+    }
+  ],
+  "test_process_evidence": [
+    {
+      "path": "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01_process.json",
+      "sha256": "7f41c84750b99dc847b792480e215a1f74795667348f7a6180ebd97dcc65c188",
+      "exit_code": 0
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1/local_tests/early_preparer_attempt01_process.json",
+      "sha256": "d31d9eebc7cc6d0a7783357dbe2dd46835e7bee85ab32d905ea162f18066eb02",
+      "exit_code": 0
+    }
+  ],
+  "test_source": {
+    "path": "tests/test_production_kernel_adapter.R",
+    "sha256": "eaf1c1495a580071a87f7ae3d5e20ff4ac829f1ea1c17a46b25f2c27edd25d79"
+  },
+  "source_fingerprint_rows_verified_per_report": [
+    34,
+    34
+  ],
+  "audit_projection": {
+    "path": "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01/synthetic_mock_batch_NOT_FORMAL_EVIDENCE/representative_audits/unit_P1_mock_contract__calibration__H1__unit_test_P1__00001",
+    "method": "Python data-only XDR primitive decoder plus JSON cross-check and byte manifests; no R evaluation",
+    "production_design_test_only": false,
+    "kernel_design_test_only": true,
+    "all_other_design_fields_identical": true,
+    "kernel_JSON_matches_RDS": true,
+    "manifests": [
+      {
+        "path": "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01/synthetic_mock_batch_NOT_FORMAL_EVIDENCE/representative_audits/unit_P1_mock_contract__calibration__H1__unit_test_P1__00001/artifact_manifest.csv",
+        "sha256": "be4f21b7e3fc8495785234575a5589138c455dce5d93f0d0be417abe776a0ade",
+        "member_count": 38,
+        "members": [
+          {
+            "file": "allocation.json",
+            "md5": "8dc8e530cf74f4637896b12d21560c1f",
+            "sha256": "a088f12eb240ab78d15f9f00a7b13f7ca856f6304f0c9829e71fb3edfad2de5d",
+            "bytes": 3779
+          },
+          {
+            "file": "audit_events.json",
+            "md5": "9cf7086582733858b5f491a3026114bd",
+            "sha256": "1dea97a8dfa6ab521fda4a0c28fe20bfe83ddf586787d2f75f22bac1855ca020",
+            "bytes": 194344
+          },
+          {
+            "file": "bootstrap_draws.csv",
+            "md5": "d0fefb31dba0d54f857054a07b87b484",
+            "sha256": "b1bd9bafe9b8f233ca3361c262db8492c780d40da52b65dcefaaba2e04d4c156",
+            "bytes": 3893
+          },
+          {
+            "file": "bootstrap_indices.json",
+            "md5": "2454a894a3ccd1fc99d19998c8f1b063",
+            "sha256": "5de98f910f8223ea0deade9b8aacaf17f1524201700b0a87c6959e404dce680b",
+            "bytes": 130647
+          },
+          {
+            "file": "dependency_versions.csv",
+            "md5": "1a159503097840c22db5f96cb9c50f68",
+            "sha256": "7201fdfd815ae0ad6e6633d65b6d25d8e8417198df479ee0fd41e9f0fe44655e",
+            "bytes": 110
+          },
+          {
+            "file": "design_spec.json",
+            "md5": "cf0b563fb9e5b9137efec189a9c6e86b",
+            "sha256": "7077d298ad98c457940af517b9c631a9bf6f5ada8fa604d21e3222578fc9a53e",
+            "bytes": 631
+          },
+          {
+            "file": "final_analysis_summary.json",
+            "md5": "03ca7061c707502f8d92ac62a9ccdb35",
+            "sha256": "790918ccb23070cf2c2fd3a4e3b3ec2ad36eaea347453b48bb6669a92315f17f",
+            "bytes": 4711
+          },
+          {
+            "file": "final_balance.csv",
+            "md5": "490aca84d88fe1e31677d30d184d6be8",
+            "sha256": "b105ad36b28e1b39e6b23333ebf650db7d899cd242c435c2497bf41ec7ee0434",
+            "bytes": 565
+          },
+          {
+            "file": "final_weights.csv",
+            "md5": "4a283d3a213ea63725718d314b7c248b",
+            "sha256": "9719121ae41f2b9dd4045287cb0ba908aaf76517ca6fb3a3d9e3b9ebe010d4ac",
+            "bytes": 8373
+          },
+          {
+            "file": "historical_baselines.csv",
+            "md5": "3db8d64b242cb72324cebdbf7bf454d3",
+            "sha256": "c0b6a446dd49cf60599e9bf506c48ea716547684edf77bd5fc2d455bae763af0",
+            "bytes": 18815
+          },
+          {
+            "file": "historical_completed.csv",
+            "md5": "c27d6676834eba349880482b93c3775f",
+            "sha256": "bd55e0c364e6b17559972310dabf07ef326f85998f9a4ad05e5025b4cd475d4f",
+            "bytes": 19279
+          },
+          {
+            "file": "locked_ec_baselines.csv",
+            "md5": "bd2e78e081ef0e571aa7314b1c4b38a6",
+            "sha256": "5d461ab6bacdad5f989afe825e12cef21a1f1c1e88b36b50493017b5af398706",
+            "bytes": 7493
+          },
+          {
+            "file": "locked_ec_ids.csv",
+            "md5": "bd8ab041673f5c94eb3052a4a6a260bd",
+            "sha256": "82f90e82ce410cac1564ed9f9ca4d649438c4457e3d5314462eddcf53e158ce7",
+            "bytes": 959
+          },
+          {
+            "file": "operational_review.json",
+            "md5": "65d3d2d2ba1d47f1ea3bda05fb0e0fc2",
+            "sha256": "7081f9ba1837bfc736e8e41d2529fbde932b353fde44ce88fdd7b86f1c7ceb6e",
+            "bytes": 14232
+          },
+          {
+            "file": "planning_draw_ids.json",
+            "md5": "bed35c8b6e2daa31b60b9dd9751921b3",
+            "sha256": "299b2599e5bcdae945fc1f8f5eff8b114621cb6bea54bbbfc0db50f201060dfa",
+            "bytes": 56073
+          },
+          {
+            "file": "planning_draws.csv",
+            "md5": "041a957afc7d56323d0cb8b3432e87e3",
+            "sha256": "6b2daf106fc4cae87976cb6211963d8f90a4fc1d332fde59b53993458a80f476",
+            "bytes": 6892
+          },
+          {
+            "file": "planning_summary.json",
+            "md5": "40af4d6919dcace90ca989f7f0c08185",
+            "sha256": "38683d3f8624ab438bb69ec6fd230c8287e831b0bcf7b7880eb1ff2c34928ca0",
+            "bytes": 255
+          },
+          {
+            "file": "README.md",
+            "md5": "69751f3bfb089cf35ccf42a2d35170bd",
+            "sha256": "9eb64f61a529de2adef101a087c7ddd39dcd1f637b0bbea7b6ca3ef40017335b",
+            "bytes": 1336
+          },
+          {
+            "file": "record.csv",
+            "md5": "ed94846bf34c497996303ae1a54e865e",
+            "sha256": "69caa92a6f72d97aac6305984aec1079dc49c18c15e71259d1d6372a2eb8a0c7",
+            "bytes": 1223
+          },
+          {
+            "file": "record.json",
+            "md5": "9e77a2f0e494247dbc5c2ce39874d439",
+            "sha256": "fff81f99f0f5023f39c006cb4c14adae7748836f387446c3d50ee8f7ca225a4d",
+            "bytes": 1371
+          },
+          {
+            "file": "replicate.rds",
+            "md5": "47886de125d11300f10ca67b4ca85f9e",
+            "sha256": "455bd994621e17d356382d686a114560bfd9e8583fae1a9f68f81cbf97b190a4",
+            "bytes": 322632
+          },
+          {
+            "file": "rng_streams.json",
+            "md5": "1804c065aa863919afdb45bf8b6e2b84",
+            "sha256": "69876bf315b6d76fe6c10710ede5af4804aa0cd736448fd916ab6718a4e43aff",
+            "bytes": 1136
+          },
+          {
+            "file": "run_spec.json",
+            "md5": "43ef8a69f78293cc28f0790fe2ecd271",
+            "sha256": "a39e17d963dd4facfd20a06c4e284cc6c1d99a86d41c3971cd39399c8d4836f3",
+            "bytes": 6151
+          },
+          {
+            "file": "scenario_spec.json",
+            "md5": "047a47b17ca368952e83d4912d6c7ef2",
+            "sha256": "013a19eb9437b72fd68eb466ca340efeb79f67fdd3c3455bdb9f2be31fd07b9e",
+            "bytes": 877
+          },
+          {
+            "file": "session_info.txt",
+            "md5": "6354802cc6ac66e35fc91b6d54239142",
+            "sha256": "900238661840cd7745c430cee665d67e71be103c805fb380d82c63218860240e",
+            "bytes": 1139
+          },
+          {
+            "file": "source_checksums.csv",
+            "md5": "adae301eb0c72d9b25a4582de907e2bd",
+            "sha256": "08d749c937244ad8f86b0eb595cd12c5ff5aaa6ce01ad12c2a4a475cc38966a1",
+            "bytes": 4766
+          },
+          {
+            "file": "source_git.json",
+            "md5": "7c42239f18a6daa55891eb97671e93eb",
+            "sha256": "59ba95de7231932556c927abfd325a6c97fc1321ff47c9b9f06eb904e52dc52c",
+            "bytes": 459
+          },
+          {
+            "file": "stage_status.csv",
+            "md5": "97ebe5135748977a0374d16f97845e22",
+            "sha256": "e449b8fc440f4f0375de0518afecbaee2214fa083a67ad6f17bd670b8c620735",
+            "bytes": 267
+          },
+          {
+            "file": "stage_status.json",
+            "md5": "d3adcf1d6b6a24d207ba9c2f7efab70f",
+            "sha256": "4bdcabd5a9c651fd8f18bbc16067cd608bf0352649a51839f155088debc0a4f1",
+            "bytes": 520
+          },
+          {
+            "file": "stage_timings.csv",
+            "md5": "58153f25ef12ef0d70b937ffbe31b511",
+            "sha256": "0a80c12d1ce3c250109b80775eaf4173e216180ba1d9d8ee76f1367f5ae87b90",
+            "bytes": 262
+          },
+          {
+            "file": "stage1_gate.json",
+            "md5": "e6a2c9bd2014cf7643e3aa48d2bc48a3",
+            "sha256": "4e606a4f18bd3b70130041068ed15dffb5ba7d07ccf16d07e82b7aec21086e22",
+            "bytes": 263
+          },
+          {
+            "file": "stage1_joint.csv",
+            "md5": "6d947028f7ba2c1433ccba27de44092b",
+            "sha256": "5f17608e3eab06cf229acf14d328cc9f02e01224dcd4d45ca431ebc649b17dc3",
+            "bytes": 6267
+          },
+          {
+            "file": "target_lookup.json",
+            "md5": "a71cf6fdd8fa3a39cae1c168d4494d37",
+            "sha256": "58cf2ccb4cdf0522bc6e5fb6678ed1bfe718cf6edb6ce414cec2cacc885d645f",
+            "bytes": 561
+          },
+          {
+            "file": "target_mapping.csv",
+            "md5": "e7a50edb42b5d68ffd870c9db8f06502",
+            "sha256": "a3833e49ffd5fe7cf98849c9e6cdba55d498fa9f2495eba1b684a1bf07fc62e3",
+            "bytes": 699
+          },
+          {
+            "file": "target_rule.rds",
+            "md5": "bfe4c6ce5938211f47a3cbd838f77661",
+            "sha256": "2b30ee25a43d7f4a30a250bce7233fb0f6547b4c59207b3f07a91a057af24d3f",
+            "bytes": 1194
+          },
+          {
+            "file": "target_search_traces.json",
+            "md5": "7c8c4375cfdc931f9abfe45988d39aec",
+            "sha256": "4d98e51dbbcc624ae5a04021a398115c23bec9002301ca4707cc4f5f8bd19c2b",
+            "bytes": 2526
+          },
+          {
+            "file": "trial_candidate_baselines.csv",
+            "md5": "6f6b67c50f42cb642d05ac30902cfd30",
+            "sha256": "1f148dd6b5f9632d64358d429ab72b2c12bb0bc72717215d5f43f01380b546ba",
+            "bytes": 19711
+          },
+          {
+            "file": "trial_completed.csv",
+            "md5": "a24178120ace3284805350def4f08789",
+            "sha256": "3a2dec9e22fb191fd6c83d982c0971a5e0f83ddf0ff44c363e129653305acd98",
+            "bytes": 15501
+          }
+        ]
+      },
+      {
+        "path": "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01/synthetic_mock_batch_NOT_FORMAL_EVIDENCE/representative_audits/unit_P1_mock_contract__calibration__H1__unit_test_P1__00001/production_artifact_manifest.csv",
+        "sha256": "eadd2038e9b402f2a2a1c7524d39d2aa1c7f748a64a87114b340e4ecde95b41b",
+        "member_count": 6,
+        "members": [
+          {
+            "file": "production_execution.rds",
+            "md5": "12a9f275f505ca0af932eca6a672b510",
+            "sha256": "a836a56d7eb86a5e750b31deddba665f99ad62119ce21ba4b006404b62ed8cec",
+            "bytes": 1689
+          },
+          {
+            "file": "legacy_kernel_record.rds",
+            "md5": "6f0bedd4e966e986e1840bdcb2140495",
+            "sha256": "691a797de2aeb3c3a7b845c64b9d4242a30c0210cc3085b59ec5525f50f79aba",
+            "bytes": 835
+          },
+          {
+            "file": "production_record.rds",
+            "md5": "ba183c6547fb355c975a2f4b53c1a574",
+            "sha256": "45d1d95cb8555884100f0fd8a26dd8c358ed67be3a94fc61ecfbb5e4309b22d9",
+            "bytes": 974
+          },
+          {
+            "file": "production_run_spec.rds",
+            "md5": "9bc3d8db9d151fde2b2693d8745564ae",
+            "sha256": "5640bd8e1fd1ffc471db07bc05863fca1f76d8877b294008cf9e990e6c35204c",
+            "bytes": 2030
+          },
+          {
+            "file": "production_design_spec.rds",
+            "md5": "588495c1fdd175de58377ff2ecf44d84",
+            "sha256": "7652b7d9aa0e645c8ebd2004c74755b461179beb679abdc439ed0db1877c1199",
+            "bytes": 462
+          },
+          {
+            "file": "kernel_design_spec.rds",
+            "md5": "846f0f9f387eba39f17b50c2ca1716e9",
+            "sha256": "22989790fc8ef5078fbe5ae3c857e989b18b35d2933e5994160e711610e98dcb",
+            "bytes": 461
+          }
+        ]
+      }
+    ]
+  },
+  "scope_limits": [
+    "Pure mock control-flow/qualification/audit contract evidence; not actual formal-budget execution or complete runtime validation.",
+    "Saved scientific data were copied from one historical packet; no new scientific results or winner were generated.",
+    "Source change requires a new source-bound preflight/task; old frozen plans must not be re-stamped.",
+    "Formal resource readiness remains unresolved; full calibration and independent validation were not run."
+  ],
+  "R_invocations_by_reviewer": 0,
+  "network_calls_by_reviewer": 0
+}

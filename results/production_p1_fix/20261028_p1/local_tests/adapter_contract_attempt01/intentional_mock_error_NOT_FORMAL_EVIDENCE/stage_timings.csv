@@ -1,0 +1,2 @@
+"task_id","phase","scenario_id","profile_id","replicate_id","attempt_id","stage","elapsed_sec","user_sec","system_sec"
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"trial_failed_attempt",0.006,0.004,0.002

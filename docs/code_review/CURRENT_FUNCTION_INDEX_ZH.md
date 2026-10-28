@@ -1,17 +1,17 @@
 # 当前主实现函数索引
 
-生成日期：2026-10-28。按整理后的 `R/common`、`R/design`、`R/simulation`、`R/calibration`、`R/validation` 中顶层函数定义生成。这里只提供定位，不对函数作新的正确性结论；没有运行 R、患者生成或模拟。
+更新日期：2026-10-28（含 P1 适配修复）。按 `R/common`、`R/design`、`R/simulation`、`R/calibration`、`R/validation` 中顶层函数定义静态生成。索引只提供定位，生成过程不执行 R、患者生成或模拟；修复的局部检查结果另见对应报告。
 
 公开函数按源码名称列出；以点号开头的内部函数收在文末。这里的“公开”仅表示命名约定，不表示已经形成正式包 API。`development/` 的 debug/pilot/preflight 函数不列入本索引。loader 和 `R/source_manifest.R` 的入口职责见[代码导航](../CODE_LAYOUT_GUIDE_ZH.md)。
 
-共 183 个函数定义：108 个非点号函数、75 个内部函数。源码链接使用本地绝对路径和当前行号；文件名链接使用仓库相对路径。
+共 185 个函数定义：108 个非点号函数、77 个内部函数。源码链接使用本地绝对路径和当前行号；文件名链接使用仓库相对路径。
 
 ## 共用基础：`R/common/`
 
 | 函数及当前行号 | 文件 |
 |---|---|
 | [make_production_component_streams():28](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:28>) | [production_runtime.R](../../R/common/production_runtime.R) |
-| [simulate_production_trial():165](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:165>) | [production_runtime.R](../../R/common/production_runtime.R) |
+| [simulate_production_trial():207](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:207>) | [production_runtime.R](../../R/common/production_runtime.R) |
 | [prototype_config():6](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/prototype_core.R:6>) | [prototype_core.R](../../R/common/prototype_core.R) |
 | [prototype_count():33](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/prototype_core.R:33>) | [prototype_core.R](../../R/common/prototype_core.R) |
 | [validate_prototype_config():41](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/prototype_core.R:41>) | [prototype_core.R](../../R/common/prototype_core.R) |
@@ -97,9 +97,9 @@
 | [trial_batch_source_fingerprints():15](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:15>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
 | [make_trial_batch_streams():71](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:71>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
 | [prepare_trial_batch():113](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:113>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [run_trial_batch():427](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:427>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [read_trial_batch():654](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:654>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [write_trial_batch_tables():667](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:667>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [run_trial_batch():429](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:429>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [read_trial_batch():657](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:657>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [write_trial_batch_tables():670](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:670>) | [simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
 | [make_stage2_reservoir():8](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_reservoir.R:8>) | [simulation_reservoir.R](../../R/simulation/simulation_reservoir.R) |
 | [validate_stage2_reservoir():23](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_reservoir.R:23>) | [simulation_reservoir.R](../../R/simulation/simulation_reservoir.R) |
 | [consume_stage2_reservoir():63](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_reservoir.R:63>) | [simulation_reservoir.R](../../R/simulation/simulation_reservoir.R) |
@@ -120,7 +120,7 @@
 | [adapt_calibration_evidence():224](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_handoff.R:224>) | [calibration_handoff.R](../../R/calibration/calibration_handoff.R) |
 | [freeze_calibration_winner():267](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_handoff.R:267>) | [calibration_handoff.R](../../R/calibration/calibration_handoff.R) |
 | [prepare_hybrid_calibration():6](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:6>) | [calibration_production.R](../../R/calibration/calibration_production.R) |
-| [run_hybrid_calibration():120](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:120>) | [calibration_production.R](../../R/calibration/calibration_production.R) |
+| [run_hybrid_calibration():122](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:122>) | [calibration_production.R](../../R/calibration/calibration_production.R) |
 | [cp_program_bounds():26](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R:26>) | [calibration_selection.R](../../R/calibration/calibration_selection.R) |
 | [assess_hybrid_candidates():74](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R:74>) | [calibration_selection.R](../../R/calibration/calibration_selection.R) |
 | [select_hybrid_rule():158](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R:158>) | [calibration_selection.R](../../R/calibration/calibration_selection.R) |
@@ -152,7 +152,9 @@
 | [.production_require_source_coverage():112](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:112>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
 | [.production_primary_downstream_profile():118](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:118>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
 | [.production_validate_context():134](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:134>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
-| [.validate_production_calibration_search():213](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:213>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
+| [.production_kernel_design():165](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:165>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
+| [.production_kernel_audit_view():180](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:180>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
+| [.validate_production_calibration_search():260](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R:260>) | [R/common/production_runtime.R](../../R/common/production_runtime.R) |
 | [.validate_design_recruitment_inputs():8](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_recruitment.R:8>) | [R/design/design_recruitment.R](../../R/design/design_recruitment.R) |
 | [.validate_design_assignments():25](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_recruitment.R:25>) | [R/design/design_recruitment.R](../../R/design/design_recruitment.R) |
 | [.validate_design_recruitment_state():90](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_recruitment.R:90>) | [R/design/design_recruitment.R](../../R/design/design_recruitment.R) |
@@ -185,13 +187,13 @@
 | [.batch4_csv():49](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:49>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
 | [.batch4_json():53](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:53>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
 | [.batch4_empty_timing():59](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:59>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_validate():304](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:304>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_blank_records():321](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:321>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_put_record():346](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:346>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_time_rows():361](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:361>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_runtime_evidence():369](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:369>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_manifest_save():400](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:400>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
-| [.batch4_validate_checkpoint():409](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:409>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_validate():306](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:306>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_blank_records():323](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:323>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_put_record():348](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:348>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_time_rows():363](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:363>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_runtime_evidence():371](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:371>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_manifest_save():402](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:402>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
+| [.batch4_validate_checkpoint():411](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R:411>) | [R/simulation/simulation_replicates.R](../../R/simulation/simulation_replicates.R) |
 | [.validate_summary_records():7](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_summary.R:7>) | [R/simulation/simulation_summary.R](../../R/simulation/simulation_summary.R) |
 | [.summary_mean():99](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_summary.R:99>) | [R/simulation/simulation_summary.R](../../R/simulation/simulation_summary.R) |
 | [.summary_category_counts():106](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_summary.R:106>) | [R/simulation/simulation_summary.R](../../R/simulation/simulation_summary.R) |
@@ -202,8 +204,8 @@
 | [.validate_handoff_records():46](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_handoff.R:46>) | [R/calibration/calibration_handoff.R](../../R/calibration/calibration_handoff.R) |
 | [.handoff_selection():123](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_handoff.R:123>) | [R/calibration/calibration_handoff.R](../../R/calibration/calibration_handoff.R) |
 | [.freeze_calibration_evidence_winner():187](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_handoff.R:187>) | [R/calibration/calibration_handoff.R](../../R/calibration/calibration_handoff.R) |
-| [.calibration_handoff_collect():78](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:78>) | [R/calibration/calibration_production.R](../../R/calibration/calibration_production.R) |
-| [.calibration_handoff_write():94](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:94>) | [R/calibration/calibration_production.R](../../R/calibration/calibration_production.R) |
+| [.calibration_handoff_collect():80](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:80>) | [R/calibration/calibration_production.R](../../R/calibration/calibration_production.R) |
+| [.calibration_handoff_write():96](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R:96>) | [R/calibration/calibration_production.R](../../R/calibration/calibration_production.R) |
 | [.hybrid_scalar_probability():4](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R:4>) | [R/calibration/calibration_selection.R](../../R/calibration/calibration_selection.R) |
 | [.hybrid_count():13](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R:13>) | [R/calibration/calibration_selection.R](../../R/calibration/calibration_selection.R) |
 | [.hybrid_candidate_metadata():42](</Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R:42>) | [R/calibration/calibration_selection.R](../../R/calibration/calibration_selection.R) |

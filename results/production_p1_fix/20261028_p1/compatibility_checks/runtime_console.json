@@ -1,0 +1,10 @@
+{
+  "suite": "tests/test_production_runtime.R",
+  "exit_code": 0,
+  "console": "Production-runtime checks passed: 23 ; real complete-trial calls: 0.",
+  "evidence": "Exact console output and exit status captured in tool execution before this logged group; suite not rerun.",
+  "real_complete_trial_calls": 0,
+  "baseline_only_reservoir_calls": 2,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0
+}

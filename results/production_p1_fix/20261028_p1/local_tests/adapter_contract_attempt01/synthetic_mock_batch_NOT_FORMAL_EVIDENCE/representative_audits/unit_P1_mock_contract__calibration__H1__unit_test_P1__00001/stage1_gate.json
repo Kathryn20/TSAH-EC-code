@@ -1,0 +1,11 @@
+{
+  "x": 44,
+  "n_S": 68,
+  "r_L": 28,
+  "r_U": 45,
+  "decision": "continue",
+  "is_continuation": true,
+  "early_positive": false,
+  "phi_stage1_positive": 0,
+  "interpretation": "Proceed to the prespecified target-size mapping; Stage 2 is not yet initiated."
+}

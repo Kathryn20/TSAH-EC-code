@@ -1,0 +1,32 @@
+[
+  {
+    "suite": "tests/test_trial_audit_semantics.R",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_trial_audit_semantics.R"
+    ],
+    "exit_code": 0,
+    "elapsed_sec": 0.707,
+    "console": "$status\n[1] \"passed\"\n\n$checks\n[1] 37\n\n$patient_generations\n[1] 0\n\n$bootstrap_draws\n[1] 0\n\n$complete_trial_executions\n[1] 0\n\n"
+  },
+  {
+    "suite": "tests/test_simulation_replay_contract.R",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_simulation_replay_contract.R"
+    ],
+    "exit_code": 0,
+    "elapsed_sec": 0.684,
+    "console": "Simulation-replay contract checks passed: 31 ; mocked dispatches: 6 ; actual trials/DGP/bootstrap/random draws: 0.\n"
+  },
+  {
+    "suite": "tests/test_design_interfaces.R",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_design_interfaces.R"
+    ],
+    "exit_code": 0,
+    "elapsed_sec": 0.237,
+    "console": "Design loader/reference interface checks passed: 5 checks\n"
+  }
+]

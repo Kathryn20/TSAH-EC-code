@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/opt/homebrew/bin/Rscript",
+    "tests/test_production_kernel_adapter.R",
+    "results/production_p1_fix/20261028_p1/local_tests/early_preparer_attempt01",
+    "early-preparer"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.048
+}

@@ -159,6 +159,48 @@ make_production_component_streams <- function(master_seed, R, phase,
   invisible(TRUE)
 }
 
+# Purpose: adapt qualification metadata locally, never change the frozen design.
+# Inputs: original design and test_only from an already checked production mode.
+# Output: kernel-compatible copy differing only in test_only; no RNG or data.
+.production_kernel_design <- function(design_spec, expected_test_only) {
+  if (!is.logical(expected_test_only) || length(expected_test_only) != 1L ||
+      is.na(expected_test_only) || !is.list(design_spec) ||
+      anyDuplicated(names(design_spec)) ||
+      !identical(design_spec[["test_only"]], expected_test_only)) {
+    stop("Production design qualification disagrees with its execution context.", call. = FALSE)
+  }
+  kernel_design <- design_spec
+  kernel_design$test_only <- TRUE
+  kernel_design
+}
+
+# Purpose: give the strict legacy writer its actual kernel view, with both
+# original specifications retained separately for the production audit.
+# Input: production result. Output: checked kernel view; no qualification bypass.
+.production_kernel_audit_view <- function(result) {
+  required <- c("production_execution", "design_spec", "kernel_design_spec",
+                "record", "kernel_record", "kernel_run_spec")
+  if (!is.list(result) || !all(required %in% names(result))) {
+    stop("Production audit requires both outer and kernel specifications.", call. = FALSE)
+  }
+  evidence <- result$production_execution
+  if (!identical(evidence$integrity_signature,
+      .simulation_signature(evidence[setdiff(names(evidence), "integrity_signature")])) ||
+      !identical(evidence$production_design_signature, .simulation_signature(result$design_spec)) ||
+      !identical(evidence$kernel_design_signature, .simulation_signature(result$kernel_design_spec)) ||
+      !identical(evidence$kernel_record_signature, .simulation_signature(result$kernel_record)) ||
+      !identical(result$kernel_design_spec,
+        .production_kernel_design(result$design_spec, evidence$test_only))) {
+    stop("Production/kernel audit specifications or provenance changed.", call. = FALSE)
+  }
+  view <- result
+  view$run_type <- "single_complete_trial_debug"
+  view$record <- result$kernel_record
+  view$run_spec <- result$kernel_run_spec
+  view$design_spec <- result$kernel_design_spec
+  view
+}
+
 # Purpose: execute the unchanged full-trial kernel under a NEW bound production
 # task. The kernel's legacy debug metadata is retained verbatim, not re-stamped.
 # This wrapper never imports a saved debug trial or accepts a patient fixture.
@@ -166,6 +208,7 @@ simulate_production_trial <- function(target_rule, design_spec, scenario_spec, r
     failure_dir = NULL, component_streams, stage2_reservoir) {
   context <- run_spec$production_execution_context
   .production_validate_context(context, run_spec$batch_phase, target_rule, scheduled = FALSE)
+  kernel_design <- .production_kernel_design(design_spec, context$test_only)
   .validate_complete_trial_component_streams(component_streams)
   validate_stage2_reservoir(stage2_reservoir, scenario_spec, component_streams)
   if (!identical(run_spec$B, context$budget$B) ||
@@ -176,7 +219,7 @@ simulate_production_trial <- function(target_rule, design_spec, scenario_spec, r
   legacy_run$test_only <- TRUE
   legacy_run$not_calibrated <- TRUE
   legacy_run$production_execution_context <- NULL
-  result <- simulate_complete_trial(target_rule, design_spec, scenario_spec, legacy_run,
+  result <- simulate_complete_trial(target_rule, kernel_design, scenario_spec, legacy_run,
     failure_dir = failure_dir, component_streams = component_streams,
     stage2_reservoir = stage2_reservoir)
   if (!identical(result$streams, component_streams) || isTRUE(result$test_mode) ||
@@ -185,12 +228,16 @@ simulate_production_trial <- function(target_rule, design_spec, scenario_spec, r
   }
   result$kernel_record <- result$record
   result$kernel_run_spec <- legacy_run
+  result$kernel_design_spec <- kernel_design
+  result$design_spec <- design_spec
   result$production_execution <- list(schema = "tsah_production_trial_execution_v1",
     execution_origin = "production_runtime_fresh_trial", task_id = run_spec$task_id,
     purpose = context$purpose, mode = context$mode, test_only = context$test_only,
     source_fingerprints = context$source_fingerprints,
     context_signature = context$execution_context_signature,
     kernel_record_signature = .simulation_signature(result$kernel_record),
+    production_design_signature = .simulation_signature(design_spec),
+    kernel_design_signature = .simulation_signature(kernel_design),
     kernel_mode = legacy_run$mode, source_identity_unchanged = TRUE)
   result$production_execution$integrity_signature <- .simulation_signature(result$production_execution)
   result$record$execution_origin <- "production_runtime_fresh_trial"

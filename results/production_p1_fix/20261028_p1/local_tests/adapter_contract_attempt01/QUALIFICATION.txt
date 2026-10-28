@@ -1,0 +1,5 @@
+UNIT CONTRACT OUTPUT ONLY — NOT FORMAL CALIBRATION EVIDENCE
+The formal-shaped R1/B50/Bboot100 context intentionally fails the formal budget profile.
+Scientific rows, outcomes, planning and bootstrap results are copied from one existing packet.
+simulate_complete_trial was replaced in memory by a mock calling the real input validator.
+No real trial, DGP, prediction or bootstrap execution occurred; no winner is created.

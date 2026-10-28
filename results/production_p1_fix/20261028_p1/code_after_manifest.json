@@ -1,0 +1,22 @@
+[
+  {
+    "path": "R/calibration/calibration_production.R",
+    "bytes": 9933,
+    "sha256": "e12c33deb52b24708716daf101255231208b59587069535665c1e3b6b80d078e"
+  },
+  {
+    "path": "R/common/production_runtime.R",
+    "bytes": 18807,
+    "sha256": "f3aecf48cd2a4f562a033237db34ce5219a9e6b96710c99b5ea0dad1b63fe8d6"
+  },
+  {
+    "path": "R/simulation/simulation_replicates.R",
+    "bytes": 39294,
+    "sha256": "5a03e0eaafada4684bc209d20c26ff367985191ea6930b4ec9b08e531520d471"
+  },
+  {
+    "path": "tests/test_production_kernel_adapter.R",
+    "bytes": 21062,
+    "sha256": "eaf1c1495a580071a87f7ae3d5e20ff4ac829f1ea1c17a46b25f2c27edd25d79"
+  }
+]

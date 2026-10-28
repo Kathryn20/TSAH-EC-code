@@ -1,0 +1,15 @@
+$status
+[1] "passed"
+
+$checks
+[1] 37
+
+$patient_generations
+[1] 0
+
+$bootstrap_draws
+[1] 0
+
+$complete_trial_executions
+[1] 0
+

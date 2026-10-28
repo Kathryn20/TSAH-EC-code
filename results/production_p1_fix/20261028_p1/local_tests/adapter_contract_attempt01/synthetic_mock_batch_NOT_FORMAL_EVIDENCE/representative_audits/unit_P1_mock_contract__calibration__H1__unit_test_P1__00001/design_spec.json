@@ -1,0 +1,24 @@
+{
+  "planning_config": {
+    "n_S": 68,
+    "r_L": 28,
+    "r_U": 45,
+    "experimental_prior": [1, 1],
+    "control_prior": [9, 11],
+    "eta": 0.93000000000000005,
+    "theta_L": 0.10000000000000001,
+    "theta_U": 0.34999999999999998,
+    "candidates": 140,
+    "M_cap": 140
+  },
+  "manuscript_commit": "386214537f8dac33967dbc7576053ab533f0e262",
+  "kappa": 0.5,
+  "rho_min": 0.10000000000000001,
+  "alpha_star": 0.050000000000000003,
+  "xi": 0.5,
+  "cc_cap_rule": "M",
+  "source_model": "six_main_effects",
+  "test_only": true,
+  "not_calibrated": true,
+  "debug_rule_scope": "one_candidate_m140_from_formal_140_to_200_grid"
+}

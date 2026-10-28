@@ -1,0 +1,12 @@
+"task_id","phase","scenario_id","profile_id","replicate_id","attempt_id","stage","elapsed_sec","user_sec","system_sec"
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"trial_total",0.00700000000000012,0.004,0.004
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"stage1_joint_generation",0.0299999999999999,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"stage1_gate",0.004,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"target_lookup",0.01,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"stage2_baseline_generation",0.006,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"ec_planning",0.143,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"stage2_implementation",0.0720000000000001,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"stage2_outcome_generation",0.01,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"final_analysis",1.238,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"representative_audit_io",0.316,,
+"unit_P1_mock_contract__calibration__H1__unit_test_P1__00001","calibration","H1","unit_test_P1",1,1,"trial_checkpoint_io",0,,

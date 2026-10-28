@@ -1,0 +1,157 @@
+{
+  "seed": 20261026,
+  "B": 50,
+  "B_boot": 100,
+  "mode": "single_complete_trial_debug",
+  "test_only": true,
+  "not_calibrated": true,
+  "batch_phase": "calibration",
+  "profile_id": "unit_test_P1",
+  "replicate_id": 1,
+  "task_id": "unit_P1_mock_contract__calibration__H1__unit_test_P1__00001",
+  "batch_signature": "a809718464084c08ef3a62817c5c0403",
+  "rng_source": "explicit_component_stream_schedule",
+  "execution_source_fingerprints": [
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_candidates.R",
+      "md5": "e03f0b6c930a848dd7364ab9a82aeb54"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_contract.R",
+      "md5": "766eb3424920e8cec5de634bb8c0d4ef"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_handoff.R",
+      "md5": "c5d99be53e253e2b2ff2877ad01bf17b"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_production.R",
+      "md5": "82199b32525a54e105eb2fc067bbfcb6"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/calibration/calibration_selection.R",
+      "md5": "e724c8f68e911a3c7945d6a7025c0eda"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/production_runtime.R",
+      "md5": "c527fb77d92249fad7626e2e69f695bf"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/common/prototype_core.R",
+      "md5": "f1c966213dbd6f12630daf88cba616aa"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_recruitment.R",
+      "md5": "4bbdaee3a98868e83170c3c26b7eba2d"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_reference.R",
+      "md5": "e1bee5092311bd3c8f656fcb37e199b9"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_stage1.R",
+      "md5": "1d5041be5f045d260762cd733bc94ef5"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/design_target_size.R",
+      "md5": "460e1cd2447322300ef3ddd0846481cb"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/planning_helpers.R",
+      "md5": "18efe2fbdf1205dae3b29d040d3b54c7"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/prototype_analysis.R",
+      "md5": "a73a00658cf5139aef6b12ba5faea090"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/prototype_ec.R",
+      "md5": "2604d62d381f15afb0ab5594b15b7b0f"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/prototype_source.R",
+      "md5": "a78f2e036aed71464b360c1b6a3de0a5"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/design/target_size_planning.R",
+      "md5": "d68cd602ec7c0476ffbe45056dd54391"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_calibration.R",
+      "md5": "dff8e6f438d5ea56891bfea2f38c6d70"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_design.R",
+      "md5": "88ea87a1da62dc930d1ec12e28664403"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_trial_runtime.R",
+      "md5": "48d80df48493a150c02c0b2d368d7097"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/load_validation.R",
+      "md5": "f4a51619d596117890dac49da70d90e3"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/prototype_data.R",
+      "md5": "bd04d331a705b4408a1dea019c7c513c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulate_complete_trial.R",
+      "md5": "acbeaae9bb2d039d63b0ff20d8d24ea8"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_audit.R",
+      "md5": "28b7152f9550b30c17c34c45b2a60486"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_data.R",
+      "md5": "be10fdfb1efa15dddfffc3987ef72415"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replay.R",
+      "md5": "74a9808c6966165734ea8094a9ddb6d7"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_replicates.R",
+      "md5": "e35ca65d52d67ec94e65658646749deb"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_reservoir.R",
+      "md5": "982de838ee93de2dcff9a7bcbb46e596"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_runtime.R",
+      "md5": "4fe12d86f03c9e278a32e9ccf58923e7"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/simulation/simulation_summary.R",
+      "md5": "76be82bf6cb7b9cf5123229a5f8a321c"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/source_manifest.R",
+      "md5": "36a8553ff8ab6f7104d191c787adaef0"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation/validation_assessment.R",
+      "md5": "03e2b7a4bf789c5cf36e2222d98f32af"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation/validation_entry.R",
+      "md5": "f6f1cc11d7319d1f449492acf06e4530"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation/validation_frozen.R",
+      "md5": "27d18acb002e27cabe26f17822643923"
+    },
+    {
+      "path": "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/R/validation/validation_production.R",
+      "md5": "f89b5d320fc739cac50c41f25f1fd251"
+    }
+  ],
+  "execution_runtime_environment": {
+    "R_version": "4.6.1",
+    "platform": "aarch64-apple-darwin27.0.0",
+    "package_versions": ["1.1.1", "0.4.0", "2.0.0"]
+  }
+}

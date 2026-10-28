@@ -68,6 +68,6 @@ source("R/load_design.R")       # D1–D6；不加载 DGP 或重复运行 contro
 
 迁移前源码保存在 `results/code_layout_migration/20261028_layout01/source_before/`。已有 `results/` 中的 audit、源码快照、来源标签及 RNG 登记保持原样。路径和文件指纹发生变化后，新结构属于新的执行来源；不得改写旧 hash 或把旧计划重新盖章后静默续跑。历史任务应在其对应旧 checkout/执行快照中恢复。
 
-本轮整理不新增独立 Monte Carlo trial，不搜索或选择新 mapping。主方法仍为 working Source PS + original Normal；正式资格适配冲突（先前第1项/P1）与资源前置条件仍需单独处理。正式 winner 仍未选定，不能据目录整理或回归通过启动正式 calibration/validation。
+目录整理没有新增独立 Monte Carlo trial，也未搜索或选择新 mapping。主方法仍为 working Source PS + original Normal。随后单独完成的[P1 修复](PRODUCTION_P1_FIX_20261028_ZH.md)解决了正式配置与 debug kernel 的资格适配冲突；资源前置条件、更新来源的 preflight 仍须处理。正式 winner 仍未选定，不能据目录整理或局部检查通过启动正式 calibration/validation。
 
 目录整理本地完成时尚未同步 GitHub。用户随后于2026-10-28明确授权将整理后的代码、文档和完整 audit，以及此前小样本修复同步到 `main`。本次同步清单见 `results/github_sync_20261028/reorg_and_small_trial/delivery_manifest.json`；历史 audit 中的当时同步状态保留原样。当前执行方式另见[运行机制](code_usage/CURRENT_RUN_MECHANISM_ZH.md)。

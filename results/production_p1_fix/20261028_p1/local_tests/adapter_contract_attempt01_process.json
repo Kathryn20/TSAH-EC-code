@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/opt/homebrew/bin/Rscript",
+    "tests/test_production_kernel_adapter.R",
+    "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.981,
+  "log": "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01.log"
+}

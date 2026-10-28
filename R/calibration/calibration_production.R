@@ -17,6 +17,8 @@ prepare_hybrid_calibration <- function(preparation, design_spec, scenarios, budg
   cfg <- preparation$config
   if (!identical(design_spec$manuscript_commit, cfg$manuscript_commit) ||
       design_spec$alpha_star != cfg$alpha_star) stop("Design and search source/nominal level disagree.")
+  # Reject qualification mismatches before allocating streams or reservoirs.
+  .production_kernel_design(design_spec, mode != "formal_calibration")
   for (id in names(scenarios)) {
     validate_simulation_scenario(scenarios[[id]])
     if (!identical(scenarios[[id]]$scenario_id, id) || scenarios[[id]]$p0 != cfg$p0 ||

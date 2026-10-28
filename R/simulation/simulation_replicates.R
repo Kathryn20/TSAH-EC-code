@@ -239,7 +239,9 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
       profile <- profiles[p, , drop = FALSE]
       run <- list(seed = master_seed, B = profile$B, B_boot = profile$B_boot,
         mode = "single_complete_trial_debug", test_only = TRUE, not_calibrated = TRUE)
-      validate_complete_trial_inputs(target_rule, design_spec, scenario, run)
+      kernel_design <- if (is.null(production_context)) design_spec else
+        .production_kernel_design(design_spec, production_context$test_only)
+      validate_complete_trial_inputs(target_rule, kernel_design, scenario, run)
       for (rep_id in seq_len(profile$R)) {
         task_id <- paste(phase, scenario_id, profile$profile_id, sprintf("%05d", rep_id), sep = "__")
         if (!is.null(provided_context)) {
@@ -562,9 +564,7 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
         if (!is.null(result$production_execution)) {
           # The legacy writer validates its original schema. Preserve that view
           # exactly, and attach outer runtime evidence as separate artifacts.
-          audit_view$run_type <- "single_complete_trial_debug"
-          audit_view$record <- result$kernel_record
-          audit_view$run_spec <- result$kernel_run_spec
+          audit_view <- .production_kernel_audit_view(result)
         }
         write_complete_trial_audit(audit_view, audit_path)
         if (!is.null(result$production_execution)) {
@@ -572,8 +572,11 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
           .batch4_rds(result$kernel_record, file.path(audit_path, "legacy_kernel_record.rds"))
           .batch4_rds(result$record, file.path(audit_path, "production_record.rds"))
           .batch4_rds(result$run_spec, file.path(audit_path, "production_run_spec.rds"))
+          .batch4_rds(result$design_spec, file.path(audit_path, "production_design_spec.rds"))
+          .batch4_rds(result$kernel_design_spec, file.path(audit_path, "kernel_design_spec.rds"))
           extra <- file.path(audit_path,c("production_execution.rds","legacy_kernel_record.rds",
-            "production_record.rds","production_run_spec.rds"))
+            "production_record.rds","production_run_spec.rds",
+            "production_design_spec.rds","kernel_design_spec.rds"))
           .batch4_csv(data.frame(file=basename(extra),md5=unname(tools::md5sum(extra)),
             bytes=as.numeric(file.info(extra)$size)), file.path(audit_path,"production_artifact_manifest.csv"))
         }

@@ -74,6 +74,8 @@ cd "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2"
 
 正式链条是候选准备/完整 hybrid 评价 → `make_calibration_evidence()` → `adapt_calibration_evidence()` 重算并核验 → `freeze_calibration_winner()` → 独立 validation plan/readiness → 新随机流与新数据。当前真实 winner 仍为 NULL；debug fixture、reference 排名第一或手工 asserted winner 不能接替它。
 
-正式资格适配 P1 尚未修复：冻结的非 test-only downstream 与单条 debug kernel guard 仍有冲突；正式资源前置条件也未由目录整理解决。尤其 `prepare_hybrid_calibration()` 会预先生成 reservoirs，不能把调用它当成无数据 dry run。当前文档不提供正式启动命令；后续需先修复阻断、重新建立明确版本的 preflight/交接并确认资源。正式 validation 必须有有效正式 winner、完整证据、冻结 bundle 和显式独立计划，无有效交接时在随机流/患者生成前停止。
+正式资格适配 P1 已在2026-10-28单独修复：production context 与外层 design 的资格必须一致，适配层仅向严格 debug kernel 传入 `test_only=TRUE` 的局部设计副本；外层正式配置不变，结果和 audit 分别保存两套配置与签名。batch 准备、kernel 调用和 audit 投影均已补齐；debug validator 仍拒绝直接传入非 test-only 配置。局部验证使用真实 validator／dispatcher／writer 和 mock kernel，不能替代正式预算下的执行证据。详见[P1 修复记录](../PRODUCTION_P1_FIX_20261028_ZH.md)。
+
+正式资源前置条件仍未解决；代码来源变化后须重新建立明确版本的 preflight，不能重新盖章旧计划。尤其 `prepare_hybrid_calibration()` 会预先生成 reservoirs，不能把调用它当成无数据 dry run。当前文档不提供正式启动命令，本次未运行正式 calibration 或 validation。正式 validation 必须有有效正式 winner、完整证据、冻结 bundle 和显式独立计划，无有效交接时在随机流/患者生成前停止。
 
 既有局部测试、两条历史回归、有限 workflow 成功分别只支持其已检查的工程路径；它们不等于正式 calibration、independent validation、Type I error/power 或所有代码准确性的证明。

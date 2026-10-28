@@ -17,7 +17,7 @@ Command-line implementations are grouped in `scripts/run/` and
 `scripts/verify/`, with thin compatibility wrappers at the old paths. Historical
 reports and source fingerprints retain their original identities; a directory
 migration does not qualify a planning map as calibrated or resolve the outstanding
-formal production adapter and resource prerequisites.
+formal readiness and resource prerequisites.
 
 For the current execution mechanism, separated inputs, component RNG streams,
 checkpoint/resume and audit rules, read [当前运行机制](docs/code_usage/CURRENT_RUN_MECHANISM_ZH.md).
@@ -25,6 +25,12 @@ Use the [current function index](docs/code_review/CURRENT_FUNCTION_INDEX_ZH.md)
 to locate implementations, and the [migration record](docs/CODE_LAYOUT_MIGRATION_20261028_ZH.md)
 for the checks already completed. The current real winner remains null; these
 documents do not authorize or certify a formal calibration/validation run.
+
+The production/kernel qualification adapter P1 is now fixed without relaxing
+the debug validator. Outer and kernel designs are retained separately in the
+audit; see the [P1 fix and local checks](docs/PRODUCTION_P1_FIX_20261028_ZH.md).
+Formal resource/preflight requirements remain outstanding. No formal calibration
+or validation was executed for this fix.
 
 Batch 8 adds isolated working Source PS versus oracle population-density-ratio diagnostics/planning and nested B/B_boot precision pilots. See [the Batch 8 report](docs/SOURCE_PRECISION_PILOT_BATCH8_ZH.md). Two baseline packets supported 12 working fixed-input Stage 2 paths and 12 frozen-data bootstrap jobs; the oracle never enters final analysis. These conditional diagnostics do not certify numerical precision or change production budgets. No formal calibration or validation was run.
 

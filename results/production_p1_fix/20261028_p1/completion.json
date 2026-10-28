@@ -1,0 +1,23 @@
+{
+  "status": "P1_adapter_fixed_local_checks_passed",
+  "baseline_commit": "01b7a34c3677e41ec1acadceca4ccdc73e951754",
+  "runtime_code_files_modified": 3,
+  "new_test_files": 1,
+  "new_adapter_checks": 53,
+  "legacy_compatibility_checks": 96,
+  "total_checks": 149,
+  "new_adapter_mock_kernel_calls": 4,
+  "legacy_runtime_mock_kernel_calls": 1,
+  "legacy_replay_mock_dispatches": 6,
+  "baseline_only_debug_reservoir_generations": 2,
+  "actual_complete_trial_executions": 0,
+  "prediction_draws": 0,
+  "bootstrap_draws": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "winner_created": false,
+  "historical_artifacts_unchanged": 3033,
+  "source_bound_preflight_refresh_required": true,
+  "formal_resource_prerequisites_resolved": false,
+  "current_function_index_links_verified": 185
+}
