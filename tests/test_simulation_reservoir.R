@@ -59,7 +59,7 @@ check(all(x$analysis$locked_ids %in% r$historical$id), "analysis uses only locke
 check(identical(x$analysis$locked_ids, x$implementation$locked_ec$id), "lock unchanged by shared capacity")
 
 # Context guards stop identity/audit errors before generating any replicate.
-source("R/simulation_replicates.R")
+source("R/simulation/simulation_replicates.R")
 context <- list(schema = "tsah_calibration_context_v1", task_namespace = "unit_reservoir_context",
   candidate_id = rules[[1]]$rule_id, search_signature = "unit_search_signature",
   streams = list(H1 = list(`1` = streams)),

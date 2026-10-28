@@ -1,6 +1,6 @@
 # Pure handoff/readiness tests. No patient generation or random-trial calls.
 source("R/load_simulation_pilots.R", local = FALSE)
-source("R/validation_frozen.R", local = FALSE)
+source("R/validation/validation_frozen.R", local = FALSE)
 
 run_validation_frozen_tests <- function() {
   checks <- 0L
@@ -66,7 +66,7 @@ run_validation_frozen_tests <- function() {
       "independent_validation_not_yet_required_to_have_passed" %in% contract$requirements,
       "contract avoids requiring prior validation success")
 
-  bundle <- make_validation_debug_fixture(orchestration_source_files = "R/validation_frozen.R")
+  bundle <- make_validation_debug_fixture(orchestration_source_files = "R/validation/validation_frozen.R")
   check(isTRUE(validate_frozen_validation_bundle(bundle)), "debug fixture freezes and validates")
   check(bundle$test_only && bundle$not_selected && bundle$not_calibrated &&
         bundle$formal_validation_status == "not_performed", "debug statuses are immutable")
@@ -90,7 +90,7 @@ run_validation_frozen_tests <- function() {
         nrow(bundle$provenance$orchestration_source_fingerprints) == 1L,
         "engine and wrapper provenance separated")
   check(identical(bundle, make_validation_debug_fixture(
-          orchestration_source_files = "R/validation_frozen.R")), "deterministic freeze creates same identity")
+          orchestration_source_files = "R/validation/validation_frozen.R")), "deterministic freeze creates same identity")
   check(check_validation_readiness(formal_claim, bundle)$status == "not_ready_debug_only_frozen_bundle",
         "debug frozen bundle cannot enter formal validation")
   check(rejects(validate_frozen_validation_bundle(bundle, mode = "formal_validation")),
@@ -128,7 +128,7 @@ run_validation_frozen_tests <- function() {
   changed <- bundle; changed$design_spec$alpha_star <- .10
   check(rejects(validate_frozen_validation_bundle(reseal(changed))), "nominal analysis level cannot change")
   check(rejects(make_validation_debug_fixture(engine_source_files = .validation_engine_source_paths()[-1L],
-       orchestration_source_files = "R/validation_frozen.R")), "required engine source cannot be omitted")
+       orchestration_source_files = "R/validation/validation_frozen.R")), "required engine source cannot be omitted")
   saved_fingerprint <- trial_batch_source_fingerprints
   assign("trial_batch_source_fingerprints", function(paths) {
     out <- saved_fingerprint(paths); out$md5[1L] <- paste(rep("0",32L),collapse = ""); out

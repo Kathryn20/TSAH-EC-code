@@ -1,0 +1,54 @@
+{
+  "scope": "documentation_only_static_checks",
+  "recorded_at": "2026-10-27T22:26:11.664870+00:00",
+  "source_manuscript_snapshot": "386214537f8dac33967dbc7576053ab533f0e262",
+  "remote_manuscript_rechecked_this_turn": false,
+  "markdown_documents": 7,
+  "local_links_verified": 162,
+  "distinct_core_function_names_and_exact_definition_lines_verified": 69,
+  "frozen_R_scripts_tests_source_fingerprints_unchanged": 66,
+  "historical_docs_unchanged": 16,
+  "R_invocations": 0,
+  "tests_executed": 0,
+  "simulation_patient_bootstrap_calibration_validation_executions": 0,
+  "GitHub_sync_performed_this_turn": false,
+  "new_docs_not_in_prior_batch12_138_file_commit": true,
+  "documents": [
+    {
+      "path": "docs/DOCUMENTATION_START_HERE_ZH.md",
+      "bytes": 2876,
+      "sha256": "05c2552406d7c97106fc79e7cd8eed99a9334a660e009a7fb0e098ec0b5fa467"
+    },
+    {
+      "path": "docs/code_usage/PARAMETERS_AND_OUTPUTS_ZH.md",
+      "bytes": 8767,
+      "sha256": "6204c36ca8d503caf06b3ef399f68cc8d651a72b54e46c58f0fe3dea8d483b5c"
+    },
+    {
+      "path": "docs/code_usage/RUN_GUIDE_ZH.md",
+      "bytes": 17378,
+      "sha256": "6210883a22cf7fb04eceb084aaaf5ae01c519a6f66e7939bba166f821384900c"
+    },
+    {
+      "path": "docs/code_review/ARCHITECTURE_REVIEW_ZH.md",
+      "bytes": 38320,
+      "sha256": "74918933120195ae4fd58208170bef19fe52d23c74a9ef1b4171abc2d56fbda5"
+    },
+    {
+      "path": "docs/code_review/FUNCTION_CATALOG_ZH.md",
+      "bytes": 33084,
+      "sha256": "143a7d682d3f1d2c783967b8c3d813dcd7ee79bd9e5f7b10d5056dcdb2329d60"
+    },
+    {
+      "path": "docs/documentation_tasks/TASK_01_USAGE_DOCUMENTS_ZH.md",
+      "bytes": 2617,
+      "sha256": "3e19b663699c4fbaa62d6227ced67f5db862a89a3b80c7973722e6fd150b043d"
+    },
+    {
+      "path": "docs/documentation_tasks/TASK_02_ARCHITECTURE_DOCUMENTS_ZH.md",
+      "bytes": 3431,
+      "sha256": "182d78b9c1616349f7dad471e3f292d9cf60db819cc4f6c9b2f161babe1f7f60"
+    }
+  ],
+  "qualification": "Examples were checked statically, not run; this is not statistical correctness or runtime validation."
+}

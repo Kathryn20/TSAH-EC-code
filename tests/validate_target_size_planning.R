@@ -1,5 +1,5 @@
 # Independent numerical checks, run from repository root.
-source("R/planning_helpers.R")
+source("R/design/planning_helpers.R")
 
 # Compare the beta-function sum against adaptive integration, including
 # priors with shape parameters below one and extreme future counts.

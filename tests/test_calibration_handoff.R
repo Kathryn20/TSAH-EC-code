@@ -10,7 +10,7 @@ make_unit_handoff_fixture <- function(R = 100L) {
     saved$scenarios, budget = list(R = as.integer(R), B = 50L, B_boot = 100L),
     master_seed = 812130L, calibration_id = "unit_count_handoff_fixture_not_trials",
     mode = "calibration_handoff_debug", prior_rng_schedule_files = character(), unit_test = TRUE,
-    source_files = c(.validation_engine_source_paths(), "R/calibration_handoff.R"))
+    source_files = c(.validation_engine_source_paths(), "R/calibration/calibration_handoff.R"))
   records <- lapply(seq_along(search$batches), function(k) {
     batch <- search$batches[[k]]
     out <- .batch4_blank_records(batch)

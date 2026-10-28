@@ -50,6 +50,6 @@ run_precision11_metric_tests <- function() {
   invisible(checks)
 }
 if(sys.nframe()==0L) {
-  source("R/pilot_precision11_metrics.R")
+  source("development/pilots/pilot_precision11_metrics.R")
   run_precision11_metric_tests()
 }

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": 759,
+  "loaders": 14,
+  "functions_compared": 330,
+  "parse_files": 66,
+  "wrapper_scripts": 15,
+  "source_helper_changes": [".validation_engine_source_paths", ".validation_orchestration_source_paths", ".production_critical_source_paths", ".preflight12_resource_static_engine"],
+  "new_patient_generations": 0,
+  "trial_executions": 0,
+  "bootstrap_executions": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0
+}

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "evidence": "Outputs captured from first shell sanity check before logged supplemental suites; combined shell exit=0. Individual exit codes were not separately recorded.",
+  "checks": [
+    {
+      "suite": "tests/test_design_interfaces.R",
+      "checks": 5,
+      "message": "Design loader/reference interface checks passed: 5 checks"
+    },
+    {
+      "suite": "tests/test_design_stage1_target.R",
+      "checks": 62,
+      "message": "D1/D2 stage1 and target-rule tests passed: 62 checks."
+    },
+    {
+      "suite": "tests/test_simulation_replay_contract.R",
+      "checks": 31,
+      "mock_dispatches": 6,
+      "actual_trials": 0,
+      "message": "Simulation-replay contract checks passed: 31; actual trials/DGP/bootstrap/random draws: 0."
+    },
+    {
+      "suite": "tests/test_stage1_fixture_shape.R",
+      "checks": 30,
+      "status": "passed"
+    },
+    {
+      "suite": "tests/test_trial_audit_semantics.R",
+      "checks": 37,
+      "status": "passed",
+      "patient_generations": 0,
+      "bootstrap_draws": 0,
+      "complete_trial_executions": 0
+    }
+  ],
+  "total_checks": 165
+}

@@ -2,6 +2,30 @@
 
 Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (TSAH-EC) design.
 
+## Start with the code layout
+
+The main implementation is grouped under `R/common`, `R/design`,
+`R/simulation`, `R/calibration` and `R/validation`. Debug workflows, numerical
+pilots and batch preflight tools are under `development/`; automatic checks
+remain in `tests/`. See the [current code navigation guide](docs/CODE_LAYOUT_GUIDE_ZH.md)
+for module responsibilities and loading entry points. Existing `R/load_*.R`
+entry points remain available. The clean simulation runtime is loaded with
+`source("R/load_trial_runtime.R")`; the legacy `load_simulation.R` entry also
+provides its original debug input builder.
+
+Command-line implementations are grouped in `scripts/run/` and
+`scripts/verify/`, with thin compatibility wrappers at the old paths. Historical
+reports and source fingerprints retain their original identities; a directory
+migration does not qualify a planning map as calibrated or resolve the outstanding
+formal production adapter and resource prerequisites.
+
+For the current execution mechanism, separated inputs, component RNG streams,
+checkpoint/resume and audit rules, read [当前运行机制](docs/code_usage/CURRENT_RUN_MECHANISM_ZH.md).
+Use the [current function index](docs/code_review/CURRENT_FUNCTION_INDEX_ZH.md)
+to locate implementations, and the [migration record](docs/CODE_LAYOUT_MIGRATION_20261028_ZH.md)
+for the checks already completed. The current real winner remains null; these
+documents do not authorize or certify a formal calibration/validation run.
+
 Batch 8 adds isolated working Source PS versus oracle population-density-ratio diagnostics/planning and nested B/B_boot precision pilots. See [the Batch 8 report](docs/SOURCE_PRECISION_PILOT_BATCH8_ZH.md). Two baseline packets supported 12 working fixed-input Stage 2 paths and 12 frozen-data bootstrap jobs; the oracle never enters final analysis. These conditional diagnostics do not certify numerical precision or change production budgets. No formal calibration or validation was run.
 
 Batch 7 connects the production calibration evidence producer, recomputing adapter, winner/frozen-design handoff and explicit independent-validation dispatcher. See [the Batch 7 report](docs/CALIBRATION_VALIDATION_HANDOFF_BATCH7_ZH.md). Local/synthetic checks and 30 calibration-handoff plus 10 independent-fixture debug trials passed their engineering checks; the actual selection remains null and the fixture classification is inconclusive. Formal calibration and formal validation executions are both zero.
@@ -201,8 +225,8 @@ The fixed input is `n_S = 49`, `x = 30`. Working thresholds are `eta = 0.95`, `t
 
 Files:
 
-- `R/planning_helpers.R`: beta-binomial predictive masses, PoP, PreP, configurable experimental/control priors, and target selection with optional prespecified expansion. Integer experimental posterior shapes use a finite beta-function sum; noninteger shapes use adaptive integration.
-- `R/target_size_planning.R`: all-continuation-path target mapping and Section 4.2 probability aggregation from supplied full-Stage-2 q0/q1 values. Missing q values return pending calibration, not a calibrated M.
+- `R/design/planning_helpers.R`: beta-binomial predictive masses, PoP, PreP, configurable experimental/control priors, and target selection with optional prespecified expansion. Integer experimental posterior shapes use a finite beta-function sum; noninteger shapes use adaptive integration.
+- `R/design/target_size_planning.R`: all-continuation-path target mapping and Section 4.2 probability aggregation from supplied full-Stage-2 q0/q1 values. Missing q values return pending calibration, not a calibrated M.
 - `docs/section4_review.md`: manuscript-to-code correspondence and remaining calibration dependencies.
 - `examples/fixed_input_target_size.R`: runnable example and alternative working-threshold summaries.
 - `tests/validate_target_size_planning.R`: independent numerical integration checks and input/threshold checks.

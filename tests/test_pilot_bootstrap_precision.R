@@ -1,7 +1,7 @@
 # Conditional/bootstrap adapter unit tests only: no recruited Stage 2 trial,
 # complete two-stage trial, calibration or independent validation is generated.
 source("R/load_simulation_pilots.R", local = FALSE)
-source("R/pilot_bootstrap_precision.R", local = FALSE)
+source("development/pilots/pilot_bootstrap_precision.R", local = FALSE)
 
 .unit_precision_bank <- function(branch = "hybrid", max_budget = 6L,
                                   failure_at = NULL, zero_prefix = FALSE) {

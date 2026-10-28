@@ -1,7 +1,7 @@
 # Hand-constructed decision/enrollment fixtures only. Counts R=2000 below are
 # arithmetic inputs, not simulated trials or formal calibration evidence.
-source("R/simulation_summary.R")
-source("R/calibration_selection.R")
+source("R/simulation/simulation_summary.R")
+source("R/calibration/calibration_selection.R")
 
 run_calibration_selection_tests <- function() {
   checks <- 0L

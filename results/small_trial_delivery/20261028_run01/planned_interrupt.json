@@ -1,0 +1,20 @@
+{
+  "status": "verified_prespecified_interruption",
+  "expected_nonzero_exit": true,
+  "reason": "existing batch progress handler wraps the planned stop as an error; completed trial checkpoints retained",
+  "completed": 2,
+  "failed": 0,
+  "not_started": 8,
+  "completed_task_ids": ["workflow__H0__small_trial_B1000_boot1000__00001", "workflow__H1__small_trial_B1000_boot1000__00001"],
+  "checkpoints": [
+    {
+      "path": "results/small_trial_verification/20261028_run01/random_trials/trials/workflow__H0__small_trial_B1000_boot1000__00001.rds",
+      "md5": "b01182dc3c088c84f0c7a09ba018cbbc"
+    },
+    {
+      "path": "results/small_trial_verification/20261028_run01/random_trials/trials/workflow__H1__small_trial_B1000_boot1000__00001.rds",
+      "md5": "bb0f287cba42f70fb103abe770facadf"
+    }
+  ],
+  "attempts": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+}

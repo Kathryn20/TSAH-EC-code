@@ -177,9 +177,9 @@ run_design_stage1_target_tests <- function() {
 }
 
 if (sys.nframe() == 0L) {
-  source("R/planning_helpers.R")
-  source("R/target_size_planning.R")
-  source("R/design_stage1.R")
-  source("R/design_target_size.R")
+  source("R/design/planning_helpers.R")
+  source("R/design/target_size_planning.R")
+  source("R/design/design_stage1.R")
+  source("R/design/design_target_size.R")
   run_design_stage1_target_tests()
 }

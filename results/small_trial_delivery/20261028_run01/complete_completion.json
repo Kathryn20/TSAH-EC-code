@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "requested_random_trials": 10,
+  "completed_random_trials": 10,
+  "failed_random_trials": 0,
+  "fixture_tasks_excluded": 4,
+  "all_task_attempts": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  "formal_calibration": 0,
+  "formal_validation": 0,
+  "selected_candidate_id": null,
+  "interpretation": "Workflow/resource check only; no admissibility/error-rate/power/coverage conclusion."
+}

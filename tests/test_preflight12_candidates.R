@@ -1,7 +1,7 @@
 # Small deterministic tests only: no full grid, RNG allocation or trial calls.
 source("R/load_design.R", local = FALSE)
-source("R/calibration_candidates.R", local = FALSE)
-source("R/calibration_preflight12_candidates.R", local = FALSE)
+source("R/calibration/calibration_candidates.R", local = FALSE)
+source("development/preflight/calibration_preflight12_candidates.R", local = FALSE)
 
 run_preflight12_candidate_tests <- function() {
   checks <- 0L

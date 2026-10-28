@@ -1,0 +1,12 @@
+{
+  "archive": "results/small_trial_delivery/20261028_run01/complete_audit.tar.xz",
+  "bytes": 14629912,
+  "sha256": "e9ddb80f37c8a209fdf0b69824450ee5cf01d4b554868a3f461ed448d9cf5310",
+  "payload_files": 564,
+  "all_local_archive_payload_hashes_match": true,
+  "independent_random_trials": 10,
+  "branch_fixtures": 4,
+  "same_sample_reexecutions": 2,
+  "formal_calibration": 0,
+  "formal_validation": 0
+}

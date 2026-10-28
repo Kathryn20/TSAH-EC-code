@@ -1,0 +1,33 @@
+[
+  {
+    "id": "audit_serialization",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_simulation_audit.R"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.885,
+    "output": "Complete-trial audit tests passed: 33 checks.\n"
+  },
+  {
+    "id": "recruitment",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_design_recruitment.R"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.089,
+    "output": "Design recruitment checks passed: 62 \n"
+  },
+  {
+    "id": "resource_paths",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "-e",
+      "source(\"R/load_calibration_preflight12.R\"); source(\"tests/test_preflight12_resources.R\"); result <- run_preflight12_resource_tests(); stopifnot(all(vapply(.preflight12_resource_static_engine(getwd())$source_files, function(x) x$exists, logical(1)))); print(result)"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.356,
+    "output": "$status\n[1] \"passed\"\n\n$checks\n[1] 25\n\n$patient_generations\n[1] 0\n\n$reservoir_generations\n[1] 0\n\n$bootstrap_draws\n[1] 0\n\n"
+  }
+]

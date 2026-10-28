@@ -1,6 +1,6 @@
 # Deterministic orchestration fixtures, not random-trial operating characteristics.
 source("R/load_simulation.R", local = FALSE)
-source("R/simulation_replicates.R", local = FALSE)
+source("R/simulation/simulation_replicates.R", local = FALSE)
 
 run_simulation_replicate_tests <- function() {
   n_checks <- 0L

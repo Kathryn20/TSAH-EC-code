@@ -37,13 +37,13 @@ unlink(formal_dir, recursive = TRUE)
 
 bundle <- make_validation_debug_fixture()
 plan <- prepare_validation_debug(bundle, R = 1L, validation_id = "unit_validation_context",
-  source_files = "R/validation_entry.R", unit_test = TRUE)
+  source_files = "R/validation/validation_entry.R", unit_test = TRUE)
 ctx <- plan$batch$validation_context
 prepare_context <- function(context = ctx, phase = "validation_debug", calibration = NULL) {
   prepare_trial_batch(bundle$target_rule, bundle$design_spec, bundle$scenario_specs,
     phase, data.frame(profile_id = "unit_test_validation_context", R = 1L,
       B = 50L, B_boot = 100L), 20261028L, calibration_context = calibration,
-    validation_context = context, source_files = "R/validation_entry.R")
+    validation_context = context, source_files = "R/validation/validation_entry.R")
 }
 check(isTRUE(.batch4_validate(prepare_context())), "proper validation context validates")
 bad <- ctx; bad$target_rule_id <- "foreign_planning_map"

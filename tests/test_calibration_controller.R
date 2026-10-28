@@ -1,8 +1,8 @@
 # Finite orchestration fixtures only. No random complete trial is generated.
 source("R/load_simulation_pilots.R", local = FALSE)
-source("R/calibration_candidates.R", local = FALSE)
-source("R/calibration_selection.R", local = FALSE)
-source("R/calibration_controller.R", local = FALSE)
+source("R/calibration/calibration_candidates.R", local = FALSE)
+source("R/calibration/calibration_selection.R", local = FALSE)
+source("development/debug/calibration_controller.R", local = FALSE)
 
 run_calibration_controller_tests <- function() {
   checks <- 0L

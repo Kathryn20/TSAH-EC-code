@@ -1,6 +1,5 @@
 # Finite serialization/path/recovery fixtures only. No DGP or simulation loop.
-source("R/prototype_core.R")
-source("R/simulation_audit.R")
+source("R/load_simulation.R")
 
 run_simulation_audit_tests <- function() {
   checks <- 0L
@@ -21,6 +20,13 @@ run_simulation_audit_tests <- function() {
     }
     unlink(tmp, recursive = TRUE)
   }, add = TRUE)
+  commit <- "386214537f8dac33967dbc7576053ab533f0e262"
+  # Genuine deterministic planning artifacts/specs are required even when the
+  # writer test supplies constructed data rather than running a random trial.
+  stopping_rule <- freeze_target_map(build_design_target_map(3L, 0L, 3L,
+    c(1, 1), c(9, 11), 1, .10, .35, c(2L, 4L)), commit,
+    "unit-only-audit-serialization-M0-rule-not-calibrated")
+  stopping_scenario <- prepare_simulation_scenario("H1", n_H = 0L)
   make_stopping <- function(path = "stage1_futility") {
     y <- if (path == "stage1_early_positive") rep(1L, 3L) else {
       if (path == "continuation_M0") c(1L, 0L, 0L) else rep(0L, 3L)
@@ -29,12 +35,9 @@ run_simulation_audit_tests <- function() {
       X2 = c(0, 1, 1), X3 = c(1, 0, 1), X4 = c(-5, -4.9, -5.1),
       X5 = c(0, .1, -.1), X6 = c(.1, -.2, 0),
       response_probability = rep(.6, 3L), Y = y, stringsAsFactors = FALSE)
-    mapping <- data.frame(x = 1:2, M = 0L,
-      status = "target_size_infeasible_within_grid", max_PreP = .1)
-    rule <- list(rule_id = "UNIT_TEST_PLANNING_FIXTURE", calibration_status = "not_calibrated",
-      validation_status = "not_performed", mapping = mapping,
-      path_results = list(list(x = 1L, M = 0L, grid = data.frame(m = c(2L, 4L), PreP = .1))),
-      test_only = TRUE)
+    gate <- stage1_gate(sum(y), 3L, 0L, 3L)
+    target <- if (gate$is_continuation) query_target_size(stopping_rule, sum(y),
+      stopping_rule$config, commit) else NULL
     record <- list(path = path, n_s = 3L, x = sum(y),
       M = if (path == "continuation_M0") 0L else NA_integer_,
       n_e = 0L, n_cc = 0L, n_cc_plan = NA_integer_, n_cc_final = 0L,
@@ -42,17 +45,22 @@ run_simulation_audit_tests <- function() {
       phi_pos = as.integer(path == "stage1_early_positive"),
       ess_plan = NA_real_, ess_op = NA_real_, ess_final = NA_real_,
       ec_eligible = FALSE, analysis_status = "not_run", ci_available = FALSE,
-      decision_status = "known", test_only = TRUE)
+      decision_status = "known", test_only = TRUE,
+      stage2_started = FALSE, stage1_positive = as.integer(gate$early_positive),
+      stage2_positive = 0L,
+      target_status = if (is.null(target)) "not_queried" else target$status,
+      rule_id = stopping_rule$rule_id, manuscript_commit = commit)
     list(run_type = "single_complete_trial_debug", run_status = "completed",
-      design_spec = list(planning_config = list(n_S = 3L, r_L = 0L, r_U = 3L),
-                         test_only = TRUE),
-      scenario_spec = list(scenario_id = "unit_fixture", scenario = "H1", n_H = 0L,
-                           lambda = .5, p0 = .45, p1 = .6, truth = list(tau = .15)),
-      run_spec = list(seed = 17L, B = 2L, B_boot = 2L, mode = "unit_test_fixture"),
-      target_rule = rule, streams = make_prototype_streams(17L),
+      design_spec = list(planning_config = stopping_rule$config, manuscript_commit = commit,
+        kappa = .5, rho_min = .1, alpha_star = .05, xi = .5,
+        source_model = "six_main_effects", cc_cap_rule = "M", test_only = TRUE),
+      scenario_spec = stopping_scenario,
+      run_spec = list(seed = 17L, B = 2L, B_boot = 2L,
+        mode = "single_complete_trial_debug", test_only = TRUE,
+        fixture_qualification = "unit serialization only; not a random trial"),
+      target_rule = stopping_rule, streams = make_prototype_streams(17L),
       data = list(stage1 = stage1, historical = NULL, trial_candidates = NULL,
-                  truth = list(tau = .15)), gate = list(path = path),
-      target = if (path == "continuation_M0") list(M = 0L, stage2_should_start = FALSE) else NULL,
+                  truth = stopping_scenario$truth), gate = gate, target = target,
       plan = NULL, implementation = NULL, outcomes = NULL, analysis = NULL,
       record = record, audit = list(config = list(test_only = TRUE),
         events = list(list(stage = "stage1", event = "unit_fixture"))),
@@ -140,20 +148,28 @@ run_simulation_audit_tests <- function() {
   # never presented as a joint-DGP simulation result or conditional q estimate.
   old <- readRDS("results/fixed_input_prototype/seed_20261026/replicate.rds")
   full <- early
-  full$design_spec <- list(planning_config = list(n_S = old$config$n_S), test_only = TRUE,
+  # eta=0 makes all declared M52 paths eligible. This is explicitly a tiny
+  # nonmanuscript serialization fixture, not a recomputed/selected old design.
+  full$target_rule <- freeze_target_map(build_design_target_map(old$config$n_S,
+    old$config$r_L, old$config$r_U, c(1, 1), c(9, 11), 0, .10, .35,
+    old$config$M), commit, "unit-only-historical-data-serialization-M52-not-calibrated")
+  full$design_spec <- list(planning_config = full$target_rule$config,
+    manuscript_commit = commit, kappa = old$config$kappa, rho_min = old$config$rho_min,
+    alpha_star = old$config$alpha_star, xi = old$config$xi,
+    source_model = "six_main_effects", cc_cap_rule = "M", test_only = TRUE,
     final_review_provider = function(ids) list(eligible = TRUE, reviewed_ids = ids))
-  full$scenario_spec <- list(scenario_id = "unit_full_serialization_fixture", scenario = "H1",
-    n_H = old$config$n_H, lambda = old$config$lambda, p0 = .45, p1 = .60,
-    beta_X = old$config$beta_X, truth = old$data$truth)
+  full$scenario_spec <- prepare_simulation_scenario("H1", n_H = old$config$n_H,
+    lambda = old$config$lambda, beta_X = old$config$beta_X)
   full$run_spec <- list(seed = old$config$seed, B = old$config$B,
-                       B_boot = old$config$B_boot, mode = "unit_test_fixture")
+    B_boot = old$config$B_boot, mode = "single_complete_trial_debug", test_only = TRUE,
+    fixture_qualification = "unit serialization of saved outcomes; no random trial executed")
   full$streams <- old$streams
   full$data <- old$data
   full$data$stage1$response_probability <- rep(.6, old$config$n_S)
   full$data$stage1$Y <- c(rep(1L, old$config$x), rep(0L, old$config$n_S - old$config$x))
-  full$gate <- list(path = "continuation", test_only = TRUE)
-  full$target <- list(x = old$config$x, M = old$config$M, stage2_should_start = TRUE,
-                      qualification = "unit serialization fixture, not calibrated")
+  full$gate <- stage1_gate(old$config$x, old$config$n_S, old$config$r_L, old$config$r_U)
+  full$target <- query_target_size(full$target_rule, old$config$x,
+    full$design_spec$planning_config, commit)
   full$plan <- old$plan
   full$implementation <- old$implementation
   full$outcomes <- old$outcomes
@@ -170,7 +186,10 @@ run_simulation_audit_tests <- function() {
     ess_op = old$implementation$operation$ess, ess_final = old$analysis$ess_final,
     ec_eligible = old$implementation$ec_eligible,
     analysis_status = old$analysis$analysis_status, ci_available = old$analysis$ci_available,
-    decision_status = "known", test_only = TRUE)
+    decision_status = "known", test_only = TRUE, stage2_started = TRUE,
+    stage1_positive = 0L, stage2_positive = old$analysis$phi2,
+    target_status = full$target$status, rule_id = full$target_rule$rule_id,
+    manuscript_commit = commit)
   full_packet <- write_complete_trial_audit(full, file.path(tmp, "full_serialization_fixture"))
   full_manifest <- check_manifest(full_packet)
   check(all(c("allocation.json", "locked_ec_ids.csv", "planning_draws.csv",

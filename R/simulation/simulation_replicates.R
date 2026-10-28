@@ -13,7 +13,7 @@
 # Purpose: record the exact source files that a batch is allowed to resume with.
 # Input: explicit readable source paths. Output: sorted path/MD5 data frame.
 trial_batch_source_fingerprints <- function(source_files =
-    sort(list.files("R", pattern = "\\.R$", full.names = TRUE))) {
+    sort(tsah_source_files("simulation"))) {
   if (!is.character(source_files) || !length(source_files) || anyNA(source_files) ||
       anyDuplicated(source_files) || any(!file.exists(source_files)) ||
       any(dir.exists(source_files))) stop("Supply existing unique source files.", call. = FALSE)
@@ -113,8 +113,7 @@ make_trial_batch_streams <- function(master_seed, phase, scenario_id, R) {
 prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
                                 profiles, master_seed,
                                 representative_tasks = character(),
-                                source_files = sort(list.files("R", pattern = "\\.R$",
-                                                               full.names = TRUE)),
+                                source_files = sort(tsah_source_files("simulation")),
                                 calibration_context = NULL, validation_context = NULL,
                                 production_context = NULL) {
   if (!is.character(phase) || length(phase) != 1L || is.na(phase) ||
@@ -508,7 +507,9 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
       mode = "single_complete_trial_debug", test_only = TRUE, not_calibrated = TRUE,
       batch_phase = task$phase, profile_id = task$profile_id, replicate_id = task$replicate_id,
       task_id = id, batch_signature = batch$batch_signature,
-      rng_source = "explicit_component_stream_schedule")
+      rng_source = "explicit_component_stream_schedule",
+      execution_source_fingerprints = batch$source_fingerprints,
+      execution_runtime_environment = batch$runtime_environment)
     if (!is.null(batch$calibration_context)) {
       run$search_signature <- batch$calibration_context$search_signature
       run$candidate_id <- batch$calibration_context$candidate_id

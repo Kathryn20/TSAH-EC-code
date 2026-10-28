@@ -1,6 +1,4 @@
-# Explicit small-pilot entry point. Design and single-trial loaders retain their
-# existing scope; no calibration, rule selection or validation is loaded here.
-source("R/load_simulation.R", local = FALSE)
-for (file in c("simulation_replicates.R", "simulation_summary.R", "simulation_pilot.R")) {
-  source(file.path("R", file), local = FALSE)
-}
+# Compatibility small workflow-pilot entry; opt-in development helpers.
+source("R/source_manifest.R", local = FALSE)
+source("R/load_trial_runtime.R", local = FALSE)
+.tsah_load_sources(c("simulation_debug_rule.R", "simulation_pilot.R"))

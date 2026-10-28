@@ -24,7 +24,7 @@ run_production_runtime_tests <- function() {
                   list(R=2000L,B=1000L,B_boot=1000L)), "explicit formal calibration profile")
   check(fails(.production_budget(list(R=5L,B=1000L,B_boot=1000L), TRUE, "validation")), "small validation cannot be formal")
   old <- readRDS("results/batch5_debug/20261026_batch5/search_spec.rds")
-  source_files <- c(.validation_engine_source_paths(), "R/production_runtime.R")
+  source_files <- c(.validation_engine_source_paths(), "R/common/production_runtime.R")
   search <- prepare_hybrid_calibration(old$preparation, old$base_design_spec, old$scenarios,
     budget=list(R=1L,B=50L,B_boot=100L), master_seed=20261029L,
     calibration_id="unit_runtime", mode="calibration_handoff_debug",

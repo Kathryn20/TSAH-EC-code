@@ -1,9 +1,9 @@
 # Finite orchestration tests with a fake runner, not validation observations.
 source("R/load_simulation_pilots.R", local = FALSE)
-source("R/calibration_selection.R", local = FALSE)
-source("R/validation_frozen.R", local = FALSE)
-source("R/validation_assessment.R", local = FALSE)
-source("R/validation_controller.R", local = FALSE)
+source("R/calibration/calibration_selection.R", local = FALSE)
+source("R/validation/validation_frozen.R", local = FALSE)
+source("R/validation/validation_assessment.R", local = FALSE)
+source("development/debug/validation_controller.R", local = FALSE)
 
 run_validation_controller_tests <- function() {
   checks <- 0L

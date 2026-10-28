@@ -24,7 +24,7 @@ check(!inherits(stats::rnorm, "functionWithTrace") && identical(original, prepar
 check(identical(before, if (exists(".Random.seed", .GlobalEnv, inherits = FALSE)) get(".Random.seed", .GlobalEnv) else NULL))
 prior <- preflight12_prior_paths(); states <- .production_prior_states(prior)
 check(length(prior) == 19L && length(states) == 1884L)
-fp <- trial_batch_source_fingerprints("R/calibration_preflight12.R")
+fp <- trial_batch_source_fingerprints("development/preflight/calibration_preflight12.R")
 m <- list(schema = "tsah_ec_preflight12_manifest_v1", specification = spec,
   source_fingerprints = fp, launch_authorized = FALSE, selected_candidate_id = NULL)
 m$integrity_signature <- .simulation_signature(m)

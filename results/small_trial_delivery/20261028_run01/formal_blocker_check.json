@@ -1,0 +1,6 @@
+{
+  "status": "formal_P1_remains_blocked",
+  "expected_error": "This uncalibrated debug entry cannot be labelled non-test-only.",
+  "data_or_reservoir_or_trial_executions": 0,
+  "guard_relaxed": false
+}

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checks": 131,
+  "suites": [
+    {
+      "suite": "test_stage1_fixture_shape.R",
+      "checks": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.2241320830071345
+    },
+    {
+      "suite": "test_simulation_replay_contract.R",
+      "checks": 31,
+      "exit_code": 0,
+      "elapsed_seconds": 0.6524052079766989
+    },
+    {
+      "suite": "test_trial_audit_semantics.R",
+      "checks": 37,
+      "exit_code": 0,
+      "elapsed_seconds": 0.6054271250031888
+    },
+    {
+      "suite": "test_simulation_audit.R",
+      "checks": 33,
+      "exit_code": 0,
+      "elapsed_seconds": 1.9508918749634176
+    }
+  ],
+  "trial_DGP_bootstrap_executions": 0,
+  "same_sample_replays": 0,
+  "script_parse": "passed"
+}

@@ -1,6 +1,6 @@
 # Finite density/provider/prefix tests only; zero Stage 2 or complete trials.
 source("R/load_fixed_input_prototype.R",local=FALSE)
-source("R/pilot_source_oracle.R",local=FALSE)
+source("development/pilots/pilot_source_oracle.R",local=FALSE)
 
 run_pilot_source_oracle_tests <- function() {
   checks <- 0L

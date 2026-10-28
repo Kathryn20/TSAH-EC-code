@@ -1,8 +1,8 @@
 # Pure constructed counts/records only. R values below are arithmetic
 # denominators, never generated patients, Monte Carlo runs or calibration proof.
-source("R/simulation_summary.R")
-source("R/calibration_selection.R")
-source("R/validation_assessment.R")
+source("R/simulation/simulation_summary.R")
+source("R/calibration/calibration_selection.R")
+source("R/validation/validation_assessment.R")
 
 run_validation_assessment_tests <- function() {
   checks <- 0L

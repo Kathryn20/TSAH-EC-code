@@ -163,6 +163,6 @@ run_simulation_summary_tests <- function() {
 }
 
 if (sys.nframe() == 0L) {
-  source("R/simulation_summary.R")
+  source("R/simulation/simulation_summary.R")
   run_simulation_summary_tests()
 }

@@ -52,9 +52,11 @@ validate_complete_trial_inputs <- function(target_rule, design_spec,
 .complete_trial_stage1_fixture <- function(fixture, n_S, scenario_spec) {
   validate_prototype_baselines(fixture, list(covariates = paste0("X", 1:6)))
   if (nrow(fixture) != n_S || !"Y" %in% names(fixture) ||
-      !is.numeric(fixture$Y) || is.complex(fixture$Y) || anyNA(fixture$Y) ||
+      !is.numeric(fixture$Y) || is.complex(fixture$Y) ||
+      !is.null(dim(fixture$Y)) || length(fixture$Y) != n_S ||
+      any(!is.finite(fixture$Y)) ||
       any(!fixture$Y %in% c(0, 1))) {
-    stop("A Stage 1 test fixture needs exactly n_S baseline rows and binary Y.", call. = FALSE)
+    stop("A Stage 1 test fixture needs exactly n_S baseline rows and a finite binary numeric Y vector of length n_S.", call. = FALSE)
   }
   truth <- scenario_spec$truth
   p <- stats::plogis(truth$beta0 + truth$betaT +

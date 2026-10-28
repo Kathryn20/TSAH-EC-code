@@ -1,6 +1,6 @@
 # Restore the byte-identical binary audit snapshot from its text transport copy.
 # No simulation is run. Existing differing files are never overwritten.
-source("R/prototype_core.R")
+source("R/common/prototype_core.R")
 args <- commandArgs(trailingOnly = TRUE)
 target <- if (length(args)) args[1L] else {
   "results/fixed_input_prototype/seed_20261026/replicate.rds"

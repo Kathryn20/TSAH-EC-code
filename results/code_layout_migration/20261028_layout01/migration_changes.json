@@ -1,0 +1,457 @@
+[
+  {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "kind": "moved",
+    "original_sha256": "ca26f84389acd801cbe76eda47e93acb7fcd6ae68dc4c92192ea0de1084b6d1f",
+    "current_sha256": "0bf89e6e7be44216a370ea37fc2c04910baa4f6561b180964020f2babd5bc8d6"
+  },
+  {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "kind": "moved",
+    "original_sha256": "7dade172371be04d9eb8c4a3f1b6b1ff0456efb9642c68c1a61c960304e9b238",
+    "current_sha256": "7dade172371be04d9eb8c4a3f1b6b1ff0456efb9642c68c1a61c960304e9b238"
+  },
+  {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "kind": "moved",
+    "original_sha256": "80a18f9e804d36e51df0a1c6ec364918f7e1db36f54c460f2946369b8dd670e3",
+    "current_sha256": "80a18f9e804d36e51df0a1c6ec364918f7e1db36f54c460f2946369b8dd670e3"
+  },
+  {
+    "old_path": "R/design_reference.R",
+    "new_path": "R/design/design_reference.R",
+    "kind": "moved",
+    "original_sha256": "12faba3c027b4f7f7ca588b10479201c5443f495d051db72d883148b99168680",
+    "current_sha256": "12faba3c027b4f7f7ca588b10479201c5443f495d051db72d883148b99168680"
+  },
+  {
+    "old_path": "R/design_stage1.R",
+    "new_path": "R/design/design_stage1.R",
+    "kind": "moved",
+    "original_sha256": "3a156b6a72d1c99a13ff4a6091b14419ce062bb81a159135dadf2cf42ee90a6a",
+    "current_sha256": "3a156b6a72d1c99a13ff4a6091b14419ce062bb81a159135dadf2cf42ee90a6a"
+  },
+  {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "kind": "moved",
+    "original_sha256": "dad225dc820fdb9f36fca5bc4d4c6e88d77d2fbfb5e546e4991c3dc7bf229ac2",
+    "current_sha256": "dad225dc820fdb9f36fca5bc4d4c6e88d77d2fbfb5e546e4991c3dc7bf229ac2"
+  },
+  {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "kind": "moved",
+    "original_sha256": "2539f406dafd890abad4f7b8b06f9954c0a80fc423203a969bde8025b2345c68",
+    "current_sha256": "2539f406dafd890abad4f7b8b06f9954c0a80fc423203a969bde8025b2345c68"
+  },
+  {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "kind": "moved",
+    "original_sha256": "384a37349f5c70031190a7d1e116f5efc7ab9c8e8d7906fdab51a4744074201f",
+    "current_sha256": "384a37349f5c70031190a7d1e116f5efc7ab9c8e8d7906fdab51a4744074201f"
+  },
+  {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "kind": "moved",
+    "original_sha256": "f37c25b50cfcc99bba612bf9538b27bb9b4a4b4e3618d1741aa63b25d7dcba97",
+    "current_sha256": "f37c25b50cfcc99bba612bf9538b27bb9b4a4b4e3618d1741aa63b25d7dcba97"
+  },
+  {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "kind": "moved",
+    "original_sha256": "6bfbbaf48f49a801480a9f088cfc17a566ab50839c49206dfcea3dec68a3a5d2",
+    "current_sha256": "6bfbbaf48f49a801480a9f088cfc17a566ab50839c49206dfcea3dec68a3a5d2"
+  },
+  {
+    "old_path": "R/target_size_planning.R",
+    "new_path": "R/design/target_size_planning.R",
+    "kind": "moved",
+    "original_sha256": "2d413fef4c933c47043609c567dac38844bdb8df2459289ca013445fff49f86e",
+    "current_sha256": "2d413fef4c933c47043609c567dac38844bdb8df2459289ca013445fff49f86e"
+  },
+  {
+    "old_path": "R/prototype_data.R",
+    "new_path": "R/simulation/prototype_data.R",
+    "kind": "moved",
+    "original_sha256": "35d0b0d4f020c53a5f7a090ac261498879294a4bdd719496f96bf46e3b66f902",
+    "current_sha256": "35d0b0d4f020c53a5f7a090ac261498879294a4bdd719496f96bf46e3b66f902"
+  },
+  {
+    "old_path": "R/simulate_complete_trial.R",
+    "new_path": "R/simulation/simulate_complete_trial.R",
+    "kind": "moved",
+    "original_sha256": "4afb32f9eac682b9ed9d948b66eedb7050c12baf2d2ab1258f1bb36529da77b5",
+    "current_sha256": "4afb32f9eac682b9ed9d948b66eedb7050c12baf2d2ab1258f1bb36529da77b5"
+  },
+  {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "kind": "moved",
+    "original_sha256": "5e86baa74ad3e3cb681e6f03a639414bc2716a3121bd12bcf4a890b2a2bb92de",
+    "current_sha256": "9e42e17f13cc2ebfce050f9a596cdfbd5301fe139d98b6cdb4b4d5b726d74494"
+  },
+  {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "kind": "moved",
+    "original_sha256": "d0020c302bf0edb79d0bddd2ba6062f1778f1319d6a9844eab4270fa55291b8a",
+    "current_sha256": "d0020c302bf0edb79d0bddd2ba6062f1778f1319d6a9844eab4270fa55291b8a"
+  },
+  {
+    "old_path": "R/simulation_replay.R",
+    "new_path": "R/simulation/simulation_replay.R",
+    "kind": "moved",
+    "original_sha256": "1052b03b312765d19693415628e71940045efef981cfaadf527a5279420ba4d2",
+    "current_sha256": "1052b03b312765d19693415628e71940045efef981cfaadf527a5279420ba4d2"
+  },
+  {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "kind": "moved",
+    "original_sha256": "9baa37dd3ced587aad35a4a7aa7911e51869b84306f93155905148d78f1b8dc1",
+    "current_sha256": "0cf6cd8ec6c3d50cc1c432ef40095e932cc19abc1a69e8ec0ea33c35e74f0530"
+  },
+  {
+    "old_path": "R/simulation_reservoir.R",
+    "new_path": "R/simulation/simulation_reservoir.R",
+    "kind": "moved",
+    "original_sha256": "2cecd9fbe006a20127bc8a00178d6394bb123f1bd9f1accccdc73e44d2e1310f",
+    "current_sha256": "2cecd9fbe006a20127bc8a00178d6394bb123f1bd9f1accccdc73e44d2e1310f"
+  },
+  {
+    "old_path": "R/simulation_summary.R",
+    "new_path": "R/simulation/simulation_summary.R",
+    "kind": "moved",
+    "original_sha256": "11f406854bd76724a130d30372d061a2f03493a4751bac774e3adaed48e3b7c7",
+    "current_sha256": "11f406854bd76724a130d30372d061a2f03493a4751bac774e3adaed48e3b7c7"
+  },
+  {
+    "old_path": "R/calibration_candidates.R",
+    "new_path": "R/calibration/calibration_candidates.R",
+    "kind": "moved",
+    "original_sha256": "5eff3666fc1963c14e3ae444e8e35a25a732ab7a213e750ba639425f06fc1218",
+    "current_sha256": "18e052aae35655ef4e4c222cf638d2b76383cb99ddfe3953413ad5b2ea6a13ee"
+  },
+  {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "kind": "moved",
+    "original_sha256": "63fa466dfe7f2bd7667e3b21b6ea2c33ea6ecf6672432a9bd1bb0c5de54fc938",
+    "current_sha256": "63fa466dfe7f2bd7667e3b21b6ea2c33ea6ecf6672432a9bd1bb0c5de54fc938"
+  },
+  {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "kind": "moved",
+    "original_sha256": "6ea80f4b4299872bce890459a0a748ca4e62b5de906323cba5be2fa8eb682c30",
+    "current_sha256": "6ea80f4b4299872bce890459a0a748ca4e62b5de906323cba5be2fa8eb682c30"
+  },
+  {
+    "old_path": "R/calibration_production.R",
+    "new_path": "R/calibration/calibration_production.R",
+    "kind": "moved",
+    "original_sha256": "57ff7660df0686caa957bd5c1764651cb3f48ea34748bbfde3f7ff5f2f0106c3",
+    "current_sha256": "3e403808ca367e8926ab842d85317a9ef506dbda60970f8d733d3b400008d937"
+  },
+  {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "kind": "moved",
+    "original_sha256": "ff1a1281c2faac3e65d7443b5bd43243519aa0e0fbd6ccd33f3fd6e702de7195",
+    "current_sha256": "ff1a1281c2faac3e65d7443b5bd43243519aa0e0fbd6ccd33f3fd6e702de7195"
+  },
+  {
+    "old_path": "R/validation_assessment.R",
+    "new_path": "R/validation/validation_assessment.R",
+    "kind": "moved",
+    "original_sha256": "d751492cf8e49afecaf27073a22638dad18b051c4b64708810eb63bf0ab51c29",
+    "current_sha256": "d751492cf8e49afecaf27073a22638dad18b051c4b64708810eb63bf0ab51c29"
+  },
+  {
+    "old_path": "R/validation_entry.R",
+    "new_path": "R/validation/validation_entry.R",
+    "kind": "moved",
+    "original_sha256": "1281d7d2d7c86020e48b9eae0be1ce1a42b1e16c446a278301e6084467442122",
+    "current_sha256": "1281d7d2d7c86020e48b9eae0be1ce1a42b1e16c446a278301e6084467442122"
+  },
+  {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "kind": "moved",
+    "original_sha256": "b83ba4512f6255291b8397ed8ff0c4649c7f40bc5742a52d491bdfe0a705a832",
+    "current_sha256": "c5d87542ea5858cf1ec1fad6051e058a2047208b08028c262ebc07af8a3e9ebd"
+  },
+  {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "kind": "moved",
+    "original_sha256": "9207ac43e7d2c8bae47abee28145b85f4466d876079d703531bb4410c3f86827",
+    "current_sha256": "ddf7be0657174856a4173e8316e0434be02081ce31a82402f259f1fc06a8213c"
+  },
+  {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "kind": "moved",
+    "original_sha256": "98650aaf385db9b85e420c3a6b64e995968d6f95a69890168f5c213b143f0c6b",
+    "current_sha256": "31c584e2fe513b295d2cfad88510d49afca84514551b930d85d87cf88ff426a5"
+  },
+  {
+    "old_path": "R/calibration_debug_inputs.R",
+    "new_path": "development/debug/calibration_debug_inputs.R",
+    "kind": "moved",
+    "original_sha256": "0923437153fcb3aef9eccfbf81dbded107fb03a124cc406d07232a2f72c52212",
+    "current_sha256": "b0421881494357e5a798481436bd047c3950df92ffbddcf0bf61d1b93884a565"
+  },
+  {
+    "old_path": "R/prototype_run.R",
+    "new_path": "development/debug/prototype_run.R",
+    "kind": "moved",
+    "original_sha256": "2c4a402cdde2123783af6dbc8b60029b07d6375695253b42c7e922f449d4d2ce",
+    "current_sha256": "9a2868db263352dc8c54d17bc2a4f23689e718d8e4f9724a5e2de5a26f7f6e17"
+  },
+  {
+    "old_path": "R/simulation_debug_rule.R",
+    "new_path": "development/debug/simulation_debug_rule.R",
+    "kind": "moved",
+    "original_sha256": "40d7bb4cb791c4bea9f1aa30180380b50458863d592135954f50fe7b939bd860",
+    "current_sha256": "40d7bb4cb791c4bea9f1aa30180380b50458863d592135954f50fe7b939bd860"
+  },
+  {
+    "old_path": "R/simulation_pilot.R",
+    "new_path": "development/debug/simulation_pilot.R",
+    "kind": "moved",
+    "original_sha256": "b74d83699aa7b9fa116e7ad55d4e546ccdfe468d5b614323c80e24627d0f2b53",
+    "current_sha256": "e67329735cc88e45cf471895af26e34b6f9bcd530891dfe4106a3bcab6e14953"
+  },
+  {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "kind": "moved",
+    "original_sha256": "d36e61008c91ae4d71c07fda4b950e48600492fa900c00028f914e2ba8f892f3",
+    "current_sha256": "4eca0c6113890cbac47d34c1fa771eb62c993c8653b53079be8487654b53c9a9"
+  },
+  {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "kind": "moved",
+    "original_sha256": "9245938b954d5eb8ab817e0f4526d5d11679f217aabd89937a1b365d9ccb28c4",
+    "current_sha256": "7a46f0443d757aac26d4d13ed5cf1e313c3572779afda4377b788b58ab49793a"
+  },
+  {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "kind": "moved",
+    "original_sha256": "7f0cab9b4d9143d5f0a6cd55811a7cab3aa9189be1bdf3fb7c586fb2be1b6dc9",
+    "current_sha256": "5cca586295ae30951200e7296f406a462992e080d47557e30143df771b2c82dc"
+  },
+  {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "kind": "moved",
+    "original_sha256": "8eb5f9e6f7f31e517d7fe412e6fe44122dd04413abea14ec1e80d0b1e3516157",
+    "current_sha256": "8ee20e55a3b041562a534b71d31caa09089b188f4e198416ed29c1300a17f59d"
+  },
+  {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "kind": "moved",
+    "original_sha256": "a78f76276d24c11165a032a5a5e8cd87c99f91713e1a386519aa38c0b83ddfd1",
+    "current_sha256": "a78f76276d24c11165a032a5a5e8cd87c99f91713e1a386519aa38c0b83ddfd1"
+  },
+  {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "kind": "moved",
+    "original_sha256": "37f6f5239b3567ef93b8850e2f8f94da7b12b4b43992c7e1028e7c5efbcaa717",
+    "current_sha256": "566f19bdce434b33daaf9cdb25c44e034fa86ed165cdcc77c20d1a130593cef0"
+  },
+  {
+    "old_path": "R/pilot_precision_summary.R",
+    "new_path": "development/pilots/pilot_precision_summary.R",
+    "kind": "moved",
+    "original_sha256": "d2bd81215e6a0f415d8889b9e93381e16d4d6abce7d726f655a83f28c15dbf42",
+    "current_sha256": "d2bd81215e6a0f415d8889b9e93381e16d4d6abce7d726f655a83f28c15dbf42"
+  },
+  {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "kind": "moved",
+    "original_sha256": "5550f04a534129262f6be908ed6a87985b28d36494c74db65b458e923572b714",
+    "current_sha256": "65e99d6450cb4d2ac0848a3d65007235cbdab708ad1de270dba7a84667f8c9e7"
+  },
+  {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "kind": "moved",
+    "original_sha256": "4071b0963563517a8b073e18221bc7fc7aa26081c626a02a861f45c6c499a37f",
+    "current_sha256": "4071b0963563517a8b073e18221bc7fc7aa26081c626a02a861f45c6c499a37f"
+  },
+  {
+    "old_path": "R/pilot_prediction_summary.R",
+    "new_path": "development/pilots/pilot_prediction_summary.R",
+    "kind": "moved",
+    "original_sha256": "fec447a326205ec21484b2c8454b9ac37ab86509e03fd3c1b6d8639ca4d9523c",
+    "current_sha256": "fec447a326205ec21484b2c8454b9ac37ab86509e03fd3c1b6d8639ca4d9523c"
+  },
+  {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "kind": "moved",
+    "original_sha256": "25f1266afd9f2e376ea35452613e61c21bea4ee3002287bf033e912a5b38f3f9",
+    "current_sha256": "25f1266afd9f2e376ea35452613e61c21bea4ee3002287bf033e912a5b38f3f9"
+  },
+  {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "kind": "moved",
+    "original_sha256": "fa4d996f7d388ce95ac11ccbd4be6d4df46a3fa5694c1033547afd122f744f5f",
+    "current_sha256": "9be53fecc8fe13850735118fbf8cd80de8e0ce63751570f1f4a15053efe381e5"
+  },
+  {
+    "old_path": "R/pilot_true_x_models.R",
+    "new_path": "development/pilots/pilot_true_x_models.R",
+    "kind": "moved",
+    "original_sha256": "5e3a4797e8277fc03c9313d19e2a8ec59fff299f1a7ef82535a320ab1299dfdd",
+    "current_sha256": "5e3a4797e8277fc03c9313d19e2a8ec59fff299f1a7ef82535a320ab1299dfdd"
+  },
+  {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "kind": "moved",
+    "original_sha256": "0e166cef23173392bd387af1f6c6b10e9ad518842c47d3f5a361296251149ad4",
+    "current_sha256": "0e166cef23173392bd387af1f6c6b10e9ad518842c47d3f5a361296251149ad4"
+  },
+  {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "kind": "moved",
+    "original_sha256": "0254d16acf568fb8124d26f28f985608687653e108800adeded0f49b71fcb526",
+    "current_sha256": "0254d16acf568fb8124d26f28f985608687653e108800adeded0f49b71fcb526"
+  },
+  {
+    "old_path": "R/calibration_preflight12_candidates.R",
+    "new_path": "development/preflight/calibration_preflight12_candidates.R",
+    "kind": "moved",
+    "original_sha256": "d2883dea35447a6a58dc0238acd3fdc11de2d0db704d282d249242355793e213",
+    "current_sha256": "d2883dea35447a6a58dc0238acd3fdc11de2d0db704d282d249242355793e213"
+  },
+  {
+    "old_path": "R/calibration_preflight12_resources.R",
+    "new_path": "development/preflight/calibration_preflight12_resources.R",
+    "kind": "moved",
+    "original_sha256": "aa65536054b90df42fa1f808ce0fad64444fd08285709a84d6b556ce6cd6f94a",
+    "current_sha256": "bb69fe2ed7d953ac8e635e6d08512a7082aff4935c6676672d9267b03bd1cd7c"
+  },
+  {
+    "old_path": "scripts/run_batch10_debug_workflow.R",
+    "new_path": "scripts/run/run_batch10_debug_workflow.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "109382ec44ec0aa3b7b4218a56fef8f4a3048dd46197a852ccd5d7da74df7533",
+    "current_sha256": "7666880ae295503925e3c466bb328fe1ed137a7102e8e802a6c32c81ff862db0"
+  },
+  {
+    "old_path": "scripts/run_batch10_pilot.R",
+    "new_path": "scripts/run/run_batch10_pilot.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "5ea87db13c638ba953a94f08e9b5b412c215b5355669a9b961271b81d0eb563b",
+    "current_sha256": "5ea87db13c638ba953a94f08e9b5b412c215b5355669a9b961271b81d0eb563b"
+  },
+  {
+    "old_path": "scripts/run_batch11_debug_workflow.R",
+    "new_path": "scripts/run/run_batch11_debug_workflow.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "5613357e65debffa6208f7b9a26aabbacbe66366b87574a619254da0fe18beb4",
+    "current_sha256": "f91e22db75de24c81982e799725228eab020ac146fcb0d3b8ee1054a2f1601e4"
+  },
+  {
+    "old_path": "scripts/run_batch11_pilot.R",
+    "new_path": "scripts/run/run_batch11_pilot.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "3503d613ebcae3246510bb0867ea29e78c77ab7cf4a0588fb04ce08df979a132",
+    "current_sha256": "3503d613ebcae3246510bb0867ea29e78c77ab7cf4a0588fb04ce08df979a132"
+  },
+  {
+    "old_path": "scripts/run_batch12_preflight.R",
+    "new_path": "scripts/run/run_batch12_preflight.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "b4fd03206b14ddeeaca6fb4377d81192a11760a37c627ae2c53cab9fe39aad08",
+    "current_sha256": "cc07f977b182b1d8160175976870bd4257c19966e0e32343107a3541bbcb579f"
+  },
+  {
+    "old_path": "scripts/run_batch4_pilots.R",
+    "new_path": "scripts/run/run_batch4_pilots.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "9c00f3e83e738402c8b54efafe060207d05ee787d19751e7a4108f33235e9019",
+    "current_sha256": "29509208d7e545e6f770f5dd1341093a1d7cdafd78473a07693f5733c65f9d8e"
+  },
+  {
+    "old_path": "scripts/run_batch5_debug.R",
+    "new_path": "scripts/run/run_batch5_debug.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "f0d69de244427f8a67b9b6bc4d373ebc6cb82d483569b37c8cf7b8034ddb9b91",
+    "current_sha256": "e52313126a3b1b01d24cb43054cd87d7297ba94e2f1262dec661e2b89fa38a81"
+  },
+  {
+    "old_path": "scripts/run_batch6_debug.R",
+    "new_path": "scripts/run/run_batch6_debug.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "80f2bea46c33afc7078ad07c1374d22ba13a7d8b3c7ff9a043ac292e87c3a1a1",
+    "current_sha256": "d19a0a5509b199100180af3dec635180b52b6a3cdd5a52c7b5b7dd6af5a7d9f1"
+  },
+  {
+    "old_path": "scripts/run_batch7_debug.R",
+    "new_path": "scripts/run/run_batch7_debug.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "2e6d0f5be864953b64aa855063ca1ed435be0bb12c07bb3c1b85305c8693b0a1",
+    "current_sha256": "8bb801aa77219c80d21debf8754d5f292c29dad7a24ca4de4d6ea4104367f19e"
+  },
+  {
+    "old_path": "scripts/run_batch8_pilot.R",
+    "new_path": "scripts/run/run_batch8_pilot.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "abbbe4cedd2d6cc74c29a21e5498da2ea6b6abec36db47ce9bd188f23920d3f6",
+    "current_sha256": "83dd701fe6a01ff56f3f946a8f474d30322309a4344b2213b4d44a5911902b4a"
+  },
+  {
+    "old_path": "scripts/run_batch9_pilot.R",
+    "new_path": "scripts/run/run_batch9_pilot.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "25b9714909a0f7509b8c7afddcd39593ce01cae1e6d49ddb0ef592ff8710091d",
+    "current_sha256": "25b9714909a0f7509b8c7afddcd39593ce01cae1e6d49ddb0ef592ff8710091d"
+  },
+  {
+    "old_path": "scripts/run_small_trial_verification.R",
+    "new_path": "scripts/run/run_small_trial_verification.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "563a54e4bf667c9a3b3b7b0e58d9a725466d7a16c163d1c531b2105951f99ad6",
+    "current_sha256": "dbfa335d1f64aaa10236fff4aabd49f431a1aee8d662ee21de0f928e73ce1856"
+  },
+  {
+    "old_path": "scripts/verify_complete_trial.R",
+    "new_path": "scripts/verify/verify_complete_trial.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "3b81cbb6c7594f4c39e3d0def76e3200da6e58fc9855de0a630caf4c706146af",
+    "current_sha256": "f9753cd2a62ad1fc4ec4e8983656f17012898c5b91e4e4e625136e2227cfbbee"
+  },
+  {
+    "old_path": "scripts/verify_design_batch2.R",
+    "new_path": "scripts/verify/verify_design_batch2.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "4bbfc9fee1896730846d07d395f3315428a4a663df1b23d53068746ce4d5bf99",
+    "current_sha256": "e0d3ad7bf8b5cd14511b10a58a88057ffef8adc4ac4a51fed5dd880a5683dc38"
+  },
+  {
+    "old_path": "scripts/verify_fixed_input_prototype.R",
+    "new_path": "scripts/verify/verify_fixed_input_prototype.R",
+    "kind": "moved_with_compatibility_wrapper",
+    "original_sha256": "12363fbd93cf717ab66745eea23a05d0d99099ae8954e0b810c34e65d78d9150",
+    "current_sha256": "7ab1f3a286daf7e53a701097c2fe7a55e5ea5b5ba35fe4e083d7d498630b3e25"
+  }
+]

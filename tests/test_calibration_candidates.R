@@ -1,6 +1,6 @@
 # Finite small-grid/reference fixtures; no hybrid trial or formal grid search.
 source("R/load_design.R")
-source("R/calibration_candidates.R")
+source("R/calibration/calibration_candidates.R")
 
 run_calibration_candidate_tests <- function() {
   checks <- 0L

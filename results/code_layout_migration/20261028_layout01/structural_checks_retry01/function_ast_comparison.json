@@ -1,0 +1,1982 @@
+{
+  "prepare_calibration_candidates": {
+    "old_path": "R/calibration_candidates.R",
+    "new_path": "R/calibration/calibration_candidates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".calibration_search_config": {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "check_calibration_feasibility": {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "exact_reference_probability": {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "rank_reference_candidates": {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "screen_calibration_mappings": {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_calibration_preparation": {
+    "old_path": "R/calibration_contract.R",
+    "new_path": "R/calibration/calibration_contract.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_calibration_debug_streams": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".calibration_prior_states": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_hybrid_calibration_debug": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_hybrid_calibration_debug": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".hybrid_debug_collect": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".hybrid_debug_outputs": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_hybrid_calibration_debug": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_hybrid_calibration_debug": {
+    "old_path": "R/calibration_controller.R",
+    "new_path": "development/debug/calibration_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "build_calibration_debug_inputs": {
+    "old_path": "R/calibration_debug_inputs.R",
+    "new_path": "development/debug/calibration_debug_inputs.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".handoff_flag": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".calibration_handoff_selection_core": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".handoff_metadata": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_handoff_records": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".handoff_selection": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_calibration_evidence": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".freeze_calibration_evidence_winner": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "adapt_calibration_evidence": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "freeze_calibration_winner": {
+    "old_path": "R/calibration_handoff.R",
+    "new_path": "R/calibration/calibration_handoff.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".preflight12_numeric_key": {
+    "old_path": "R/calibration_preflight12_candidates.R",
+    "new_path": "development/preflight/calibration_preflight12_candidates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".preflight12_probability_cache": {
+    "old_path": "R/calibration_preflight12_candidates.R",
+    "new_path": "development/preflight/calibration_preflight12_candidates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_preflight12_candidates": {
+    "old_path": "R/calibration_preflight12_candidates.R",
+    "new_path": "development/preflight/calibration_preflight12_candidates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".preflight12_resource_number": {
+    "old_path": "R/calibration_preflight12_resources.R",
+    "new_path": "development/preflight/calibration_preflight12_resources.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".preflight12_resource_file_evidence": {
+    "old_path": "R/calibration_preflight12_resources.R",
+    "new_path": "development/preflight/calibration_preflight12_resources.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".preflight12_resource_static_engine": {
+    "old_path": "R/calibration_preflight12_resources.R",
+    "new_path": "development/preflight/calibration_preflight12_resources.R",
+    "equal_after_path_provenance_normalization": false,
+    "documented_source_helper_change": true
+  },
+  "preflight12_resource_plan": {
+    "old_path": "R/calibration_preflight12_resources.R",
+    "new_path": "development/preflight/calibration_preflight12_resources.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".preflight12_json": {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "preflight12_specification": {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "with_preflight12_no_data": {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "preflight12_prior_paths": {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "preflight12_requested_tasks": {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_preflight12_manifest": {
+    "old_path": "R/calibration_preflight12.R",
+    "new_path": "development/preflight/calibration_preflight12.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_hybrid_calibration": {
+    "old_path": "R/calibration_production.R",
+    "new_path": "R/calibration/calibration_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".calibration_handoff_collect": {
+    "old_path": "R/calibration_production.R",
+    "new_path": "R/calibration/calibration_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".calibration_handoff_write": {
+    "old_path": "R/calibration_production.R",
+    "new_path": "R/calibration/calibration_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_hybrid_calibration": {
+    "old_path": "R/calibration_production.R",
+    "new_path": "R/calibration/calibration_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".hybrid_scalar_probability": {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".hybrid_count": {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "cp_program_bounds": {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".hybrid_candidate_metadata": {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "assess_hybrid_candidates": {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "select_hybrid_rule": {
+    "old_path": "R/calibration_selection.R",
+    "new_path": "R/calibration/calibration_selection.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_design_recruitment_inputs": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_design_assignments": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "design_initial_allocation": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "design_checkpoint_index": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "design_recruitment_state": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_design_recruitment_state": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "design_next_assignment": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "design_remaining_allocation": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".resolve_operational_ec_review": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "reassess_lock_topup": {
+    "old_path": "R/design_recruitment.R",
+    "new_path": "R/design/design_recruitment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "design_reference_parameters": {
+    "old_path": "R/design_reference.R",
+    "new_path": "R/design/design_reference.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_stage1_rule": {
+    "old_path": "R/design_stage1.R",
+    "new_path": "R/design/design_stage1.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "stage1_gate": {
+    "old_path": "R/design_stage1.R",
+    "new_path": "R/design/design_stage1.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".target_planning_config": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "build_design_target_map": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_target_map_payload": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".target_rule_md5": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".target_rule_commit": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "freeze_target_map": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_frozen_target_map": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "query_target_size": {
+    "old_path": "R/design_target_size.R",
+    "new_path": "R/design/design_target_size.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_bootstrap_hash": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_bootstrap_budget": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_bootstrap_bank_slots": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_pilot_bootstrap_bank": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_bootstrap_bank": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_bootstrap_bank_prefix": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_analyze_bootstrap_prefixes": {
+    "old_path": "R/pilot_bootstrap_precision.R",
+    "new_path": "development/pilots/pilot_bootstrap_precision.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_prior_rng_paths": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_prior_states": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_json": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_component_schedule": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_config": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_packet_streams": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_tasks": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_precision_pilot": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_precision_pilot_plan": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_stage2": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_checkpoint_path": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_read_task": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_precision_pilot": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_precision_pilot": {
+    "old_path": "R/pilot_precision_controller.R",
+    "new_path": "development/pilots/pilot_precision_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_bind": {
+    "old_path": "R/pilot_precision_summary.R",
+    "new_path": "development/pilots/pilot_precision_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_finite_mean": {
+    "old_path": "R/pilot_precision_summary.R",
+    "new_path": "development/pilots/pilot_precision_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot8_range": {
+    "old_path": "R/pilot_precision_summary.R",
+    "new_path": "development/pilots/pilot_precision_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "write_precision_pilot_summary": {
+    "old_path": "R/pilot_precision_summary.R",
+    "new_path": "development/pilots/pilot_precision_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_prediction_runner": {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "precision11_plan_bank": {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_bootstrap_budget": {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_bootstrap_environment": {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "precision11_bootstrap_bank_prefix": {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "precision11_bootstrap_prefixes": {
+    "old_path": "R/pilot_precision11_adapters.R",
+    "new_path": "development/pilots/pilot_precision11_adapters.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_tasks": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_prior_paths": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_rng": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_config": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_old_read": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_precision11_pilot": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_precision11_plan": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_precision11_pilot": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_read_task": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_task_streams": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_stage2_data": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_execute_task": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_precision11_pilot": {
+    "old_path": "R/pilot_precision11_controller.R",
+    "new_path": "development/pilots/pilot_precision11_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "precision11_planning_interval": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "precision11_se_mcse": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_bind": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_classify": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_summary_config": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".precision11_summary_value": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "precision11_summarize": {
+    "old_path": "R/pilot_precision11_metrics.R",
+    "new_path": "development/pilots/pilot_precision11_metrics.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_json": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_tasks": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_prior_paths": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_prior_states": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_schedule": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_input_paths": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_input_value": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_prediction_pilot": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_prediction_pilot_plan": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_task_path": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_prediction_pilot": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_prediction_pilot": {
+    "old_path": "R/pilot_prediction_controller.R",
+    "new_path": "development/pilots/pilot_prediction_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prediction_freeze_provider": {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction_validate_provider": {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction_provider_environment": {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction_draw_table": {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prediction_plan_bank": {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prediction_plan_prefix": {
+    "old_path": "R/pilot_prediction_models.R",
+    "new_path": "development/pilots/pilot_prediction_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_quantile": {
+    "old_path": "R/pilot_prediction_summary.R",
+    "new_path": "development/pilots/pilot_prediction_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_safe_mean": {
+    "old_path": "R/pilot_prediction_summary.R",
+    "new_path": "development/pilots/pilot_prediction_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prediction9_tail": {
+    "old_path": "R/pilot_prediction_summary.R",
+    "new_path": "development/pilots/pilot_prediction_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "write_prediction_pilot_summary": {
+    "old_path": "R/pilot_prediction_summary.R",
+    "new_path": "development/pilots/pilot_prediction_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_log_add_exp": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_density_baselines": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "oracle_population_density_ratio": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_oracle_source_fit": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_oracle_source_scores": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_source_scores": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_planning_config_identity": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_oracle_planning_environment": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".pilot_reconstruct_predictive_scores": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_source_plan_bank": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_source_plan_prefix": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "pilot_source_score_diagnostics": {
+    "old_path": "R/pilot_source_oracle.R",
+    "new_path": "development/pilots/pilot_source_oracle.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_tasks": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_schedule": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_prior_paths": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_input_paths": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_validate_inherited": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_true_x_pilot": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_true_x_plan": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_true_x_pilot": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_read_task": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_execute_task": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_true_x_pilot": {
+    "old_path": "R/pilot_true_x_controller.R",
+    "new_path": "development/pilots/pilot_true_x_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "true_x_generate_bank": {
+    "old_path": "R/pilot_true_x_models.R",
+    "new_path": "development/pilots/pilot_true_x_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_validate_bank": {
+    "old_path": "R/pilot_true_x_models.R",
+    "new_path": "development/pilots/pilot_true_x_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "true_x_screening_details": {
+    "old_path": "R/pilot_true_x_models.R",
+    "new_path": "development/pilots/pilot_true_x_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "true_x_plan_bank": {
+    "old_path": "R/pilot_true_x_models.R",
+    "new_path": "development/pilots/pilot_true_x_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "true_x_plan_prefix": {
+    "old_path": "R/pilot_true_x_models.R",
+    "new_path": "development/pilots/pilot_true_x_models.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "working_trial_score_components": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "working_trial_score_cdf": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_quantiles": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_ecdf": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_safe_mean": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_max": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_min": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_scalar_reason": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".true_x_load_summary_banks": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "summarize_true_x_pilot": {
+    "old_path": "R/pilot_true_x_summary.R",
+    "new_path": "development/pilots/pilot_true_x_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "check_count": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "check_probability": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "beta_binomial_mass": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "posterior_superiority": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "check_prior": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "predictive_probability": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "select_target_size": {
+    "old_path": "R/planning_helpers.R",
+    "new_path": "R/design/planning_helpers.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_prior_rng_paths": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_prior_states": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_production_component_streams": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_budget": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_calibration_profile": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_critical_source_paths": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": false,
+    "documented_source_helper_change": true
+  },
+  ".production_require_source_coverage": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_primary_downstream_profile": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_validate_context": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "simulate_production_trial": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_production_calibration_search": {
+    "old_path": "R/production_runtime.R",
+    "new_path": "R/common/production_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "mix_prototype_ate": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_empty_bootstrap": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_empty_final_weights": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_prototype_analysis_data": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "resolve_prototype_final_review": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_hybrid_estimate": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "bootstrap_prototype_ate": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "analyze_stage2": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "analyze_locked_stage2": {
+    "old_path": "R/prototype_analysis.R",
+    "new_path": "R/design/prototype_analysis.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_config": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_count": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_prototype_config": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_prototype_baselines": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "require_prototype_dependencies": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_prototype_streams": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "with_prototype_rng": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_check_rng_caller": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "new_prototype_audit": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "audit_event": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "stop_prototype_numerical": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_fault": {
+    "old_path": "R/prototype_core.R",
+    "new_path": "R/common/prototype_core.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_trial_marginal_risk": {
+    "old_path": "R/prototype_data.R",
+    "new_path": "R/simulation/prototype_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "calibrate_prototype_truth": {
+    "old_path": "R/prototype_data.R",
+    "new_path": "R/simulation/prototype_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prototype_draw_baselines": {
+    "old_path": "R/prototype_data.R",
+    "new_path": "R/simulation/prototype_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "generate_prototype_data": {
+    "old_path": "R/prototype_data.R",
+    "new_path": "R/simulation/prototype_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "draw_prototype_outcomes": {
+    "old_path": "R/prototype_data.R",
+    "new_path": "R/simulation/prototype_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_baseline_view": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_support_radius": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_support_indices": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_cc_requirement": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_summarize_ess": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "plan_ec_information": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_ec_review": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "implement_stage2": {
+    "old_path": "R/prototype_ec.R",
+    "new_path": "R/design/prototype_ec.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_fixed_input_replicate": {
+    "old_path": "R/prototype_run.R",
+    "new_path": "development/debug/prototype_run.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_replicate_summary": {
+    "old_path": "R/prototype_run.R",
+    "new_path": "development/debug/prototype_run.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "write_replicate_audit": {
+    "old_path": "R/prototype_run.R",
+    "new_path": "development/debug/prototype_run.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prototype_capture_fit": {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".prototype_fit_check": {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "fit_prototype_source": {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_source_scores": {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "source_odds_weights": {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prototype_balance": {
+    "old_path": "R/prototype_source.R",
+    "new_path": "R/design/prototype_source.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_complete_trial_inputs": {
+    "old_path": "R/simulate_complete_trial.R",
+    "new_path": "R/simulation/simulate_complete_trial.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".complete_trial_stage1_fixture": {
+    "old_path": "R/simulate_complete_trial.R",
+    "new_path": "R/simulation/simulate_complete_trial.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "complete_trial_record": {
+    "old_path": "R/simulate_complete_trial.R",
+    "new_path": "R/simulation/simulate_complete_trial.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_complete_trial_component_streams": {
+    "old_path": "R/simulate_complete_trial.R",
+    "new_path": "R/simulation/simulate_complete_trial.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "simulate_complete_trial": {
+    "old_path": "R/simulate_complete_trial.R",
+    "new_path": "R/simulation/simulate_complete_trial.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".complete_audit_canonical_path": {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".complete_audit_directory": {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".complete_audit_json_safe": {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_complete_audit_result": {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "write_complete_trial_audit": {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "save_complete_trial_failure": {
+    "old_path": "R/simulation_audit.R",
+    "new_path": "R/simulation/simulation_audit.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_fields": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_count": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_probability": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_signature": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_streams": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_complete_trial_streams": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_simulation_scenario": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_simulation_scenario": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "generate_stage1_cohort": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "generate_stage2_baselines": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_stage2_compat_config": {
+    "old_path": "R/simulation_data.R",
+    "new_path": "R/simulation/simulation_data.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "build_complete_trial_debug_inputs": {
+    "old_path": "R/simulation_debug_rule.R",
+    "new_path": "development/debug/simulation_debug_rule.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_batch4_pilots": {
+    "old_path": "R/simulation_pilot.R",
+    "new_path": "development/debug/simulation_pilot.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "summarize_pilot_runtime": {
+    "old_path": "R/simulation_pilot.R",
+    "new_path": "R/simulation/simulation_runtime.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "write_pilot_summary": {
+    "old_path": "R/simulation_pilot.R",
+    "new_path": "development/debug/simulation_pilot.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_replay_source_check": {
+    "old_path": "R/simulation_replay.R",
+    "new_path": "R/simulation/simulation_replay.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_replay_baselines": {
+    "old_path": "R/simulation_replay.R",
+    "new_path": "R/simulation/simulation_replay.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".simulation_replay_dispatch": {
+    "old_path": "R/simulation_replay.R",
+    "new_path": "R/simulation/simulation_replay.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "replay_complete_trial": {
+    "old_path": "R/simulation_replay.R",
+    "new_path": "R/simulation/simulation_replay.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_string": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "trial_batch_source_fingerprints": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_environment": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_atomic": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_rds": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_csv": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_json": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_empty_timing": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_trial_batch_streams": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_trial_batch": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_validate": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_blank_records": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_put_record": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_time_rows": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_runtime_evidence": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_manifest_save": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".batch4_validate_checkpoint": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_trial_batch": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_trial_batch": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "write_trial_batch_tables": {
+    "old_path": "R/simulation_replicates.R",
+    "new_path": "R/simulation/simulation_replicates.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_stage2_reservoir": {
+    "old_path": "R/simulation_reservoir.R",
+    "new_path": "R/simulation/simulation_reservoir.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_stage2_reservoir": {
+    "old_path": "R/simulation_reservoir.R",
+    "new_path": "R/simulation/simulation_reservoir.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "consume_stage2_reservoir": {
+    "old_path": "R/simulation_reservoir.R",
+    "new_path": "R/simulation/simulation_reservoir.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_summary_records": {
+    "old_path": "R/simulation_summary.R",
+    "new_path": "R/simulation/simulation_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".summary_mean": {
+    "old_path": "R/simulation_summary.R",
+    "new_path": "R/simulation/simulation_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".summary_category_counts": {
+    "old_path": "R/simulation_summary.R",
+    "new_path": "R/simulation/simulation_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "summarize_trial_records": {
+    "old_path": "R/simulation_summary.R",
+    "new_path": "R/simulation/simulation_summary.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "check_stage1_bounds": {
+    "old_path": "R/target_size_planning.R",
+    "new_path": "R/design/target_size_planning.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "build_target_map": {
+    "old_path": "R/target_size_planning.R",
+    "new_path": "R/design/target_size_planning.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "evaluate_target_map": {
+    "old_path": "R/target_size_planning.R",
+    "new_path": "R/design/target_size_planning.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validation_execution_flag": {
+    "old_path": "R/validation_assessment.R",
+    "new_path": "R/validation/validation_assessment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validation_count_projection": {
+    "old_path": "R/validation_assessment.R",
+    "new_path": "R/validation/validation_assessment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "classify_validation_counts": {
+    "old_path": "R/validation_assessment.R",
+    "new_path": "R/validation/validation_assessment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "classify_validation_records": {
+    "old_path": "R/validation_assessment.R",
+    "new_path": "R/validation/validation_assessment.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_validation_debug_streams": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validation_prior_states": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "prepare_validation_debug": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_validation_debug_plan": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validation_plain_json": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validation_debug_outputs": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_validation_debug": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_validation_debug": {
+    "old_path": "R/validation_controller.R",
+    "new_path": "development/debug/validation_controller.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "run_independent_validation": {
+    "old_path": "R/validation_entry.R",
+    "new_path": "R/validation/validation_entry.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validation_engine_source_paths": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": false,
+    "documented_source_helper_change": true
+  },
+  ".validation_orchestration_source_paths": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": false,
+    "documented_source_helper_change": true
+  },
+  ".validation_implementation_spec": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validation_handoff_contract": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "check_validation_readiness": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_validation_debug_design": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_validation_debug_fixture": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "validate_frozen_validation_bundle": {
+    "old_path": "R/validation_frozen.R",
+    "new_path": "R/validation/validation_frozen.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_frozen_calibrated_bundle": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".production_validation_json": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "make_independent_validation_plan": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".validate_independent_validation_plan": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".assess_independent_validation": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".independent_validation_outputs": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  ".run_validation_dispatch": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  },
+  "read_independent_validation": {
+    "old_path": "R/validation_production.R",
+    "new_path": "R/validation/validation_production.R",
+    "equal_after_path_provenance_normalization": true,
+    "documented_source_helper_change": false
+  }
+}

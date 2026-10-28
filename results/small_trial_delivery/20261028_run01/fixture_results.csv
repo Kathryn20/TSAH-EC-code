@@ -1,0 +1,5 @@
+"task_id","x","path","M","phi_pos","n_new","included_in_random_summary"
+"futility_x28",28,"stage1_futility",,0,68,FALSE
+"early_positive_x45",45,"stage1_early_positive",,1,68,FALSE
+"continuation_M0_x34",34,"continuation_M0",0,0,68,FALSE
+"stage2_x41",41,"stage2_completed",140,1,246,FALSE

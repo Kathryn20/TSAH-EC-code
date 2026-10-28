@@ -1,0 +1,1709 @@
+{
+  "status": "passed",
+  "scope": "independent_existing_artifact_arithmetic_only",
+  "phase": "final",
+  "check_count": 374,
+  "checks": [
+    {
+      "name": "plan_signature_and_original_candidate",
+      "passed": true
+    },
+    {
+      "name": "unselected_current_source",
+      "passed": true
+    },
+    {
+      "name": "full_n68_grid",
+      "passed": true
+    },
+    {
+      "name": "priors",
+      "passed": true
+    },
+    {
+      "name": "fixed_budgets",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_29",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_30",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_31",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_32",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_33",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_34",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_35",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_36",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_37",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_38",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_39",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_40",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_41",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_42",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_43",
+      "passed": true
+    },
+    {
+      "name": "minimum_M_44",
+      "passed": true
+    },
+    {
+      "name": "source_fingerprints_hashes",
+      "passed": true
+    },
+    {
+      "name": "input_files_hashes",
+      "passed": true
+    },
+    {
+      "name": "prior_registry_hashes",
+      "passed": true
+    },
+    {
+      "name": "all_68_sources_bound",
+      "passed": true
+    },
+    {
+      "name": "prior_4_through_12_states",
+      "passed": true
+    },
+    {
+      "name": "154_unique_new_states",
+      "passed": true
+    },
+    {
+      "name": "110_random_44_fixture_states",
+      "passed": true
+    },
+    {
+      "name": "11_components_each_task",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/futility_x28_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "futility_x28_expected_fixture_branch",
+      "passed": true
+    },
+    {
+      "name": "futility_x28_same_existing_baseline_packet",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/early_positive_x45_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "early_positive_x45_expected_fixture_branch",
+      "passed": true
+    },
+    {
+      "name": "early_positive_x45_same_existing_baseline_packet",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/continuation_M0_x34_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "continuation_M0_x34_expected_fixture_branch",
+      "passed": true
+    },
+    {
+      "name": "continuation_M0_x34_same_existing_baseline_packet",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/fixtures/stage2_x41_program_decision",
+      "passed": true
+    },
+    {
+      "name": "stage2_x41_expected_fixture_branch",
+      "passed": true
+    },
+    {
+      "name": "stage2_x41_same_existing_baseline_packet",
+      "passed": true
+    },
+    {
+      "name": "all_10_random_tasks_completed",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00001_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00001_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00001_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00001_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00001_program_decision",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00001_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00002_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00002_program_decision",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00002_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00002_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00002_program_decision",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00002_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00003_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00003_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00003_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00003_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00003_program_decision",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00003_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00004_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00004_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00004_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00004_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00004_program_decision",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00004_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00005_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H0__small_trial_B1000_boot1000__00005_not_run_Stage2",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00005_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00005_one_full_audit",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_artifact_hashes",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_Stage1_x",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_conditional_response_probabilities",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_canonical_gate_M",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_correct_scope",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_joint_or_fixture_label",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_execution_sources",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_actual_reserved_streams",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_finite_timings",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_actual_enrollment",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_outcome_blind_baselines",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_cohort_prefix",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_Stage1_exclusion",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_immutable_membership",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_final_review_outcome_blind",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_Planning_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_ESS_to_initial_CC",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_first_simultaneous_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_preserved_allocation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_capped_topup",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_operational_ESS",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_final_weights_locked",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_final_truncation",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_final_ESS_mixing",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_independent_ATE",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_all_Bboot_draws_retained",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_independent_bootstrap_SE_inference",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_all_bootstrap_indices",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_duplicate_bootstrap_observations_present",
+      "passed": true
+    },
+    {
+      "name": "results/small_trial_verification/20261028_run01/random_trials/representative_audits/workflow__H1__small_trial_B1000_boot1000__00005_program_decision",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00005_record_summary_consistency",
+      "passed": true
+    },
+    {
+      "name": "H0_independent_summary_counts",
+      "passed": true
+    },
+    {
+      "name": "H1_independent_summary_counts",
+      "passed": true
+    },
+    {
+      "name": "completion_exact_budget_no_formal_winner",
+      "passed": true
+    },
+    {
+      "name": "planned_first_pair_preserved",
+      "passed": true
+    },
+    {
+      "name": "saved_same_sample_replay_receipt",
+      "passed": true
+    },
+    {
+      "name": "historical_same_sample_replay_receipt",
+      "passed": true
+    },
+    {
+      "name": "10_unique_runtime_rows",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00001_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00001_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00001_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00001_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00002_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00002_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00002_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00002_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00003_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00003_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00003_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00003_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00004_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00004_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00004_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00004_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00005_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H0__small_trial_B1000_boot1000__00005_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00005_runtime_draw_accounting",
+      "passed": true
+    },
+    {
+      "name": "workflow__H1__small_trial_B1000_boot1000__00005_runtime_timing_accounting",
+      "passed": true
+    },
+    {
+      "name": "6000_random_bootstrap_draws",
+      "passed": true
+    },
+    {
+      "name": "1000_fixture_bootstrap_draws",
+      "passed": true
+    },
+    {
+      "name": "actual_checkpoint_completed_once",
+      "passed": true
+    },
+    {
+      "name": "all_10_actual_checkpoint_hashes",
+      "passed": true
+    },
+    {
+      "name": "completed_resume_no_execution_receipt",
+      "passed": true
+    },
+    {
+      "name": "all_336_completed_resume_SHA256s",
+      "passed": true
+    },
+    {
+      "name": "all_2226_historical_SHA256s_unchanged",
+      "passed": true
+    },
+    {
+      "name": "formal_P1_guard_not_relaxed",
+      "passed": true
+    },
+    {
+      "name": "historical_same_sample_budget_recorded",
+      "passed": true
+    }
+  ],
+  "candidate_id": "candidate-d41571aa845b9bc1",
+  "candidate_is_winner": false,
+  "source_files_checked": 68,
+  "prior_states": 45884,
+  "new_reserved_states": 154,
+  "fixture_results": {
+    "futility_x28": {
+      "path": "stage1_futility",
+      "x": 28,
+      "M": null,
+      "n_new": 68,
+      "phi_pos": 0,
+      "runtime_sec": 0.021
+    },
+    "early_positive_x45": {
+      "path": "stage1_early_positive",
+      "x": 45,
+      "M": null,
+      "n_new": 68,
+      "phi_pos": 1,
+      "runtime_sec": 0.00100000000000011
+    },
+    "continuation_M0_x34": {
+      "path": "continuation_M0",
+      "x": 34,
+      "M": 0,
+      "n_new": 68,
+      "phi_pos": 0,
+      "runtime_sec": 0.00800000000000001
+    },
+    "stage2_x41": {
+      "path": "stage2_completed",
+      "x": 41,
+      "M": 140,
+      "n_new": 246,
+      "n_cc_plan": 38,
+      "n_cc_final": 38,
+      "phi_pos": 1,
+      "estimate": 0.18224179419000858,
+      "se": 0.05671364195993401,
+      "branch": "hybrid",
+      "runtime_sec": 13.252
+    }
+  },
+  "random_results": {
+    "workflow__H0__small_trial_B1000_boot1000__00001": {
+      "scenario_id": "H0",
+      "path": "continuation_M0",
+      "x": 34,
+      "M": 0,
+      "n_new": 68,
+      "phi_pos": 0,
+      "runtime_sec": 0.04099999999999991
+    },
+    "workflow__H1__small_trial_B1000_boot1000__00001": {
+      "scenario_id": "H1",
+      "path": "stage2_completed",
+      "x": 41,
+      "M": 140,
+      "n_new": 259,
+      "n_cc_plan": 45,
+      "n_cc_final": 51,
+      "phi_pos": 1,
+      "estimate": 0.22198933617099958,
+      "se": 0.057576948640437,
+      "branch": "hybrid",
+      "runtime_sec": 12.782
+    },
+    "workflow__H0__small_trial_B1000_boot1000__00002": {
+      "scenario_id": "H0",
+      "path": "stage2_completed",
+      "x": 35,
+      "M": 140,
+      "n_new": 252,
+      "n_cc_plan": 36,
+      "n_cc_final": 44,
+      "phi_pos": 0,
+      "estimate": -0.07253464391679765,
+      "se": 0.059996416409246654,
+      "branch": "hybrid",
+      "runtime_sec": 12.991
+    },
+    "workflow__H1__small_trial_B1000_boot1000__00002": {
+      "scenario_id": "H1",
+      "path": "stage2_completed",
+      "x": 40,
+      "M": 140,
+      "n_new": 265,
+      "n_cc_plan": 57,
+      "n_cc_final": 57,
+      "phi_pos": 1,
+      "estimate": 0.1373353092526714,
+      "se": 0.05774528211677778,
+      "branch": "hybrid",
+      "runtime_sec": 13.179000000000002
+    },
+    "workflow__H0__small_trial_B1000_boot1000__00003": {
+      "scenario_id": "H0",
+      "path": "continuation_M0",
+      "x": 30,
+      "M": 0,
+      "n_new": 68,
+      "phi_pos": 0,
+      "runtime_sec": 0.00300000000000011
+    },
+    "workflow__H1__small_trial_B1000_boot1000__00003": {
+      "scenario_id": "H1",
+      "path": "stage2_completed",
+      "x": 40,
+      "M": 140,
+      "n_new": 284,
+      "n_cc_plan": 69,
+      "n_cc_final": 76,
+      "phi_pos": 0,
+      "estimate": 0.05893489715196232,
+      "se": 0.05845027755859196,
+      "branch": "hybrid",
+      "runtime_sec": 12.637000000000002
+    },
+    "workflow__H0__small_trial_B1000_boot1000__00004": {
+      "scenario_id": "H0",
+      "path": "continuation_M0",
+      "x": 32,
+      "M": 0,
+      "n_new": 68,
+      "phi_pos": 0,
+      "runtime_sec": 0.00300000000000011
+    },
+    "workflow__H1__small_trial_B1000_boot1000__00004": {
+      "scenario_id": "H1",
+      "path": "stage2_completed",
+      "x": 41,
+      "M": 140,
+      "n_new": 250,
+      "n_cc_plan": 42,
+      "n_cc_final": 42,
+      "phi_pos": 1,
+      "estimate": 0.1815403443874668,
+      "se": 0.059756266858181833,
+      "branch": "hybrid",
+      "runtime_sec": 12.660000000000005
+    },
+    "workflow__H0__small_trial_B1000_boot1000__00005": {
+      "scenario_id": "H0",
+      "path": "continuation_M0",
+      "x": 30,
+      "M": 0,
+      "n_new": 68,
+      "phi_pos": 0,
+      "runtime_sec": 0.003000000000000109
+    },
+    "workflow__H1__small_trial_B1000_boot1000__00005": {
+      "scenario_id": "H1",
+      "path": "stage2_completed",
+      "x": 42,
+      "M": 140,
+      "n_new": 257,
+      "n_cc_plan": 49,
+      "n_cc_final": 49,
+      "phi_pos": 1,
+      "estimate": 0.13371269932958252,
+      "se": 0.05690534558610818,
+      "branch": "hybrid",
+      "runtime_sec": 12.716
+    }
+  },
+  "random_summary": {
+    "H0": {
+      "requested": 5,
+      "completed": 5,
+      "path_counts": {
+        "continuation_M0": 4,
+        "stage2_completed": 1
+      },
+      "new_enrollment_mean": 104.8,
+      "positive_count": 0
+    },
+    "H1": {
+      "requested": 5,
+      "completed": 5,
+      "path_counts": {
+        "stage2_completed": 5
+      },
+      "new_enrollment_mean": 263,
+      "positive_count": 4
+    },
+    "runtime": {
+      "random_trial_total_seconds": 77.517,
+      "random_saved_stage_seconds": 77.015,
+      "random_bootstrap_attempts": 6000,
+      "fixture_bootstrap_attempts": 1000,
+      "historical_same_sample_bootstrap_budget": 100,
+      "same_sample_replay_executions": 2,
+      "same_sample_replays_are_new_independent_trials": false,
+      "historical_artifacts_preserved": 2226,
+      "completed_resume_files_preserved": 336
+    }
+  },
+  "auditor_scientific_execution_counts": {
+    "patients": 0,
+    "prediction": 0,
+    "bootstrap": 0,
+    "trials": 0
+  },
+  "qualification": "Finite workflow verification; no q/pi/TypeI/power/calibration/validation claim."
+}

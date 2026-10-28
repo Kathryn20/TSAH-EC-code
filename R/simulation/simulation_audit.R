@@ -108,17 +108,24 @@
       is.null(names(result$record)) || anyDuplicated(names(result$record))) {
     stop("Complete-trial result settings/record are incomplete.", call. = FALSE)
   }
+  # Persistence must independently bind the reported path to the same frozen
+  # planning rule/specifications accepted by the trial runner. A self-consistent
+  # record and gate are insufficient when both were changed after execution.
+  planning <- validate_complete_trial_inputs(result$target_rule, result$design_spec,
+    result$scenario_spec, result$run_spec)
   record <- result$record
   required_record <- c("path", "x", "M", "n_e", "n_cc", "n_cc_plan", "n_cc_final",
                        "n_new", "n_locked_ec", "phi2", "phi_pos", "ess_plan", "ess_op",
-                       "ess_final", "analysis_status", "decision_status")
+                       "ess_final", "analysis_status", "decision_status", "stage2_started",
+                       "stage1_positive", "stage2_positive", "target_status", "rule_id",
+                       "manuscript_commit")
   if (!all(required_record %in% names(record))) {
     stop("Complete-trial record lacks required path/count/decision/status fields.", call. = FALSE)
   }
   n_s <- record[["n_s"]]
   if (is.null(n_s)) n_s <- record[["n_S"]]
   count <- function(x, name, positive = FALSE) {
-    if (!is.numeric(x) || length(x) != 1L || !is.finite(x) ||
+    if (!is.numeric(x) || is.complex(x) || length(x) != 1L || !is.finite(x) ||
         x != floor(x) || x < as.integer(positive)) {
       stop(name, " must be one valid count.", call. = FALSE)
     }
@@ -142,14 +149,51 @@
       anyDuplicated(stage1$id) ||
       !all(vapply(stage1[paste0("X", 1:6)], is.numeric, logical(1))) ||
       any(!is.finite(as.matrix(stage1[paste0("X", 1:6)]))) ||
-      !is.numeric(stage1$Y) || anyNA(stage1$Y) || any(!stage1$Y %in% c(0, 1)) ||
+      !is.numeric(stage1$Y) || is.complex(stage1$Y) || !is.null(dim(stage1$Y)) ||
+      length(stage1$Y) != n_s || anyNA(stage1$Y) || any(!stage1$Y %in% c(0, 1)) ||
       sum(stage1$Y) != record$x || !is.numeric(stage1$response_probability) ||
+      is.complex(stage1$response_probability) || !is.null(dim(stage1$response_probability)) ||
+      length(stage1$response_probability) != n_s ||
       any(!is.finite(stage1$response_probability)) ||
       any(stage1$response_probability < 0 | stage1$response_probability > 1)) {
     stop("Stage 1 audit must retain the complete joint X/Y/probability data matching x.",
          call. = FALSE)
   }
   scalar_na <- function(x) is.atomic(x) && length(x) == 1L && is.na(x)
+  canonical_gate <- stage1_gate(sum(stage1$Y), planning$n_S, planning$r_L, planning$r_U)
+  if (n_s != planning$n_S || record$x != canonical_gate$x ||
+      !identical(result$gate, canonical_gate) ||
+      !identical(record$rule_id, result$target_rule$rule_id) ||
+      !identical(record$manuscript_commit, result$design_spec$manuscript_commit)) {
+    stop("The Stage 1 gate, enrollment or record provenance disagrees with actual Y and the frozen design.",
+         call. = FALSE)
+  }
+  canonical_target <- if (canonical_gate$is_continuation) query_target_size(
+    result$target_rule, canonical_gate$x, result$design_spec$planning_config,
+    result$design_spec$manuscript_commit) else NULL
+  if (!identical(result$target, canonical_target)) {
+    stop("The saved target lookup disagrees with the frozen mapping or was queried after a Stage 1 stop.",
+         call. = FALSE)
+  }
+  started <- !is.null(canonical_target) && canonical_target$M > 0L
+  expected_path <- if (canonical_gate$early_positive) "stage1_early_positive" else if (
+    !canonical_gate$is_continuation) "stage1_futility" else if (started) {
+    "stage2_completed"
+  } else "continuation_M0"
+  expected_M <- if (is.null(canonical_target)) NA_integer_ else canonical_target$M
+  expected_stage1_positive <- as.integer(canonical_gate$early_positive)
+  expected_stage2_positive <- if (started) record$phi2 else 0L
+  if (!identical(record$path, expected_path) ||
+      !identical(record$stage2_started, started) ||
+      !isTRUE(all.equal(record$stage1_positive, expected_stage1_positive, tolerance = 0)) ||
+      !isTRUE(all.equal(record$stage2_positive, expected_stage2_positive, tolerance = 0)) ||
+      !isTRUE(all.equal(record$phi_pos, expected_stage1_positive + expected_stage2_positive, tolerance = 0)) ||
+      (!is.null(canonical_target) && !isTRUE(all.equal(record$M, expected_M, tolerance = 0))) ||
+      (is.null(canonical_target) && !scalar_na(record$M)) ||
+      !identical(record$target_status, if (is.null(canonical_target)) "not_queried" else canonical_target$status)) {
+    stop("The recorded trial path, M or decision flags disagree with the actual gate/frozen lookup.",
+         call. = FALSE)
+  }
   if (record$path != "stage2_completed") {
     if (!scalar_na(record$phi2) ||
         any(!vapply(record[c("ess_plan", "ess_op", "ess_final")], scalar_na, logical(1))) ||
@@ -296,7 +340,7 @@ write_complete_trial_audit <- function(result, path) {
   }, character(1))
   csv(data.frame(package = packages, available = available, version = versions),
       "dependency_versions.csv")
-  sources <- sort(list.files("R", pattern = "\\.R$", full.names = TRUE, recursive = TRUE))
+  sources <- sort(tsah_source_files("all"))
   csv(data.frame(path = sources, md5 = unname(tools::md5sum(sources)),
                  stringsAsFactors = FALSE), "source_checksums.csv")
   git_value <- function(arguments) {

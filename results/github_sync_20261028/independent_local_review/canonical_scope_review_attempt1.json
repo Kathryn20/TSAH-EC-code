@@ -1,0 +1,64 @@
+{
+  "status": "failed",
+  "failures": [
+    "batch execution source/runtime binding"
+  ],
+  "migration_entries_bytechecked": 65,
+  "source_AST_entries": 330,
+  "expected_provenance_helper_changes": [
+    ".preflight12_resource_static_engine",
+    ".production_critical_source_paths",
+    ".validation_engine_source_paths",
+    ".validation_orchestration_source_paths"
+  ],
+  "small_trial_fixes_present": {
+    "fixture numeric1D exact length guard": {
+      "path": "R/simulation/simulate_complete_trial.R",
+      "contains": [
+        "!is.null(dim(fixture$Y))",
+        "length(fixture$Y) != n_S",
+        "is.complex(fixture$Y)"
+      ],
+      "all_present": true
+    },
+    "audit canonical gate and target recomputation": {
+      "path": "R/simulation/simulation_audit.R",
+      "contains": [
+        "canonical_gate <- stage1_gate(sum(stage1$Y)",
+        "canonical_target <- if (canonical_gate$is_continuation) query_target_size(",
+        "!identical(result$gate, canonical_gate)",
+        "!identical(result$target, canonical_target)"
+      ],
+      "all_present": true
+    },
+    "replay exact streams saved baseline reservoir": {
+      "path": "R/simulation/simulation_replay.R",
+      "contains": [
+        "source_status <- .simulation_replay_source_check(result$run_spec)",
+        "component_streams = result$streams",
+        "stage2_reservoir = reservoir",
+        "historical = historical, trial_candidates = candidates"
+      ],
+      "all_present": true
+    },
+    "batch execution source/runtime binding": {
+      "path": "R/simulation/simulation_replicates.R",
+      "contains": [
+        "execution_source_fingerprints = batch$source_fingerprints",
+        "execution_runtime_environment = batch$environment"
+      ],
+      "all_present": false
+    },
+    "verification uses saved replay helper": {
+      "path": "scripts/verify/verify_complete_trial.R",
+      "contains": [
+        "replayed <- replay_complete_trial(main,"
+      ],
+      "all_present": true
+    }
+  },
+  "historical_files_sha256_checked": 2787,
+  "historical_changed": [],
+  "R_invocations": 0,
+  "tests_or_simulations_executed": 0
+}

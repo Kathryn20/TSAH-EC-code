@@ -1,0 +1,20 @@
+{
+  "status": "completed_locally",
+  "date": "2026-10-28",
+  "original_implementation_files_relocated": 50,
+  "script_implementations_relocated": 15,
+  "preserved_loader_entrypoints": 13,
+  "preserved_script_wrappers": 15,
+  "registered_live_R_files": 66,
+  "structural_checks": 759,
+  "existing_local_checks": 285,
+  "exact_regression_checks": 10,
+  "same_sample_kernel_executions": 2,
+  "new_independent_trials": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "historical_files_sha256_unchanged": 2787,
+  "remote_mutations": 0,
+  "github_sync_status": "not_attempted_prior_main_write_approval_unresolved",
+  "known_formal_P1": "not_addressed_in_directory_migration"
+}

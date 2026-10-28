@@ -1,5 +1,5 @@
 # Hand-built cost observations only; this test generates no trial or mapping.
-source("R/simulation_pilot.R")
+source("development/debug/simulation_pilot.R")
 checks <- 0L
 check <- function(x, label) {
   checks <<- checks + 1L
