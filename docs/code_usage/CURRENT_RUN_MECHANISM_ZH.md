@@ -62,7 +62,7 @@ cd "/Users/yixinkang/Documents/ChatGPT/Dissertation aim 2"
 
 ## 4. Replay、来源与历史 audit
 
-`replay_complete_trial()` 会实际重执行一次保存的随机 debug trial。它使用原有 11 个 states；active 路径用保存的历史基线及 2M 候选行重建 reservoir，不靠 descriptive seed 重新猜测原始数据。它拒绝 fixture、正式 artifact 和已知来源漂移，不提供公开绕过开关。旧包未记录执行指纹时标为 `unbound_legacy_execution_source`，不会补写成当前版本。
+`replay_complete_trial()` 会实际重执行一次保存的随机 debug trial。它使用原有 11 个 states；active 路径用保存的历史基线及 2M 候选行重建 reservoir，不靠 descriptive seed 重新猜测原始数据。它拒绝 fixture、正式 artifact 和已知来源漂移，不提供公开绕过开关。正式 audit 即使保存为 debug-shaped kernel 视图，仍会根据 production 来源／正式 batch phase 在 source 检查和 dispatch 前被拒绝；普通历史 debug 及明确的非正式 handoff-debug 不受影响。旧包未记录执行指纹时标为 `unbound_legacy_execution_source`，不会补写成当前版本。
 
 `R/source_manifest.R` 为新任务显式列出各工作流的源文件。目录迁移改变了路径/来源指纹；旧冻结 batch 和第十二批 preflight 不能在当前目录上静默续跑。应使用对应旧 checkout/源码快照；不得改 checksum 或重新盖章旧包来恢复。原始 audit 和来源标识不因 GitHub 上传而改变。
 

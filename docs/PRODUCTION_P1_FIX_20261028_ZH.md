@@ -12,16 +12,18 @@
 | `R/simulation/simulation_replicates.R` | batch 输入验证使用兼容副本，batch 本身保存原 design；audit writer 使用实际 kernel design，另外保存 `production_design_spec.rds` 与 `kernel_design_spec.rds` 并纳入 production artifact manifest |
 | `R/calibration/calibration_production.R` | 错误、缺失或相反的外层资格在分配 RNG／reservoir 前停止 |
 | `tests/test_production_kernel_adapter.R` | 新增确定性的准备、执行、audit、resume、来源漂移与负向资格测试 |
+| `R/simulation/simulation_replay.R`、`tests/test_production_replay_boundary.R` | 正式 audit 的 debug-shaped kernel 投影仍按 production 来源拒绝进入 public debug replay；普通历史 debug 和明确的 handoff-debug 保持兼容 |
 
 `validate_complete_trial_inputs()`、原 debug 入口及其资格限制保持原样。正式 context 不会自动把 debug design 提升为正式设计，非 production 路径也不使用适配副本。复制只涉及资格元数据；原 design 的 planning config、稿件来源、阈值、Source PS、招募和分析规则均保持不变。
 
 ## 实际验证
 
-使用 `/opt/homebrew/bin/Rscript`，共 **149 项局部检查通过**：
+使用 `/opt/homebrew/bin/Rscript`，共 **161 项局部检查通过**：
 
 - 新增 adapter 契约 51 项：实际 batch preparer、production wrapper、严格 validator、dispatcher 和 audit writer；内核在内存中被 mock，科学对象全部来自保存的历史 packet。
 - 新增 preparer 负向检查 2 项：读取保存的完整 Batch12 preparation；错误／缺失资格产生预期错误，scheduler=0、reservoir=0、RNG 和输入文件不变。
 - 既有 runtime 23 项、audit 语义 37 项、replay 契约 31 项、design 接口 5 项通过。
+- 最后补查正式 audit 的 replay 边界 12 项：保留的正式来源、正式 batch phase 或不完整 production 元数据均在 source 检查及 dispatch 前被拒绝；普通历史 debug 和明确 handoff-debug 仍接受。修改后另行复跑既有 replay 的 31 项，全部通过，不将复跑重复计入161项。
 
 新增 adapter suite 共 4 次 mock kernel 调用。实际覆盖了一个 mock 完成任务及其完整 audit、一个故意触发的软件错误，以及完成后的 resume；resume 没有再次调用 mock。错误任务保留现场、`phi_pos=NA` 和 unknown 状态，没有转成统计不拒绝。
 
@@ -43,6 +45,8 @@
 这些命令是局部测试，不是正式启动命令；从项目根目录运行。它们要求已有历史 complete-trial 和 Batch12 RDS；fresh clone 如仅有运输文件，须先按原 restore／audit 说明恢复并核对，不通过重新 simulation 来生成测试输入。
 
 完整修复证据在 `results/production_p1_fix/20261028_p1/`：迁移后的旧源码字节快照、patch、局部测试日志和进程状态、mock 完整 audit、故意错误现场、resume 证据、独立静态复核、来源与历史完整性清单。历史 audit 和来源标识不重新盖章。
+
+最后12项及 replay 复查另存于 `results/production_p1_fix/20261028_p1_replay_boundary/`。第一批149项及其已发布审计保持原样；此 follow-up 不删除正式 audit 中的来源信息，也不将正式 kernel 视图重新标为普通 debug 数据。
 
 `test_code_layout.R` 的旧 AST 比较针对冻结的纯迁移版本；本次有明确的功能修复，不把修改后的代码重新冒充该旧版本。当前版本使用本报告列明的适配／兼容检查，旧迁移证据继续原样保留。
 

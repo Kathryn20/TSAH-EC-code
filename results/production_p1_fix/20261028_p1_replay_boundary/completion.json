@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "baseline_commit": "173e13d6ce05bc4d819af5e22722dbf1ca6b9f2d",
+  "new_boundary_checks": 12,
+  "legacy_replay_checks_repeated_after_guard": 31,
+  "cumulative_unique_checks": 161,
+  "mock_dispatches_in_boundary_suite": 2,
+  "mock_dispatches_in_legacy_repeat": 6,
+  "actual_complete_trial_executions": 0,
+  "patient_generations": 0,
+  "bootstrap_draws": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "first149_check_artifacts_unchanged": true,
+  "guards": "retained_production_provenance_and_formal_batch_phase_before_source_dispatch"
+}

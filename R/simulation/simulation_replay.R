@@ -62,6 +62,17 @@
         "conditional_Bernoulli_given_generated_baselines")) {
     stop("Replay requires a completed random single trial, not a fixture or formal execution artifact.", call. = FALSE)
   }
+  # A representative audit stores a debug-shaped kernel view. Its retained
+  # production provenance must still prevent formal trials from entering this
+  # public debug replay, before checking sources or dispatching any kernel.
+  production <- result[["production_execution"]]
+  phase <- result$run_spec[["batch_phase"]]
+  if ((!is.null(production) && (!is.list(production) ||
+       !identical(production[["test_only"]], TRUE) ||
+       !identical(production[["mode"]], "calibration_handoff_debug"))) ||
+      identical(phase, "calibration") || identical(phase, "validation")) {
+    stop("Formal or malformed production provenance cannot enter public debug replay.", call. = FALSE)
+  }
   source_status <- .simulation_replay_source_check(result$run_spec)
   .validate_complete_audit_result(result)
   .validate_complete_trial_component_streams(result$streams)

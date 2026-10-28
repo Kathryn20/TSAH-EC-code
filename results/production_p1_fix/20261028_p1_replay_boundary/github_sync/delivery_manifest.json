@@ -1,0 +1,149 @@
+{
+  "repository": "Kathryn20/TSAH-EC-code",
+  "branch": "main",
+  "base_commit": "173e13d6ce05bc4d819af5e22722dbf1ca6b9f2d",
+  "files": [
+    {
+      "path": "R/simulation/simulation_replay.R",
+      "bytes": 6185,
+      "sha256": "39c69658ebce0ee8e85d72c6e3f2278a597769a959992a73f3fbd2d8fea7277e",
+      "git_blob_sha1": "2365a4261c3a3d0a7dd6d5b365d2e4ac9d66ff2b",
+      "encoding": "utf-8",
+      "action": "modify"
+    },
+    {
+      "path": "docs/PRODUCTION_P1_FIX_20261028_ZH.md",
+      "bytes": 5970,
+      "sha256": "6a4de9d6464cb4868ccd771f0975542013b0f1d875cae0bbd56c06d406db03fe",
+      "git_blob_sha1": "78681a59b7f10f7b5b049b485cc2c4995fa69542",
+      "encoding": "utf-8",
+      "action": "modify"
+    },
+    {
+      "path": "docs/code_review/CURRENT_FUNCTION_INDEX_ZH.md",
+      "bytes": 38234,
+      "sha256": "b9a36cbd01313ae148e59f3b07c3966c0819005ed10eab1dd92a05c7bde18575",
+      "git_blob_sha1": "c5e52aceee43d565b3fb598bca091a1fcb180ea0",
+      "encoding": "utf-8",
+      "action": "modify"
+    },
+    {
+      "path": "docs/code_usage/CURRENT_RUN_MECHANISM_ZH.md",
+      "bytes": 9629,
+      "sha256": "b7cc8922bf0a576dca7661159249b397cdc1c0b276b3691f52ef237f5d104bd8",
+      "git_blob_sha1": "a0712fd21e0493b2a8c13bd2ed952d5a9b30a303",
+      "encoding": "utf-8",
+      "action": "modify"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/boundary.log",
+      "bytes": 84,
+      "sha256": "5f34b91149a84ef2b5a44069b698ef5fea8a80ae2458cc93d6eb44a6db02ace6",
+      "git_blob_sha1": "db874bcbc07ff8c820e3a08c621848efdf859f6b",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/boundary.patch",
+      "bytes": 1159,
+      "sha256": "6a66d03a2ec8d3aee83146ba680209770b7a6e3a6bf2e293b459f25506b13f58",
+      "git_blob_sha1": "50d40990e42afb231bdcb093c7f1180ba9c90ace",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/boundary_checks/test_result.json",
+      "bytes": 578,
+      "sha256": "f41bb2ecd7ebc4a1ccf815ea86631e3fabacde76cef2a9d182fc544249f33d33",
+      "git_blob_sha1": "86b405e26f636beef5ed99915ad2a664cde431e6",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/completion.json",
+      "bytes": 594,
+      "sha256": "b80ec770bbb999d5e71fad117458f720850be801544d514c57e32fe0f247e226",
+      "git_blob_sha1": "1ef36cf8926a739761ea24937b441c378dbbb5b1",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/historical_artifacts_before.json",
+      "bytes": 819770,
+      "sha256": "798d63b6ff8bc52035966bdc349c5f7e67d674626d638a944059ad72260214ba",
+      "git_blob_sha1": "edc0d64d5fecd580f0c835be6c1d33b47afa4aed",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/historical_preservation.json",
+      "bytes": 126,
+      "sha256": "9eea9851303946812332bf049cae798d9f610bc5b4524a4e528d63465a81db4d",
+      "git_blob_sha1": "f9328ff7ffb9edd8308b4d5c42b20881ca21525a",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/independent_boundary_review.json",
+      "bytes": 2702,
+      "sha256": "d67bc3600f52d7311eaedecf6b13b53d65a9f43c3d28e88c6d1b3bb67260900a",
+      "git_blob_sha1": "bac128c56ffca29b446af6fcd87bc3e55a92b573",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/legacy_replay.log",
+      "bytes": 115,
+      "sha256": "467c2ad8cf31e619a1eeb0208ebf0881310532910b03590cad02978082b8574e",
+      "git_blob_sha1": "0a972a81352a538b172830915562cd4d07f96633",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/process_results.json",
+      "bytes": 692,
+      "sha256": "0e2b180a9df40132938e17e6a5b91017e873af9d0d7ac9e304c39b53d24a78ac",
+      "git_blob_sha1": "f749d4fb2e2c01638cbf2657428cae579447dd26",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/source_after/R/simulation/simulation_replay.R",
+      "bytes": 6185,
+      "sha256": "39c69658ebce0ee8e85d72c6e3f2278a597769a959992a73f3fbd2d8fea7277e",
+      "git_blob_sha1": "2365a4261c3a3d0a7dd6d5b365d2e4ac9d66ff2b",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/source_after/tests/test_production_replay_boundary.R",
+      "bytes": 4559,
+      "sha256": "599eaae8a8bcf02bb439b6ec736c501d0461580adac66fd7466fa5aa77460cdb",
+      "git_blob_sha1": "46197a05e974ce6fa39ca6ac3473739478390cfe",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/source_before/R/simulation/simulation_replay.R",
+      "bytes": 5497,
+      "sha256": "1052b03b312765d19693415628e71940045efef981cfaadf527a5279420ba4d2",
+      "git_blob_sha1": "391ac8e825f3440f2f6e9cd96a98bee4dafde6ea",
+      "encoding": "utf-8",
+      "action": "add"
+    },
+    {
+      "path": "tests/test_production_replay_boundary.R",
+      "bytes": 4559,
+      "sha256": "599eaae8a8bcf02bb439b6ec736c501d0461580adac66fd7466fa5aa77460cdb",
+      "git_blob_sha1": "46197a05e974ce6fa39ca6ac3473739478390cfe",
+      "encoding": "utf-8",
+      "action": "add"
+    }
+  ],
+  "deletions": [],
+  "scope": "Preserve public replay qualification after formal kernel audit projection;12 new checks and31 legacychecks;previous149audituntouched",
+  "cumulative_unique_checks_passed": 161,
+  "actual_trial_kernel_executions": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0
+}

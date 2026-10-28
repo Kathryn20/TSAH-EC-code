@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "review_mode": "static_python_only_no_R_or_network",
+  "reviewed_at": "2026-10-28T17:23:43.155059+00:00",
+  "source_file": {
+    "path": "R/simulation/simulation_replay.R",
+    "sha256": "39c69658ebce0ee8e85d72c6e3f2278a597769a959992a73f3fbd2d8fea7277e"
+  },
+  "reference_file": {
+    "path": "results/production_p1_fix/20261028_p1/source_before/R/simulation/simulation_replay.R",
+    "sha256": "1052b03b312765d19693415628e71940045efef981cfaadf527a5279420ba4d2"
+  },
+  "minimality": "Exact original source recovered by removing only the new early provenance guard; all replay data/state handling and public signature unchanged.",
+  "guard_properties": {
+    "formal_production_projection_rejected": true,
+    "formal_batch_phase_rejected_without_production_envelope": true,
+    "formal_or_malformed_envelope_rejected_without_phase": true,
+    "guard_precedes_source_checks_and_kernel_dispatch": true,
+    "ordinary_legacy_debug_accepted": true,
+    "explicit_test_only_handoff_debug_accepted": true
+  },
+  "test_results": {
+    "boundary_checks": 12,
+    "legacy_replay_checks": 31,
+    "all_process_exit_codes_zero": true,
+    "mock_dispatches_boundary": 2,
+    "actual_trial_kernel_executions": 0,
+    "patient_generations": 0,
+    "bootstrap_draws": 0,
+    "formal_calibration_executions": 0,
+    "formal_validation_executions": 0
+  },
+  "evidence_files": [
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/boundary_checks/test_result.json",
+      "sha256": "f41bb2ecd7ebc4a1ccf815ea86631e3fabacde76cef2a9d182fc544249f33d33"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/process_results.json",
+      "sha256": "0e2b180a9df40132938e17e6a5b91017e873af9d0d7ac9e304c39b53d24a78ac"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/legacy_replay.log",
+      "sha256": "467c2ad8cf31e619a1eeb0208ebf0881310532910b03590cad02978082b8574e"
+    },
+    {
+      "path": "results/production_p1_fix/20261028_p1_replay_boundary/boundary.log",
+      "sha256": "5f34b91149a84ef2b5a44069b698ef5fea8a80ae2458cc93d6eb44a6db02ace6"
+    },
+    {
+      "path": "tests/test_production_replay_boundary.R",
+      "sha256": "599eaae8a8bcf02bb439b6ec736c501d0461580adac66fd7466fa5aa77460cdb"
+    }
+  ],
+  "original_mock_projection_unchanged": true,
+  "first_p1_audit_rewritten": false,
+  "scope_limit": "Pure qualification/control-flow contracts; no real formal execution, scientific calibration or new validation evidence. Earlier first-patch evidence retains its original source binding; this follow-up has a separate audit namespace.",
+  "R_invocations_by_reviewer": 0,
+  "network_calls_by_reviewer": 0
+}

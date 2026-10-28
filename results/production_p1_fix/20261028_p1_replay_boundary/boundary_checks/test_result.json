@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": 12,
+  "mock_dispatches": 2,
+  "actual_trial_kernel_executions": 0,
+  "patient_generations": 0,
+  "bootstrap_draws": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "qualification": "unit_contract_no_formal_evidence",
+  "original_projection_md5": {
+    "results/production_p1_fix/20261028_p1/local_tests/adapter_contract_attempt01/synthetic_mock_batch_NOT_FORMAL_EVIDENCE/representative_audits/unit_P1_mock_contract__calibration__H1__unit_test_P1__00001/replicate.rds": "47886de125d11300f10ca67b4ca85f9e"
+  }
+}

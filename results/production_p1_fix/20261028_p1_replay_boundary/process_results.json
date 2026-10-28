@@ -1,0 +1,23 @@
+[
+  {
+    "id": "boundary",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_production_replay_boundary.R",
+      "results/production_p1_fix/20261028_p1_replay_boundary/boundary_checks"
+    ],
+    "exit_code": 0,
+    "elapsed_sec": 0.553,
+    "console": "Production/replay boundary checks passed: 12 ; actual kernels/formal executions: 0.\n"
+  },
+  {
+    "id": "legacy_replay",
+    "command": [
+      "/opt/homebrew/bin/Rscript",
+      "tests/test_simulation_replay_contract.R"
+    ],
+    "exit_code": 0,
+    "elapsed_sec": 0.568,
+    "console": "Simulation-replay contract checks passed: 31 ; mocked dispatches: 6 ; actual trials/DGP/bootstrap/random draws: 0.\n"
+  }
+]
