@@ -31,6 +31,7 @@
     "load_true_x_pilot.R" = "R/load_true_x_pilot.R",
     "load_validation.R" = "R/load_validation.R",
     "load_validation_debug.R" = "R/load_validation_debug.R",
+    "matching_selector.R" = "R/design/matching_selector.R",
     "pilot_bootstrap_precision.R" = "development/pilots/pilot_bootstrap_precision.R",
     "pilot_precision11_adapters.R" = "development/pilots/pilot_precision11_adapters.R",
     "pilot_precision11_controller.R" = "development/pilots/pilot_precision11_controller.R",
@@ -87,7 +88,7 @@ tsah_source_path <- function(files) {
 tsah_source_files <- function(scope = c("simulation", "design", "calibration", "validation",
                                          "production", "all")) {
   scope <- match.arg(scope)
-  design <- c("planning_helpers.R", "target_size_planning.R", "prototype_core.R", "design_reference.R", "design_stage1.R", "design_target_size.R", "prototype_source.R", "design_recruitment.R", "prototype_ec.R", "prototype_analysis.R")
+  design <- c("planning_helpers.R", "target_size_planning.R", "prototype_core.R", "design_reference.R", "design_stage1.R", "design_target_size.R", "prototype_source.R", "design_recruitment.R", "prototype_ec.R", "matching_selector.R", "prototype_analysis.R")
   simulation <- c("prototype_data.R", "simulation_data.R", "simulation_reservoir.R", "simulation_audit.R", "simulate_complete_trial.R", "simulation_replay.R", "simulation_replicates.R", "simulation_summary.R", "simulation_runtime.R")
   shared <- c("calibration_selection.R", "calibration_contract.R", "validation_frozen.R", "validation_assessment.R", "validation_entry.R", "production_runtime.R", "calibration_handoff.R")
   calibration <- c("calibration_candidates.R", "calibration_production.R")

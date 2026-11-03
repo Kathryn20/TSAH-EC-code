@@ -1,6 +1,5 @@
 # Deterministic checks for the matching selector. No trials or RNG draws.
 source("R/load_design.R")
-source("development/debug/matching_selector.R")
 
 local({
   checks <- 0L

@@ -181,7 +181,7 @@ run_matching_stage2_debug <- function(run_id) {
     manuscript_commit = config$manuscript_commit, config = config, debug_seed = seed,
     shared_streams = shared, new_streams = fresh,
     source_files = trial_batch_source_fingerprints(c(tsah_source_files("simulation"),
-      "development/debug/matching_selector.R", "development/debug/matching_stage2_debug.R",
+      "development/debug/matching_stage2_debug.R",
       "scripts/run/run_matching_stage2_debug.R")))
   .batch4_rds(provenance, file.path(root, "run_plan.rds"))
   .batch4_csv(data.frame(component = names(c(shared, fresh)), rng_state = key(c(shared, fresh)),
