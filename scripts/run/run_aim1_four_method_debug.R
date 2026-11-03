@@ -1,0 +1,10 @@
+# Run one fixed-input Stage 2 path per method, then write the comparison table.
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 1L) stop("Supply one new run ID under results/aim1_four_method_debug/.")
+source("R/load_precision_pilot.R")
+source("development/debug/planning_only_debug.R")
+source("development/debug/matching_stage2_debug.R")
+source("development/debug/rct_only_debug.R")
+source("development/debug/aim1_four_method_debug.R")
+comparison <- run_aim1_four_method_debug(args[[1L]])
+print(comparison, row.names = FALSE)
