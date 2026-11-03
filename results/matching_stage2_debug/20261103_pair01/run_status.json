@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "test_only": true,
+  "main_trials_executed": 0,
+  "matching_stage2_executed": 1,
+  "new_prediction_draws": 0,
+  "formal_simulation_executed": 0,
+  "formal_calibration_executed": 0,
+  "formal_validation_executed": 0,
+  "elapsed_sec": 1.736,
+  "runtime": {
+    "R_version": "4.6.1",
+    "platform": "aarch64-apple-darwin27.0.0",
+    "package_versions": ["1.1.1", "0.4.0", "2.0.0"]
+  }
+}

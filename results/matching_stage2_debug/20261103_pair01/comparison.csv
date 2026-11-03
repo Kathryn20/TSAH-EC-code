@@ -1,0 +1,3 @@
+"method","planning_ess","initial_cc","checkpoint","checkpoint_e","checkpoint_cc","n_locked","ec_eligible","operational_ess","operational_cc_required","cc_top_up","final_e","final_cc","final_ess","ate","se","ci_lower","ci_upper","p_one_sided","phi2","analysis_branch","analysis_status"
+"main_saved_audit",81.9071394631525,59,102,70,32,102,TRUE,87.083218963794,53,0,140,59,94.2222244569605,0.151976629089827,0.065669565196983,0.0439598065952429,0.25999345158441,0.0103266566545213,1,"hybrid","hybrid"
+"matching_debug",53.539245167363,87,119,70,49,67,TRUE,54.275043940077,86,0,140,87,63.6942420428515,0.0983416585081258,0.0486545453292408,0.0183120531556493,0.178371263860602,0.0216283722257508,1,"hybrid","hybrid"

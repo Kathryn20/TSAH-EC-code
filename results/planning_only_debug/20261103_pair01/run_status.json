@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "test_only": true,
+  "input_md5": "8c3bf58647c6c200735b38b72bfe374e",
+  "main_trials_executed": 0,
+  "planning_only_stage2_executed": 1,
+  "formal_simulation_executed": 0,
+  "formal_calibration_executed": 0,
+  "formal_validation_executed": 0,
+  "elapsed_sec": 1.661,
+  "runtime": {
+    "R_version": "4.6.1",
+    "platform": "aarch64-apple-darwin27.0.0",
+    "package_versions": ["1.1.1", "0.4.0", "2.0.0"]
+  }
+}

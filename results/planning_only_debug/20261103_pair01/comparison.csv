@@ -1,0 +1,3 @@
+"method","lock_timing","lock_e","lock_cc","n_locked","ec_eligible","lock_ess","final_e","final_cc","planning_ess","final_ess","ate","se","ci_lower","ci_upper","p_one_sided","phi2","analysis_branch","analysis_status"
+"main_saved_audit","first_checkpoint",70,32,102,TRUE,87.083218963794,140,59,81.9071394631525,94.2222244569605,0.151976629089827,0.065669565196983,0.0439598065952429,0.25999345158441,0.0103266566545213,1,"hybrid","hybrid"
+"planning_only_debug","end_of_recruitment",140,59,105,TRUE,79.5982638844553,140,59,81.9071394631525,96.171028641455,0.141801042546077,0.0533500936539136,0.054047947501236,0.229554137590917,0.00393106119234535,1,"hybrid","hybrid"

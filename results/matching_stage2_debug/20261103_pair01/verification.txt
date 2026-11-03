@@ -1,0 +1,4 @@
+Matching selector checks passed: 14 deterministic checks.
+Frozen inputs, recorded source hashes, loader isolation, audit no-overwrite, empty-pool and unavailable-ESS planning fallback checks passed.
+4 fresh states checked against 27 prior ledgers; zero matches. Two allocation states intentionally reused from main audit.
+Matching saved audit passed 9 verification groups without RNG or simulation.
