@@ -1,7 +1,13 @@
 # Source this file to define the installed-package Aim 2 entry points.
 # Preparing a plan does not generate patients or run any trials.
 
-prepare_aim2 <- function(config, preparation_file = NULL) {
+prepare_aim2 <- function(config, preparation_file = NULL,
+                         mode = c("formal", "local_preview")) {
+  mode <- match.arg(mode)
+  if (mode == "local_preview") {
+    if (!is.null(preparation_file)) stop("Local preview builds its own shortlist.")
+    return(.prepare_aim2_local(config))
+  }
   ns <- asNamespace("tsahec")
   reference <- ns$design_reference_parameters()
   commit <- "386214537f8dac33967dbc7576053ab533f0e262"
@@ -106,6 +112,7 @@ run_aim2 <- function(plan_dir, resume = FALSE) {
       !identical(plan$sources, ns$trial_batch_source_fingerprints(ns$tsah_source_files("production")))) {
     stop("Aim 2 requires the original plan directory, R runtime and installed source.", call. = FALSE)
   }
+  if (identical(plan$mode, "local_preview")) return(.run_aim2_local(plan, resume))
   old_options <- options(tsahec.rng_registry_root = plan$registry)
   on.exit(options(old_options), add = TRUE)
   prior_paths <- ns$.production_prior_rng_paths()
@@ -204,4 +211,134 @@ run_aim2 <- function(plan_dir, resume = FALSE) {
     if (isTRUE(value > 0L)) M <- value
   }
   finish(status, evidence$selected_candidate_id, M)
+}
+
+# Reuse the package's exact beta-binomial and posterior kernels. At a given m,
+# the PoP vector depends on x and future E responses only through their sum.
+# Share it across x and eta, then pass exact PreP values to the normal builder.
+.aim2_local_candidates <- function(cfg) {
+  ns <- asNamespace("tsahec")
+  x <- seq.int(cfg$r_L + 1L, cfg$r_U - 1L)
+  etas <- cfg$eta_grid
+  prior_E <- cfg$experimental_prior
+  prior_C <- cfg$control_prior
+  prep <- array(NA_real_, dim = c(length(x), length(cfg$candidates), length(etas)))
+  for (j in seq_along(cfg$candidates)) {
+    m <- cfg$candidates[j]
+    s <- 0:m
+    p_C <- ns$beta_binomial_mass(m, prior_C[1L], prior_C[2L])
+    pooled <- seq.int(min(x), max(x) + m)
+    conditional <- vapply(pooled, function(k) {
+      pop <- ns$posterior_superiority(prior_E[1L] + k, prior_E[2L] + cfg$n_S + m - k,
+        prior_C[1L] + s, prior_C[2L] + m - s)
+      vapply(etas, function(eta) sum(p_C[pop >= eta]), numeric(1))
+    }, numeric(length(etas)))
+    dim(conditional) <- c(length(etas), length(pooled))
+    for (i in seq_along(x)) {
+      p_E <- ns$beta_binomial_mass(m, prior_E[1L] + x[i], prior_E[2L] + cfg$n_S - x[i])
+      columns <- x[i] + s - min(x) + 1L
+      prep[i, j, ] <- vapply(seq_along(etas), function(h) {
+        min(1, sum(p_E * conditional[h, columns]))
+      }, numeric(1))
+    }
+  }
+  scope <- new.env(parent = ns)
+  scope$predictive_probability <- function(n_S, x, m, control_prior, eta, experimental_prior) {
+    stopifnot(n_S == cfg$n_S, identical(control_prior, prior_C),
+              identical(experimental_prior, prior_E))
+    value <- prep[x - cfg$r_L, match(m, cfg$candidates), match(eta, etas)]
+    stopifnot(is.finite(value))
+    value
+  }
+  scope$build_design_target_map <- ns$build_design_target_map
+  environment(scope$build_design_target_map) <- scope
+  builder <- ns$prepare_calibration_candidates
+  environment(builder) <- scope
+  builder(cfg)
+}
+
+.prepare_aim2_local <- function(config) {
+  ns <- asNamespace("tsahec")
+  output <- ns$.complete_audit_directory(config$run$output_dir)
+  ns$.simulation_count(config$budget$R_validation, "R_validation", 0L, 0L)
+  budget <- ns$.production_budget(list(R = config$budget$R_calibration,
+    B = config$budget$B, B_boot = config$budget$B_boot))
+  ns$.simulation_count(budget$R, "local preview R_calibration", 1L, 200L)
+  seed <- ns$.simulation_count(config$run$calibration_seed, "preview seed", 1L)
+  reference <- ns$design_reference_parameters()
+  cfg <- ns$.calibration_search_config(list(
+    n_S = config$stage1$n_S, r_L = config$stage1$r_L, r_U = config$stage1$r_U,
+    p0 = config$reference$p0, p1 = config$reference$p1, candidates = config$search$M_range,
+    eta_grid = config$search$eta_grid, theta_U_grid = config$search$theta_U_grid,
+    experimental_prior = reference$experimental_prior, control_prior = reference$control_prior,
+    theta_L = reference$theta_L, alpha_star = .05, c0 = .05, c1 = .80,
+    reference_c0 = .10, reference_c1 = .80, max_shortlist = 3L,
+    manuscript_commit = "386214537f8dac33967dbc7576053ab533f0e262", grid_scope = "debug_subgrid"))
+  x_report <- ns$.simulation_count(config$report$x_for_aim1, "x_for_aim1",
+                                   cfg$r_L + 1L, cfg$r_U - 1L)
+  message("Computing the exact shortlist for the local preview...")
+  preparation <- .aim2_local_candidates(cfg)
+  ns$validate_calibration_preparation(preparation)
+  plan <- list(mode = "local_preview", test_only = TRUE, output = output,
+    sources = ns$trial_batch_source_fingerprints(ns$tsah_source_files("production")),
+    runtime = ns$.batch4_environment(), preparation = preparation, budget = budget,
+    seed = seed, x_report = x_report)
+  plan$signature <- ns$.simulation_signature(plan)
+  if (!dir.create(output, recursive = TRUE, showWarnings = FALSE)) {
+    stop("Cannot create the new local Aim 2 preview directory.")
+  }
+  ns$.batch4_rds(plan, file.path(output, "aim2_plan.rds"))
+  shortlist <- preparation$candidate_table[
+    match(preparation$shortlist_ids, preparation$candidate_table$candidate_id), , drop = FALSE]
+  ns$.batch4_csv(shortlist, file.path(output, "reference_shortlist.csv"))
+  overview <- data.frame(parameter_pairs = preparation$threshold_pair_count,
+    shortlisted = nrow(shortlist), preview_trials = nrow(shortlist) * 2L * budget$R,
+    validation_trials = 0L, formal_trials_executed = 0L)
+  ns$.batch4_csv(overview, file.path(output, "plan_summary.csv"))
+  print(overview, row.names = FALSE)
+  message("Local preview plan saved in ", output)
+  invisible(output)
+}
+
+.run_aim2_local <- function(plan, resume) {
+  ns <- asNamespace("tsahec")
+  ids <- plan$preparation$shortlist_ids
+  if (!length(ids)) {
+    message("No candidate advanced under the exact reference screen.")
+    return(invisible(NULL))
+  }
+  cfg <- plan$preparation$config
+  scenarios <- list(H0 = tsahec::prepare_simulation_scenario("H0", p0 = cfg$p0, p1 = cfg$p1),
+                    H1 = tsahec::prepare_simulation_scenario("H1", p0 = cfg$p0, p1 = cfg$p1))
+  dirs <- file.path(plan$output, "preview", ids)
+  if (!resume && any(dir.exists(dirs))) stop("Use resume = TRUE for an existing preview.")
+  result <- lapply(seq_along(ids), function(i) {
+    candidate <- plan$preparation$candidates[[ids[i]]]
+    rule <- candidate$target_rule
+    design <- list(planning_config = rule$config, manuscript_commit = cfg$manuscript_commit,
+      kappa = .50, rho_min = .10, alpha_star = cfg$alpha_star, xi = .50,
+      source_model = "six_main_effects", cc_cap_rule = "M", test_only = TRUE)
+    batch <- tsahec::prepare_trial_batch(rule, design, scenarios, phase = "workflow",
+      profiles = data.frame(profile_id = "aim2_local_preview", R = plan$budget$R,
+        B = plan$budget$B, B_boot = plan$budget$B_boot), master_seed = plan$seed)
+    message("Local preview candidate ", i, "/", length(ids), ": ", ids[i])
+    run <- tsahec::run_trial_batch(batch, dirs[i], resume = resume && dir.exists(dirs[i]),
+      progress = function(records, task) message(task$task_id, " completed"))
+    s <- tsahec::summarize_trial_records(run$records)$groups
+    bounds <- Map(ns$cp_program_bounds, r = s$positive_count,
+                  u = s$decisions_unknown, R = s$R_requested)
+    data.frame(shortlist_rank = i, candidate_id = ids[i], eta = candidate$eta,
+      theta_U = candidate$theta_U, M_at_report_x = rule$mapping$M[match(plan$x_report, rule$mapping$x)],
+      scenario = s$scenario_id, R = s$R_requested, stage2_started = s$R_stage2_entered,
+      early_positive = s$stage1_positive_count, ate_positive = s$stage2_positive_count,
+      unresolved = s$decisions_unknown, pi_plus = s$positive_probability,
+      mc_lower = vapply(bounds, function(b) b$L, numeric(1)),
+      mc_upper = vapply(bounds, function(b) b$U, numeric(1)),
+      mean_new_enrollment = s$expected_total_enrollment,
+      validation_status = "not_performed", test_only = TRUE)
+  })
+  report <- do.call(rbind, result)
+  ns$.batch4_csv(report, file.path(plan$output, "preview_candidate_summary.csv"))
+  print(report, row.names = FALSE, digits = 4)
+  invisible(report)
 }
