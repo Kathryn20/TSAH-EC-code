@@ -128,7 +128,7 @@ target_map$mapping
 
 此调用计算 planning 映射，随后通过完整 hybrid calibration 评价候选规则，并对选中规则进行独立验证。完整 Aim 2 使用新 prior 时，应更新 specification 与 package，重新构建、安装并创建新计划。仓库源码改动在重新构建后进入安装包。 [Planning 接口](../../R/design/design_target_size.R#L64)
 
-扩大阈值网格后，完全相同的映射会去重，最多推进 3 张表，任务数最多为 `3 × 2 × R_calibration`。seed 为文档示例，运行前应与实际既往登记核对。preview 的预算合法范围是 `B>=1`、`B_boot>=2`，正式预算见第 6 节。
+扩大阈值网格后，完全相同的映射会去重，最多推进 3 张表，任务数最多为 `3 × 2 × R_calibration`。seed 为文档示例，运行前应与实际既往登记核对。preview 的预算合法范围是 `B>=1`、`B_boot>=2`，正式预算见第 5 节。
 
 ## 4. 读取试运行结果
 
@@ -165,19 +165,7 @@ if (length(ids)) {
 
 候选使用适用的共享组件流。若实际访问的 `x` 给出相同 `M`，候选汇总可能一致。
 
-## 5. 续跑
-
-重新加载同版本包和 runner，将下面路径换成先前打印的真实 `plan_dir`。
-
-```r
-plan_dir <- "/absolute/path/to/the/existing/aim2_run"
-stopifnot(file.exists(file.path(plan_dir, "aim2_plan.rds")))
-result <- run_aim2(plan_dir, resume = TRUE)
-```
-
-续跑跳过已完成 trial，核对原目录、配置、R 环境和源码，正式模式还核对 RNG 登记。改变参数、预算、seed、包或执行环境时创建新计划，保留原 audit。
-
-## 6. 正式配置与运行
+## 5. 正式配置与运行
 
 正式启动需完成运行环境验收、容量与资源确认，并准备真实既往 RNG 登记。详细资源条件见 [Batch 12 preflight](../BATCH12_PREFLIGHT.md)。`prior_rng/` 内应有适用既往任务的 `rng_schedule.csv`，保留原相对目录，CSV 含有效的 `rng_state` 列。
 
@@ -228,7 +216,7 @@ formal_result <- run_aim2(formal_plan_dir)
 
 最多 3 张映射共请求 12,000 条 calibration trial，有 winner 后再请求 10,000 条 validation trial。现有 runner 串行执行，每个 batch 由一个进程写 checkpoint。
 
-## 7. 正式输出与 Aim 1 交接
+## 6. 正式输出与 Aim 1 交接
 
 | 路径 | 内容 |
 |---|---|
@@ -259,15 +247,15 @@ Validation 分类为 `passing`、`failing`、`inconclusive` 或 `incomplete_exec
 
 Table 8 的 RCT reference 入组为停止路径的 `n_S`，或进入 Stage 2 后的 `n_S+2M`。逐条减去实际 `n_S+n_E+n_CC` 后按情景平均，得到 `mean_reduction_vs_rct`。未完成入组保留缺失。`positive_lower/upper` 表示未知决策的概率范围，CP 置信端点位于 classification 的 `CP_bounds`。
 
-## 8. 常见错误
+## 7. 常见错误
 
 | 错误 | 处理 |
 |---|---|
 | 找不到文件 | 重新运行 `file.choose()` 并选择对应文件 |
 | 缺依赖 | 安装依赖，保存首条 ERROR 及前后日志 |
 | `unused argument (mode=...)` | 将 `mode` 传给 `prepare_aim2()`，并核对 runner 版本 |
-| formal 拒绝网格或预算 | 按第 6 节填写冻结参数，探索性改动使用新 preview 计划 |
-| integrity 或 resume 核对失败 | 核对原路径、配置、包、R 和源码，保留原 checkpoint |
+| formal 拒绝网格或预算 | 按第 5 节填写冻结参数，探索性改动使用新 preview 计划 |
+| integrity 核对失败 | 核对原路径、配置、包、R 和源码，保留原 checkpoint |
 | preview 没有 trial 输出 | 查看 `plan_summary.csv`，可能没有候选通过初筛 |
 
 定位问题时保留执行行、第一条完整错误、`R.version.string`、`.libPaths()` 和输出目录。源码位置见 [函数索引](../code_review/CURRENT_FUNCTION_INDEX_ZH.md)，随机流与 audit 机制见 [运行机制](CURRENT_RUN_MECHANISM_ZH.md)。

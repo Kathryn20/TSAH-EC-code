@@ -122,7 +122,7 @@ target_map$mapping
 
 This call computes the planning mapping. Assess its operating characteristics through full hybrid calibration followed by independent validation of the selected rule. To use revised priors in the complete Aim 2 workflow, update the specification and package, rebuild and reinstall it, and prepare a new plan. Repository edits take effect in the installed package after rebuilding. [Planning interface](../../R/design/design_target_size.R#L64)
 
-With a larger threshold grid, identical mappings are deduplicated and at most 3 mappings advance. The maximum task count is `3 × 2 × R_calibration`. The seed is illustrative and should be checked against actual prior RNG records before use. Preview mode accepts `B>=1` and `B_boot>=2`. Formal budgets are specified in Section 6.
+With a larger threshold grid, identical mappings are deduplicated and at most 3 mappings advance. The maximum task count is `3 × 2 × R_calibration`. The seed is illustrative and should be checked against actual prior RNG records before use. Preview mode accepts `B>=1` and `B_boot>=2`. Formal budgets are specified in Section 5.
 
 ## 4. Read preview results
 
@@ -159,19 +159,7 @@ Each trial uses its generated `x` to query the same complete mapping. A Stage 1 
 
 Candidates share applicable component streams. Their summaries may coincide when the generated `x` values lead to the same `M`.
 
-## 5. Resume a run
-
-Load the same package version and runner, then replace the path below with the previously printed `plan_dir`.
-
-```r
-plan_dir <- "/absolute/path/to/the/existing/aim2_run"
-stopifnot(file.exists(file.path(plan_dir, "aim2_plan.rds")))
-result <- run_aim2(plan_dir, resume = TRUE)
-```
-
-Resume skips completed trials and verifies the original directory, configuration, R environment, and source code. Formal mode also verifies the RNG registry. Create a new plan when changing parameters, budgets, seeds, the package, or the execution environment, and retain the original audit.
-
-## 6. Configure and execute a formal run
+## 5. Configure and execute a formal run
 
 Before launch, verify the execution environment, capacity, and resources, and prepare the actual prior RNG registry. Resource requirements are documented in the [Batch 12 preflight](../BATCH12_PREFLIGHT.md). Place applicable prior tasks' `rng_schedule.csv` files under `prior_rng/`, preserving their relative directories. Each CSV must contain a valid `rng_state` column.
 
@@ -222,7 +210,7 @@ Admissible candidates are ranked by the lowest H1 mean new enrollment, then the 
 
 Up to 3 mappings request 12,000 calibration trials in total. A selected winner leads to 10,000 validation trials. The current runner executes serially, with one process writing each batch checkpoint.
 
-## 7. Formal outputs and the Aim 1 handoff
+## 6. Formal outputs and the Aim 1 handoff
 
 | Path | Contents |
 |---|---|
@@ -253,15 +241,15 @@ Validation is classified as `passing`, `failing`, `inconclusive`, or `incomplete
 
 For Table 8, RCT reference enrollment is `n_S` on stopping paths and `n_S+2M` after Stage 2 entry. Subtract actual `n_S+n_E+n_CC` for each trial, then average within scenario to obtain `mean_reduction_vs_rct`. Incomplete enrollment remains missing. `positive_lower/upper` describe the probability range arising from unknown decisions. CP confidence endpoints are stored in the classification's `CP_bounds`.
 
-## 8. Troubleshooting
+## 7. Troubleshooting
 
 | Error or symptom | Action |
 |---|---|
 | File not found | Run `file.choose()` again and select the intended file |
 | Missing dependency | Install the dependency and retain the first ERROR with surrounding log lines |
 | `unused argument (mode=...)` | Pass `mode` to `prepare_aim2()` and check the runner version |
-| Formal mode rejects the grid or budget | Use the frozen values in Section 6. Use a new preview plan for exploratory changes |
-| Integrity or resume checks fail | Verify the original path, configuration, package, R environment, and source code. Retain the original checkpoint |
+| Formal mode rejects the grid or budget | Use the frozen values in Section 5. Use a new preview plan for exploratory changes |
+| Integrity checks fail | Verify the original path, configuration, package, R environment, and source code. Retain the original checkpoint |
 | Preview produces no trial output | Check `plan_summary.csv`. No candidate may have passed reference screening |
 
 For troubleshooting, retain the executed line, first complete error, `R.version.string`, `.libPaths()`, and output directory. Find source files in the [function index](../code_review/CURRENT_FUNCTION_INDEX_ZH.md) and RNG/audit details in the [execution guide](CURRENT_RUN_MECHANISM_ZH.md).
