@@ -1,0 +1,14 @@
+"check","passed"
+"unchanged_installed_planner_has_no_capture_argument",TRUE
+"exact_result_field_names",TRUE
+"full_planning_values_zero_tolerance",TRUE
+"all_100_prediction_draw_records_exact",TRUE
+"all_draw_EC_ID_lists_exact",TRUE
+"planning_ESS_exact",TRUE
+"recruitment_credit_exact",TRUE
+"initial_CC_exact",TRUE
+"support_radius_exact",TRUE
+"source_coefficients_exact",TRUE
+"source_standardization_exact",TRUE
+"input_unchanged",TRUE
+"caller_RNG_unchanged",TRUE

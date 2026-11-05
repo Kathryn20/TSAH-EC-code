@@ -1,0 +1,49 @@
+{
+  "scope": "Completed executions from this task; no new R run to produce this summary.",
+  "interpreter": "/opt/homebrew/bin/Rscript",
+  "test_aim1_methods": {
+    "command": "/opt/homebrew/bin/Rscript --vanilla tests/test_aim1_methods.R",
+    "exit_status": 0,
+    "result": "PASS: Aim 1 comparator contracts, shared-bank capture/default regression and expected failures",
+    "actual_patient_prediction_bootstrap_executions": 0
+  },
+  "test_aim1_interfaces": {
+    "command": "/opt/homebrew/bin/Rscript --vanilla tests/test_aim1_interfaces.R",
+    "exit_status": 0,
+    "checks_passed": 50,
+    "mock_packets": 1,
+    "mock_analyzer_faults": 1,
+    "actual_patient_prediction_bootstrap_executions": 0
+  },
+  "saved_artifact_checks": {
+    "independent_design_checks.csv": {
+      "passed": 57,
+      "failed": 0
+    },
+    "independent_record_checks.csv": {
+      "passed": 570,
+      "failed": 0
+    },
+    "independent_planning_regression.csv": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "python_final_manifest_check": {
+    "original_execution_artifacts": 40,
+    "all_md5_match": true
+  },
+  "new_independent_baseline_packets": 1,
+  "method_stage2_executions": 4,
+  "main_shared_prediction_draws": 100,
+  "backward_regression_prediction_replay_draws": 100,
+  "main_valid_bootstrap_draws": {
+    "hybrid": 300,
+    "CC_only": 100
+  },
+  "formal_simulation_executions": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "package_rebuilt": false,
+  "github_synced_this_task": false
+}

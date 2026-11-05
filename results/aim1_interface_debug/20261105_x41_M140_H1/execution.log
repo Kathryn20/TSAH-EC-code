@@ -1,0 +1,18 @@
+Output root: /Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/aim1_interface_debug/20261105_x41_M140_H1 
+        method planning_ess n_cc_plan n_e_final n_cc_final n_locked_ec   ess_op
+       support    102.68971        38       140         45         121 95.88110
+      matching     60.71486        80       140         91          60 49.74959
+ planning_only    102.68971        38       140         38         121       NA
+      rct_only           NA       140       140        140           0       NA
+ ess_lock final_ec_ess       ate         se    ci_lower  ci_upper phi2
+ 95.88110    111.65693 0.1385936 0.05100564 0.054696790 0.2224904    1
+ 49.74959     48.66919 0.2270361 0.05265508 0.140426188 0.3136460    1
+ 99.08434    113.99975 0.1436275 0.05782581 0.048512529 0.2387425    1
+       NA           NA 0.1000000 0.05966973 0.001852021 0.1981480    1
+ analysis_status
+          hybrid
+          hybrid
+          hybrid
+         cc_only
+PASS: one shared H1 packet / four method executions; formal simulation=0.
+Audit directory: /Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/aim1_interface_debug/20261105_x41_M140_H1/stable_moderate__H1__00001 

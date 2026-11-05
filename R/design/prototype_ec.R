@@ -93,7 +93,11 @@ prototype_summarize_ess <- function(draws, config) {
 # Input: Stage 1 and historical baselines, fixed M/config, predictive RNG stream.
 # Output: all predictive records, planning ESS/credit, and initial CC target.
 plan_ec_information <- function(stage1, historical, config, stream,
-                                audit = NULL, faults = list()) {
+                                audit = NULL, faults = list(),
+                                capture_bank = FALSE) {
+  if (!is.logical(capture_bank) || length(capture_bank) != 1L || is.na(capture_bank)) {
+    stop("capture_bank must be one nonmissing logical value.", call. = FALSE)
+  }
   stage1 <- prototype_baseline_view(stage1, config)
   historical <- prototype_baseline_view(historical, config)
   if (any(stage1$id %in% historical$id)) {
@@ -103,6 +107,9 @@ plan_ec_information <- function(stage1, historical, config, stream,
     stop("Stage 1 baseline count differs from n_S.", call. = FALSE)
   }
   fit <- NULL
+  z_trial <- z_history <- numeric()
+  radius <- NA_real_
+  predictive_scores <- if (capture_bank) rep(list(numeric()), config$B) else NULL
   draws <- data.frame(draw_id = seq_len(config$B),
                       n_ec_unique = rep(NA_integer_, config$B),
                       ess = rep(NA_real_, config$B),
@@ -116,14 +123,26 @@ plan_ec_information <- function(stage1, historical, config, stream,
                       reason = rep(NA_character_, config$B),
                       stringsAsFactors = FALSE)
   draw_ids <- rep(list(character()), config$B)
+  # Opt-in capture observes the original random draws without consuming RNG.
+  # The historical default result is returned unchanged when capture is FALSE.
+  captured_result <- function(result) {
+    if (capture_bank) result$planning_bank <- list(
+      capture_version = "aim1_shared_normal_bank_v1", fit = fit,
+      score_radius = radius, predictive_scores = predictive_scores,
+      z_stage1 = z_trial, z_historical = z_history,
+      stage1_baselines = stage1, historical_baselines = historical,
+      draws = result$draws, status = result$status, reason = result$reason,
+      requested_B = config$B, reference_size = config$M)
+    result
+  }
   if (!nrow(historical)) {
     audit_event(audit, "planning", "empty_history",
                 list(planning_ess = 0, ec_credit = 0,
                      n_cc_plan = config$M, predictive_draws_generated = 0L))
-    return(list(planning_ess = 0, ec_credit = 0, n_cc_plan = config$M,
+    return(captured_result(list(planning_ess = 0, ec_credit = 0, n_cc_plan = config$M,
                 status = "empty_history", reason = "no_historical_candidates",
                 fit = NULL, draws = draws[FALSE, , drop = FALSE],
-                draw_ids = list(), reference_size = config$M))
+                draw_ids = list(), reference_size = config$M)))
   }
   tryCatch({
     fit <- fit_prototype_source(stage1, historical, config, "planning",
@@ -152,6 +171,7 @@ plan_ec_information <- function(stage1, historical, config, stream,
             stats::rchisq(1L, df = length(z_trial) - 1L)
           mu <- stats::rnorm(1L, mean(z_trial), sqrt(sigma2 / length(z_trial)))
           reference <- stats::rnorm(config$M, mu, sqrt(sigma2))
+          if (capture_bank) predictive_scores[[b]] <- reference
           if (!is.finite(sigma2) || sigma2 <= 0 || !is.finite(mu) ||
               any(!is.finite(reference))) {
             stop_prototype_numerical("planning", "unavailable_predictive_scores")
@@ -202,20 +222,20 @@ plan_ec_information <- function(stage1, historical, config, stream,
                 list(planning_ess = ess, ec_credit = ess, n_cc_plan = n_cc,
                      predictive_draws_requested = config$B,
                      predictive_draws_generated = sum(draws$state != "not_generated")))
-    list(planning_ess = ess, ec_credit = ess, n_cc_plan = n_cc,
+    captured_result(list(planning_ess = ess, ec_credit = ess, n_cc_plan = n_cc,
          status = "available", reason = NULL, fit = fit, draws = draws,
          draw_ids = draw_ids, reference_size = config$M,
-         score_radius = radius)
+         score_radius = radius))
   }, tsah_numerical_failure = function(e) {
     audit_event(audit, "planning", "numerical_fallback",
                 list(reason = conditionMessage(e), planning_ess = NA_real_,
                      ec_credit = 0, n_cc_plan = config$M,
                      predictive_draws_requested = config$B,
                      predictive_draws_generated = sum(draws$state != "not_generated")))
-    list(planning_ess = NA_real_, ec_credit = 0, n_cc_plan = config$M,
+    captured_result(list(planning_ess = NA_real_, ec_credit = 0, n_cc_plan = config$M,
          status = "numerical_fallback", reason = conditionMessage(e),
          fit = fit, draws = draws, draw_ids = draw_ids,
-         reference_size = config$M)
+         reference_size = config$M))
   })
 }
 
