@@ -1,7 +1,5 @@
 # tsahec User Manual · Simulation Aim 2
 
-This manual applies to `tsahec 0.1.0` and manuscript commit `386214537f8dac33967dbc7576053ab533f0e262`. Updated on November 5, 2026. A formal winning rule has yet to be selected.
-
 The Aim 2 workflow is PreP-based `M(x)` construction → reference screening → full hybrid-trial calibration → rule selection and freezing → independent validation → Table 8. Use `local_preview` for a small workflow run. In `formal` mode, the runner automatically proceeds to independent validation after selecting a winner.
 
 ## 1. Prepare the files
