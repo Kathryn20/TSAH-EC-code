@@ -8,71 +8,35 @@ Aim 2 的完整流程为 PreP 生成 `M(x)` → reference 初筛 → 完整 hybr
 
 | 文件 | 来源 |
 |---|---|
-| `tsahec_0.1.0.tar.gz` | 维护者提供的源码安装包，可直接安装 |
+| `tsahec_0.1.0.tar.gz` | 维护者提供的 R 安装包 |
 | `run_simulation_aim2.R` | [下载固定版本](https://github.com/Kathryn20/TSAH-EC-code/blob/cd7c62eca4931efc0b1b5eb371898f471ade7c0a/scripts/package/run_simulation_aim2.R)，在 GitHub 文件页下载原始文件 |
 
-安装包的 SHA-256 为 `366e3f8179b4a3ad414222232913662219dbef22b56fc11adad342f5681e3d95`，runner 为 `3eb77844add0e64ea0a96560044085dfd1907d640d8cd626ef1af283d4d6704f`。runner 链接固定到已有工作分支的 commit。
-
-将两个文件放进 `~/tsahec_server_smoke/input/`。本文使用以下目录，`~` 表示当前机器的 home。
-
-```text
-tsahec_server_smoke/
-├── input/        # 安装包和 runner
-├── R-library/    # 当前 R 环境安装的包
-├── runs/         # 每次运行的独立目录
-└── prior_rng/    # 正式运行需要的实际既往 RNG 登记
-```
+下载并保存这两个文件。安装包可直接使用 `.tar.gz` 格式。
 
 ## 2. 安装并加载
 
-从新的 RStudio 会话开始，在 Console 执行。安装和后续运行使用同一 R 版本。更换 R 环境时，为该环境重新安装包和依赖。
+在 RStudio Console 安装依赖和本地安装包。弹出文件窗口时，选择 `tsahec_0.1.0.tar.gz`。
 
 ```r
-work <- path.expand("~/tsahec_server_smoke")
-lib <- file.path(work, "R-library")
-pkg <- file.path(work, "input", "tsahec_0.1.0.tar.gz")
-stopifnot(file.exists(pkg))
-dir.create(lib, recursive = TRUE, showWarnings = FALSE)
-.libPaths(c(lib, .libPaths()))
-
-deps <- c("brglm2", "detectseparation", "jsonlite")
-missing <- deps[!vapply(deps, requireNamespace, logical(1), quietly = TRUE)]
-if (length(missing)) {
-  install.packages(missing, lib = lib, repos = "https://cloud.r-project.org")
-}
-stopifnot(all(vapply(deps, requireNamespace, logical(1), quietly = TRUE)))
-install.packages(pkg, lib = lib, repos = NULL, type = "source")
-library(tsahec, lib.loc = lib)
-
-stopifnot(as.character(packageVersion("tsahec", lib.loc = lib)) == "0.1.0")
-stopifnot(tsahec::stage1_gate(41L, 68L, r_L = 28L, r_U = 45L)$decision == "continue")
-cat("PASS — tsahec 已加载\n", R.version.string, "\n")
-cat("安装路径 ", find.package("tsahec", lib.loc = lib), "\n")
-print(vapply(c("tsahec", deps), function(p) {
-  as.character(packageVersion(p))
-}, character(1)))
+install.packages(c("brglm2", "detectseparation", "jsonlite"))
+install.packages(file.choose(), repos = NULL, type = "source")
+library(tsahec)
 ```
 
-安装日志应出现 `* DONE (tsahec)`，最后输出 `PASS`。以后打开新的 R 会话，执行下面这段即可加载包和 runner。
+再加载 Aim 2 入口，选择 `run_simulation_aim2.R`。
 
 ```r
-work <- path.expand("~/tsahec_server_smoke")
-lib <- file.path(work, "R-library")
-.libPaths(c(lib, .libPaths()))
-library(tsahec, lib.loc = lib)
-runner_file <- file.path(work, "input", "run_simulation_aim2.R")
-stopifnot(file.exists(runner_file))
-source(runner_file)
-stopifnot("mode" %in% names(formals(prepare_aim2)))
+source(file.choose())
 ```
 
-`prepare_aim2()` 和 `run_aim2()` 由 runner 定义，其余执行引擎由包提供。
+以后打开新会话，执行 `library(tsahec)` 并重新加载 runner 即可。
 
 ## 3. 配置并试运行
 
 加载后，输入下面的例子。它生成一张候选 `M(x)` 表，H0/H1 各运行 5 条完整 trial，`B=B_boot=1000`。
 
 ```r
+work <- path.expand("~/tsahec_server_smoke")
 dir.create(file.path(work, "runs"), recursive = TRUE, showWarnings = FALSE)
 aim2 <- list(
   stage1 = list(n_S = 68L, r_L = 28L, r_U = 45L),
@@ -177,6 +141,7 @@ result <- run_aim2(plan_dir, resume = TRUE)
 正式入口固定 60 对阈值、每候选每情景 calibration `R=2000`、每情景 validation `R=5000`、`B=B_boot=1000`。先加载第 2 节代码并创建 `runs/`，再准备计划。两个 seed 均为待核对、登记的示例。
 
 ```r
+work <- path.expand("~/tsahec_server_smoke")
 dir.create(file.path(work, "runs"), recursive = TRUE, showWarnings = FALSE)
 registry <- file.path(work, "prior_rng")
 schedules <- list.files(registry, pattern = "^rng_schedule\\.csv$",
@@ -255,10 +220,9 @@ Table 8 的 RCT reference 入组为停止路径的 `n_S`，或进入 Stage 2 后
 
 | 错误 | 处理 |
 |---|---|
-| `file.exists(pkg) is not TRUE` | 用 `list.files(file.path(work,"input"))` 核对文件名和当前机器路径 |
+| 找不到文件 | 重新运行 `file.choose()` 并选择对应文件 |
 | 缺依赖 | 安装依赖，保存首条 ERROR 及前后日志 |
 | `unused argument (mode=...)` | 将 `mode` 传给 `prepare_aim2()`，并核对 runner 版本 |
-| `sys.source()` 的参数变成 function | 把 `runner_file` 重新设为文件路径字符串 |
 | formal 拒绝网格或预算 | 按第 6 节填写冻结参数，探索性改动使用新 preview 计划 |
 | integrity 或 resume 核对失败 | 核对原路径、配置、包、R 和源码，保留原 checkpoint |
 | preview 没有 trial 输出 | 查看 `plan_summary.csv`，可能没有候选通过初筛 |
