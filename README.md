@@ -6,12 +6,12 @@ Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (T
 
 The [Simulation Aim 2 user manual](docs/code_usage/AIM2_PACKAGE_USER_MANUAL_ZH.md)
 covers the supplied `tsahec 0.1.0` source package, its companion runner,
-RStudio installation, parameter entry, small previews, server acceptance,
+RStudio installation, parameter entry, small previews,
 checkpoint/resume, formal calibration and independent validation, Table 8,
 and the handoff of a validated target to Aim 1. It includes verified file
 hashes and pinned links to the companion scripts on their existing work branch.
-Server installation and acceptance remain pending. The formal workflow requires
-the frozen search, prior RNG records and resource checks described in the manual.
+The formal workflow requires the frozen search, prior RNG records and resource
+checks described in the manual.
 
 ## Start with the code layout
 

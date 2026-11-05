@@ -2,7 +2,7 @@
 
 更新日期为 2026-11-05。本文对应 `tsahec 0.1.0`、本地已核对的源码安装包和下文固定版本的 Aim 2 runner。包内正式执行规则对应稿件 commit `386214537f8dac33967dbc7576053ab533f0e262`。稿件或包更新后，应重新核对参数和接口。
 
-本手册给出安装、参数输入、试运行、正式流程、续跑和结果读取的方法。本次文档更新进行了接口与语法检查。服务器安装和验收仍待执行，当前没有正式选中的规则。
+本手册给出安装、参数输入、试运行、正式流程、续跑和结果读取的方法。本次文档更新进行了接口与语法检查，当前没有正式选中的规则。
 
 ## 1. 运行后会得到什么
 
@@ -25,19 +25,17 @@ Aim 2 从每条试验的 Stage 1 基线和结局开始，执行 gate，按完整
 
 | 你现在要做的事 | 入口 | 主要产物 |
 |---|---|---|
-| 验证服务器安装和续跑 | 第 4 节的服务器 smoke 脚本 | 10 条 trial、audit、runtime 和续跑核验 |
-| 自己给参数，少跑几条完整 trial | 第 5 节的 `local_preview` | 候选表、逐条记录、H0/H1 试运行汇总 |
-| 按冻结稿件完成规则选择和验证 | 第 8 节的 `formal` | 校准证据、实际 winner、独立验证和 Table 8 |
+| 自己给参数，少跑几条完整 trial | 第 4 节的 `local_preview` | 候选表、逐条记录、H0/H1 试运行汇总 |
+| 按冻结稿件完成规则选择和验证 | 第 7 节的 `formal` | 校准证据、实际 winner、独立验证和 Table 8 |
 
 ## 2. 需要取得的文件
 
-配套使用以下三个文件。`run_simulation_aim2.R` 是独立 runner，安装包之外还需要取得这份文件。仓库根目录用于维护源码，直接安装现成的 `.tar.gz` 最便于复现本文步骤。
+配套使用以下两个文件。`run_simulation_aim2.R` 是独立 runner，安装包之外还需要取得这份文件。仓库根目录用于维护源码，直接安装现成的 `.tar.gz` 最便于复现本文步骤。
 
 | 文件 | 用途 | 取得位置 |
 |---|---|---|
 | `tsahec_0.1.0.tar.gz` | 安装真实的 R package | 由维护者提供的源码安装包，核对下表 SHA-256 |
 | `run_simulation_aim2.R` | 定义用户层的 `prepare_aim2()` 和 `run_aim2()` | [固定版本文件](https://github.com/Kathryn20/TSAH-EC-code/blob/cd7c62eca4931efc0b1b5eb371898f471ade7c0a/scripts/package/run_simulation_aim2.R) |
-| `run_section42_server_smoke.R` | 服务器串行安装验收和跨进程续跑 | [固定版本文件](https://github.com/Kathryn20/TSAH-EC-code/blob/cd7c62eca4931efc0b1b5eb371898f471ade7c0a/scripts/package/run_section42_server_smoke.R) |
 
 以上脚本目前位于已有工作分支 `codex/section42-three-grid-prescreen-20261104`。链接固定到已核对的 commit，登录有权限访问该 private 仓库的账号后，打开文件并使用 GitHub 的原始文件下载功能。`main` 上本手册的发布与脚本分支的合并是分别维护的事项。
 
@@ -45,13 +43,12 @@ Aim 2 从每条试验的 Stage 1 基线和结局开始，执行 gate，按完整
 |---|---|
 | `tsahec_0.1.0.tar.gz` | `366e3f8179b4a3ad414222232913662219dbef22b56fc11adad342f5681e3d95` |
 | `run_simulation_aim2.R` | `3eb77844add0e64ea0a96560044085dfd1907d640d8cd626ef1af283d4d6704f` |
-| `run_section42_server_smoke.R` | `f1bdcabc84d7326868ebe108475b3a03997b02d823156c70d4eed59b08e6660f` |
 
-在一台机器上建好以下目录。本文统一使用 `~/tsahec_server_smoke` 作为示例项目目录。FSU 用户 yk20y 对应 `/gpfs/home/yk20y/tsahec_server_smoke`。Mac 用户的 `~` 会展开为本机 home。
+在一台机器上建好以下目录。本文统一使用 `~/tsahec_server_smoke` 作为示例项目目录，`~` 会展开为当前机器的 home。
 
 ```text
 tsahec_server_smoke/
-├── input/                     # 上传或下载的安装包和两份 runner
+├── input/                     # 上传或下载的安装包和 Aim 2 runner
 ├── R-library/                 # 本机、本 R 环境安装的包
 ├── runs/                      # 每次运行自动创建新子目录
 └── prior_rng/                 # 正式运行前整理的实际既往 RNG 登记
@@ -61,9 +58,9 @@ tsahec_server_smoke/
 
 ## 3. 在 RStudio Console 安装并检查
 
-先把三个输入文件放到 `input/`。从新的 R 会话开始，在 RStudio Console 粘贴下面的 R 代码。安装阶段会访问 CRAN 下载缺失依赖。
+先把两个输入文件放到 `input/`。从新的 R 会话开始，在 RStudio Console 粘贴下面的 R 代码。安装阶段会访问 CRAN 下载缺失依赖。
 
-FSU 的 RStudio 安装与第 4 节终端验收使用同一个 R 版本。本文的终端例子加载 R/4.4.0，因此 RStudio 会话也选择 R 4.4.0。若选择其他版本，在该版本对应的环境重新安装并验收，给不同 R 环境分配各自的 library。
+安装和后续运行使用同一个 R 版本。若选择其他版本，在该版本对应的环境重新安装并验收，给不同 R 环境分配各自的 library。
 
 ```r
 work <- path.expand("~/tsahec_server_smoke")
@@ -115,51 +112,7 @@ stopifnot("mode" %in% names(formals(prepare_aim2)))
 
 `source()` 只在这里加载函数定义。`prepare_aim2()` 和 `run_aim2()` 来自 runner 文件，调用时使用普通函数名。DGP、design engine、批处理和报告函数由已安装的 `tsahec` 提供。
 
-## 4. FSU Open OnDemand 的首次服务器验收
-
-在 Open OnDemand 的 Files 页面上传文件，在 RStudio Server 计算会话中安装。若从 HPC Shell Access 开始，先申请计算节点，再加载 R。FSU 的模块和队列可用性以当时系统为准。下列例子使用官方文档列出的 R/4.4.0 和 `webproxy`，后者提供计算节点安装依赖时的网络访问。 [FSU R 文档](https://docs.rcc.fsu.edu/software/R/) · [FSU 交互作业文档](https://docs.rcc.fsu.edu/hpc/submitting-jobs-tutorial/)
-
-下面是终端命令，分别在分配前、分配后执行。
-
-```bash
-srun --pty --ntasks=1 --cpus-per-task=1 --mem=3G --time=01:00:00 /bin/bash -l
-```
-
-```bash
-module load R/4.4.0 webproxy
-hostname
-Rscript --version
-```
-
-已有安装后，在该计算节点终端执行下段。先核对脚本哈希，再在两个独立 R 进程中执行 `start` 和 `resume`。`start` 在第 3 条持久化 checkpoint 后按计划结束，`resume` 继续同一批次。
-
-```bash
-(
-  set -e
-  set -o pipefail
-  WORK="$HOME/tsahec_server_smoke"
-  export R_LIBS_USER="$WORK/R-library"
-  cd "$WORK/input"
-  sha256sum -c <<'SHA256'
-f1bdcabc84d7326868ebe108475b3a03997b02d823156c70d4eed59b08e6660f  run_section42_server_smoke.R
-SHA256
-  mkdir -p "$WORK/runs"
-  RUN="$(mktemp -d "$WORK/runs/server_smoke_XXXXXX")"
-  printf 'Audit directory: %s\n' "$RUN"
-  /usr/bin/time -v Rscript --vanilla run_section42_server_smoke.R start "$RUN" 2>&1 |
-    tee "$RUN/start.log"
-  /usr/bin/time -v Rscript --vanilla run_section42_server_smoke.R resume "$RUN" 2>&1 |
-    tee "$RUN/resume.log"
-  cat "$RUN/workflow_summary.csv"
-  cat "$RUN/runtime_summary.csv"
-  cat "$RUN/resume_verification.csv"
-  du -sh "$RUN"
-)
-```
-
-此脚本固定 H0/H1 各 `R=5`、`B=B_boot=1000`，使用一张完整候选映射。检查 `completed_trials=10`、`skipped_previously_completed=3`，以及前 3 条 RDS 的 MD5 和 attempt 次数在续跑前后相同。`/usr/bin/time -v` 在 Linux 上把峰值 RSS 记为 kbytes。`formal_calibration_trials` 和 `formal_validation_trials` 都为 0。这些输出用于服务器实现与成本验收。
-
-## 5. 用户自己输入参数的小样本 Aim 2
+## 4. 用户自己输入参数的小样本 Aim 2
 
 先执行第 3 节的加载代码。下面的例子输入一对阈值，在 `140:200` 生成完整候选映射，H0/H1 各跑 5 条。可以先单独运行到 `prepare_aim2()`，查看任务数后再调用 `run_aim2()`。
 
@@ -194,7 +147,7 @@ print(read.csv(file.path(plan_dir, "reference_shortlist.csv")))
 cat("请记录本次目录 ", plan_dir, "\n")
 ```
 
-上面的 seed 是文档示例。每次新研究任务应事先登记实际使用的 seed，并核对自己的既往运行。此 preview 入口沿用 test-only 批处理，正式入口的既往 RNG 登记检查见第 8 节。
+上面的 seed 是文档示例。每次新研究任务应事先登记实际使用的 seed，并核对自己的既往运行。此 preview 入口沿用 test-only 批处理，正式入口的既往 RNG 登记检查见第 7 节。
 
 `prepare_aim2()` 进行精确 PreP、去重和 reference 初筛，保存配置和计划。它会消耗计算时间，但尚未生成患者。新输出目录由函数创建，因此这里用 `tempfile()` 取得一个尚不存在的路径。
 
@@ -224,7 +177,7 @@ preview <- run_aim2(plan_dir)
 
 当前 preview 沿用的主方法为 working Source PS + Normal prediction。规划 priors 为实验组 `Beta(1,1)`、对照组 `Beta(9,11)`，`theta_L=.10`，Stage 2 单侧 `alpha_star=.05`，`kappa=.50`、`rho_min=.10`、`xi=.50`。这些值由当前版本实现提供。接口检查允许 preview 的 `B>=1`、`B_boot>=2`，预算是否达到研究精度要求需要另行评价。
 
-## 6. 怎样读取并理解 preview 结果
+## 5. 怎样读取并理解 preview 结果
 
 ```r
 summary_file <- file.path(plan_dir, "preview_candidate_summary.csv")
@@ -276,7 +229,7 @@ if (length(ids)) {
 
 preview 候选共用适用的组件随机流。若它们在实际生成的 `x` 处给出同样的 `M`，观察到相同汇总是可能的。配对比较应核对实际任务和流记录。
 
-## 7. 中断以后怎样续跑
+## 6. 中断以后怎样续跑
 
 先记录 `plan_dir` 的完整路径。重新打开同版本 R、同一安装环境和同一 runner 后，执行第 3 节的加载代码，再把路径换成终端先前打印的真实路径。
 
@@ -290,7 +243,7 @@ result <- run_aim2(plan_dir, resume = TRUE)
 
 改变 grid、R/B/B_boot、seed、包或路径后，应建立新任务目录。Mac 上的 sealed plan 或 checkpoint 传到 Linux 后，原 runtime 和来源核对可能失败。在执行主机重新准备计划并登记随机流，保留原 audit 作为参照。
 
-## 8. 正式 Aim 2 的条件和调用
+## 7. 正式 Aim 2 的条件和调用
 
 正式启动前要完成服务器验收、正式容量测量和运行资源确认，并整理实际既往随机流登记。`prepare_aim2()` 保存计划，仍需完成这些运行前置工作。现有资源缺项见 [Batch 12 preflight](../BATCH12_PREFLIGHT.md)。
 
@@ -360,7 +313,7 @@ formal_result <- run_aim2(formal_plan_dir)
 
 当前两个 controller 和 `run_trial_batch()` 按串行执行。服务器有多核仍需专门核验调度、随机流和写盘。每个 batch 的 checkpoint 由一个执行进程管理。并行候选或分片接口需要完成专门实现和串并行一致性检查后使用。
 
-## 9. 正式结果在哪里，以及如何交给 Aim 1
+## 8. 正式结果在哪里，以及如何交给 Aim 1
 
 | 路径 | 产生时点和含义 |
 |---|---|
@@ -399,12 +352,12 @@ RCT reference 的逐条新入组为 Stage 1 停止或 `M=0` 时的 `n_S`，进�
 
 Aim 1 的固定输入比较使用 `M_for_aim1` 对应的 `M_psi_star(41)`，各方法共享该目标值，后续的 CC 招募与 EC 使用按各自规则计算。现在用于调试的 `M=140` 可以检验 Aim 1 流程，正式数值结果需要实际校准和独立验证的交接。
 
-## 10. 常见问题和定位
+## 9. 常见问题和定位
 
 | 现象 | 核对与处理 |
 |---|---|
 | `file.exists(pkg) is not TRUE` | 在当前机器确认安装包真实路径。Open OnDemand Files 上传位置、RStudio `path.expand("~")` 和 `list.files(input)` 应一致 |
-| 缺 `brglm2` 或 `detectseparation` | 在当前 R 的 library 中安装依赖，保留首条安装 ERROR 和上下文。FSU 计算节点安装时核对 webproxy |
+| 缺 `brglm2` 或 `detectseparation` | 在当前 R 的 library 中安装依赖，保留首条安装 ERROR 和上下文，并核对安装时的网络连接 |
 | `unused argument (mode=...)` | `mode` 传给 `prepare_aim2()`。检查加载的 runner 是否有 `mode` 形参 |
 | `sys.source()` 报参数像一段 function | 路径变量被覆盖。重新把 `runner_file` 赋值为字符串路径，再加载 |
 | formal 要求 frozen `eta_grid` | 核对正式 60 对阈值，改变网格的探索用 `local_preview` 和新的输出目录 |
@@ -415,7 +368,7 @@ Aim 1 的固定输入比较使用 `M_for_aim1` 对应的 `M_psi_star(41)`，各�
 
 发生错误时，保存执行的那一行、第一条完整错误、前后日志、当前 `R.version.string`、`.libPaths()`、`find.package("tsahec")` 和本次输出路径。保留 checkpoint 和失败现场，继续定位原任务。
 
-## 11. 进一步阅读
+## 10. 进一步阅读
 
 - [当前运行机制](CURRENT_RUN_MECHANISM_ZH.md) 说明输入、组件流、checkpoint 和 audit 的关系。
 - [代码导航](../CODE_LAYOUT_GUIDE_ZH.md) 和 [当前函数索引](../code_review/CURRENT_FUNCTION_INDEX_ZH.md) 用于定位 design、simulation、calibration、validation 的实现。
