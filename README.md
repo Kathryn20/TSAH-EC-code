@@ -2,12 +2,16 @@
 
 Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (TSAH-EC) design.
 
-## Installed R package user manual
+## User manuals
 
 The [Aim 2 user manual](docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md) covers
 installation, parameter entry, previews, formal calibration/validation,
 Table 8 and the Aim 1 handoff, with copyable R examples.
 The [Chinese version](docs/code_usage/AIM2_PACKAGE_USER_MANUAL_ZH.md) is also available.
+
+The [Aim 1 user manual](docs/code_usage/AIM1_USER_MANUAL_EN.md) covers the current
+repository-source interfaces, editable fixed-input settings, small local runs,
+shared four-method data, audit outputs and the remaining Tables 3–7 work.
 
 ## Start with the code layout
 
