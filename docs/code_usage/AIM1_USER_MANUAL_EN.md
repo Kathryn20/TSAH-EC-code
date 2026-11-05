@@ -4,7 +4,6 @@ Aim 1 evaluates Stage 2 planning, recruitment and ATE inference at a fixed Stage
 
 **fixed x and M → shared baselines and prediction bank → four recruitment/EC-lock paths → shared ID-and-arm outcomes → final analyses → method records and audit.**
 
-The current interfaces are repository-source functions. They are not exports in the existing installed `tsahec` 0.1.0 package. The four-method implementation and its first debug audit were synchronized in commit [`adba9ed`](https://github.com/Kathryn20/TSAH-EC-code/commit/adba9edbda47d962ddfdfd8d32b0ec896660d1a5).
 
 ## 1. Prepare and load
 
