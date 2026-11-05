@@ -1,0 +1,115 @@
+{
+  "bundle_type": "repository_sources_not_R_package",
+  "source_files": [
+    {
+      "path": "R/common/prototype_core.R",
+      "bytes": 9371,
+      "sha256": "7dade172371be04d9eb8c4a3f1b6b1ff0456efb9642c68c1a61c960304e9b238"
+    },
+    {
+      "path": "R/design/aim1_methods.R",
+      "bytes": 10662,
+      "sha256": "a42e4b341df3972ff3bb146301ec291f2ef4cfae54ba1ebc1d9c5a7422b9e97b"
+    },
+    {
+      "path": "R/design/design_recruitment.R",
+      "bytes": 20592,
+      "sha256": "80a18f9e804d36e51df0a1c6ec364918f7e1db36f54c460f2946369b8dd670e3"
+    },
+    {
+      "path": "R/design/design_reference.R",
+      "bytes": 1380,
+      "sha256": "12faba3c027b4f7f7ca588b10479201c5443f495d051db72d883148b99168680"
+    },
+    {
+      "path": "R/design/design_stage1.R",
+      "bytes": 2349,
+      "sha256": "3a156b6a72d1c99a13ff4a6091b14419ce062bb81a159135dadf2cf42ee90a6a"
+    },
+    {
+      "path": "R/design/design_target_size.R",
+      "bytes": 17468,
+      "sha256": "dad225dc820fdb9f36fca5bc4d4c6e88d77d2fbfb5e546e4991c3dc7bf229ac2"
+    },
+    {
+      "path": "R/design/matching_selector.R",
+      "bytes": 1577,
+      "sha256": "cd988198127094da20424cf04f59d17fdcb728dd39fdf6539811a0ba59236a24"
+    },
+    {
+      "path": "R/design/planning_helpers.R",
+      "bytes": 6372,
+      "sha256": "2539f406dafd890abad4f7b8b06f9954c0a80fc423203a969bde8025b2345c68"
+    },
+    {
+      "path": "R/design/prototype_analysis.R",
+      "bytes": 25359,
+      "sha256": "384a37349f5c70031190a7d1e116f5efc7ab9c8e8d7906fdab51a4744074201f"
+    },
+    {
+      "path": "R/design/prototype_ec.R",
+      "bytes": 17599,
+      "sha256": "e89c424e6f67ea05750fe94f8abde69571f750c250ae98af371e7bc1d03a5b5f"
+    },
+    {
+      "path": "R/design/prototype_source.R",
+      "bytes": 11738,
+      "sha256": "6bfbbaf48f49a801480a9f088cfc17a566ab50839c49206dfcea3dec68a3a5d2"
+    },
+    {
+      "path": "R/design/target_size_planning.R",
+      "bytes": 4999,
+      "sha256": "2d413fef4c933c47043609c567dac38844bdb8df2459289ca013445fff49f86e"
+    },
+    {
+      "path": "R/load_aim1.R",
+      "bytes": 440,
+      "sha256": "31b10e38db2fda1036db67d2de17cea3d3230d296f9417fed4c8f6bd5e1508fe"
+    },
+    {
+      "path": "R/load_design.R",
+      "bytes": 469,
+      "sha256": "3d60dc6df28fecfca8650e49aeed4de9050d79c19ea53275250417a0d7d95627"
+    },
+    {
+      "path": "R/simulation/aim1_plan.R",
+      "bytes": 11439,
+      "sha256": "adc78156e18ec82a32f39e25c5136233a477dabc648527c850c4c598c3255fc1"
+    },
+    {
+      "path": "R/simulation/aim1_records.R",
+      "bytes": 13975,
+      "sha256": "2b2e60660fa4f3af48386c4b6ca80623fb89521ded3813913c6a37f98dfe3873"
+    },
+    {
+      "path": "R/simulation/aim1_replicate.R",
+      "bytes": 16737,
+      "sha256": "490685bb05986bbe9a2665eff429600e5e279fcd70b96d8565b36c61c0ba1e26"
+    },
+    {
+      "path": "R/simulation/prototype_data.R",
+      "bytes": 7130,
+      "sha256": "35d0b0d4f020c53a5f7a090ac261498879294a4bdd719496f96bf46e3b66f902"
+    },
+    {
+      "path": "R/simulation/simulation_audit.R",
+      "bytes": 23690,
+      "sha256": "9e42e17f13cc2ebfce050f9a596cdfbd5301fe139d98b6cdb4b4d5b726d74494"
+    },
+    {
+      "path": "R/source_manifest.R",
+      "bytes": 7369,
+      "sha256": "e5deec1ca8dd923fb768ca7465117289b2d88ed5a46d634cfc718a88bc6e45e2"
+    }
+  ],
+  "source_file_count": 20,
+  "source_bytes": 210715,
+  "archive": "tsahec_aim1_sources_20261105.zip",
+  "archive_bytes": 67888,
+  "archive_sha256": "34e56a1ee0927867a34bd586928157d4c8e97d6f8ee20078ad99ed08db942525",
+  "archive_file_count": 22,
+  "R_invocations": 0,
+  "simulation_executions": 0,
+  "package_builds": 0,
+  "verified_against_remote_source_commit": "c37393487947e21e01f1a2a173fafce2cff7412a"
+}
