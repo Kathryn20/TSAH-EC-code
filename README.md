@@ -4,9 +4,10 @@ Code and simulations for the Two-Stage Adaptive Hybrid with External Controls (T
 
 ## Installed R package user manual
 
-The [Aim 2 user manual](docs/code_usage/AIM2_PACKAGE_USER_MANUAL_ZH.md) covers
+The [Aim 2 user manual](docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md) covers
 installation, parameter entry, previews, resume, formal calibration/validation,
 Table 8 and the Aim 1 handoff, with copyable R examples.
+The [Chinese version](docs/code_usage/AIM2_PACKAGE_USER_MANUAL_ZH.md) is also available.
 
 ## Start with the code layout
 
