@@ -83,7 +83,50 @@ preview <- run_aim2(plan_dir)
 | `x_for_aim1` | 报告映射的位置，模拟 trial 的 `x` 仍逐条生成 |
 | `output_dir`, `calibration_seed` | 新任务目录和事先登记的主 seed |
 
-主方法为 working Source PS + Normal。固定规划参数为实验组 `Beta(1,1)`、对照组 `Beta(9,11)`、`theta_L=.10`、`alpha_star=.05`、`kappa=.50`、`rho_min=.10`、`xi=.50`。`M` 同时是 Stage 2 实验组人数目标和对照信息目标，实际 CC 招募由 EC 信息与招募规则计算。
+### Design 参数
+
+主方法用 working logistic model 根据基线协变量估计 Source PS。Normal prediction 抽取包含均值与方差不确定性的未来 logit Source PS，用于预测可用 EC 信息。
+
+| 参数 | 当前值 | 作用 |
+|---|---|---|
+| `experimental_prior` | `c(1, 1)` | 实验组响应概率的 `Beta(1,1)` prior，均值为 .50。Stage 1 后更新为 `Beta(1+x, 1+n_S-x)`，用于 PreP |
+| `control_prior` | `c(9, 11)` | PreP 中参考对照响应概率的 `Beta(9,11)` prior，均值为 `9/(9+11)=.45`，集中度为 `9+11=20` |
+| `theta_L` | `.10` | PreP 下阈值。无候选达到 `theta_U` 且网格内最大 PreP 小于 .10 时，记录 `M=0`、`post_continuation_futility`。其余无解情况记录 `M=0`、`target_size_infeasible_within_grid` |
+| `alpha_star` | `.05` | 最终 Stage 2 ATE 检验的单侧 nominal level。校准另行检查 H0/H1 的 program-decision probabilities |
+| `kappa` | `.50` | 首次同时满足 E 达到 `ceiling(kappa*M)`、CC 达到 `ceiling(kappa*n_cc_plan)` 时触发 reassessment |
+| `rho_min` | `.10` | CC 招募下限为 `ceiling(.10*M)`。最终对照均值中 EC 混合权重上限为 .90，CC 均值保留至少 .10 权重 |
+| `xi` | `.50` | 预测 draw-level ESS 的汇总分位数，.50 表示使用中位数作为 Planning ESS |
+| `M` | 来自候选映射 | Stage 2 实验组人数目标和对照信息目标。EC recruitment credit 决定还需招募多少 CC 来满足该信息目标 |
+
+EC planning 信息可用时，初始 CC 目标为
+
+```text
+n_cc_plan = max(ceiling(rho_min*M), ceiling(M - EC recruitment credit))
+```
+
+例如 `M=140` 时至少需要 14 名 CC，实际目标还取决于 EC credit，reassessment 后可按规则进行 capped top-up。
+
+### 在哪里修改 Beta prior
+
+`Beta(a,b)` 的 `a`、`b` 是正形状参数，R 中写成 `c(a,b)`，第二项是形状参数 `b`。均值为 `a/(a+b)`，集中度为 `a+b`。保持对照均值 .45 时，用 `c(.45*k, .55*k)` 调整集中度。`k=10` 对应 `Beta(4.5,5.5)`，`k=20` 对应当前的 `Beta(9,11)`。
+
+默认值在 `R/design/design_reference.R` 的 `design_reference_parameters()` 中定义。preview 和 formal 的 `prepare_aim2()` 都从已安装包读取这些值，当前用户配置尚未开放 prior 覆盖字段。 [Prior 默认值](../../R/design/design_reference.R#L13) · [Runner](https://github.com/Kathryn20/TSAH-EC-code/blob/cd7c62eca4931efc0b1b5eb371898f471ade7c0a/scripts/package/run_simulation_aim2.R#L268)
+
+探索性 planning 可以通过公开的 `build_design_target_map()` 显式传入 prior。修改下面的 `k` 或实验组 prior 的两项即可。
+
+```r
+k <- 20
+target_map <- tsahec::build_design_target_map(
+  n_S = 68L, r_L = 28L, r_U = 45L,
+  experimental_prior = c(1, 1),
+  control_prior = c(0.45 * k, 0.55 * k),
+  eta = 0.93, theta_L = 0.10, theta_U = 0.45,
+  candidates = 140:200
+)
+target_map$mapping
+```
+
+此调用计算 planning 映射，随后通过完整 hybrid calibration 评价候选规则，并对选中规则进行独立验证。完整 Aim 2 使用新 prior 时，应更新 specification 与 package，重新构建、安装并创建新计划。仓库源码改动在重新构建后进入安装包。 [Planning 接口](../../R/design/design_target_size.R#L64)
 
 扩大阈值网格后，完全相同的映射会去重，最多推进 3 张表，任务数最多为 `3 × 2 × R_calibration`。seed 为文档示例，运行前应与实际既往登记核对。preview 的预算合法范围是 `B>=1`、`B_boot>=2`，正式预算见第 6 节。
 
