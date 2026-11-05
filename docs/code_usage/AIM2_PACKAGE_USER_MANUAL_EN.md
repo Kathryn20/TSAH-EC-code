@@ -23,10 +23,6 @@ library(tsahec)
 
 Load the Aim 2 runner by selecting `run_simulation_aim2.R`.
 
-```r
-source(file.choose())
-```
-
 In subsequent R sessions, run `library(tsahec)` and load the runner again.
 
 ## 3. Configure and run a preview
