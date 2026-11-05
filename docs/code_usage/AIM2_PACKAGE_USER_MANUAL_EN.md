@@ -240,16 +240,3 @@ if (file.exists(table8_file)) print(read.csv(table8_file))
 Validation is classified as `passing`, `failing`, `inconclusive`, or `incomplete_execution`. `M_for_aim1` is populated only when validation is `passing` and `M>0` at the reporting position. Aim 1 methods use the same `M_psi_star(41)`, with CC recruitment and EC use determined by each method's rules.
 
 For Table 8, RCT reference enrollment is `n_S` on stopping paths and `n_S+2M` after Stage 2 entry. Subtract actual `n_S+n_E+n_CC` for each trial, then average within scenario to obtain `mean_reduction_vs_rct`. Incomplete enrollment remains missing. `positive_lower/upper` describe the probability range arising from unknown decisions. CP confidence endpoints are stored in the classification's `CP_bounds`.
-
-## 7. Troubleshooting
-
-| Error or symptom | Action |
-|---|---|
-| File not found | Run `file.choose()` again and select the intended file |
-| Missing dependency | Install the dependency and retain the first ERROR with surrounding log lines |
-| `unused argument (mode=...)` | Pass `mode` to `prepare_aim2()` and check the runner version |
-| Formal mode rejects the grid or budget | Use the frozen values in Section 5. Use a new preview plan for exploratory changes |
-| Integrity checks fail | Verify the original path, configuration, package, R environment, and source code. Retain the original checkpoint |
-| Preview produces no trial output | Check `plan_summary.csv`. No candidate may have passed reference screening |
-
-For troubleshooting, retain the executed line, first complete error, `R.version.string`, `.libPaths()`, and output directory. Find source files in the [function index](../code_review/CURRENT_FUNCTION_INDEX_ZH.md) and RNG/audit details in the [execution guide](CURRENT_RUN_MECHANISM_ZH.md).

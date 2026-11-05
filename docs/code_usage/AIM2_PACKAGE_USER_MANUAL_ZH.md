@@ -246,16 +246,3 @@ if (file.exists(table8_file)) print(read.csv(table8_file))
 Validation 分类为 `passing`、`failing`、`inconclusive` 或 `incomplete_execution`。`M_for_aim1` 仅在分类为 `passing` 且报告位置 `M>0` 时填写。Aim 1 各方法共用该 `M_psi_star(41)`，按各自规则执行 CC 招募与 EC 使用。
 
 Table 8 的 RCT reference 入组为停止路径的 `n_S`，或进入 Stage 2 后的 `n_S+2M`。逐条减去实际 `n_S+n_E+n_CC` 后按情景平均，得到 `mean_reduction_vs_rct`。未完成入组保留缺失。`positive_lower/upper` 表示未知决策的概率范围，CP 置信端点位于 classification 的 `CP_bounds`。
-
-## 7. 常见错误
-
-| 错误 | 处理 |
-|---|---|
-| 找不到文件 | 重新运行 `file.choose()` 并选择对应文件 |
-| 缺依赖 | 安装依赖，保存首条 ERROR 及前后日志 |
-| `unused argument (mode=...)` | 将 `mode` 传给 `prepare_aim2()`，并核对 runner 版本 |
-| formal 拒绝网格或预算 | 按第 5 节填写冻结参数，探索性改动使用新 preview 计划 |
-| integrity 核对失败 | 核对原路径、配置、包、R 和源码，保留原 checkpoint |
-| preview 没有 trial 输出 | 查看 `plan_summary.csv`，可能没有候选通过初筛 |
-
-定位问题时保留执行行、第一条完整错误、`R.version.string`、`.libPaths()` 和输出目录。源码位置见 [函数索引](../code_review/CURRENT_FUNCTION_INDEX_ZH.md)，随机流与 audit 机制见 [运行机制](CURRENT_RUN_MECHANISM_ZH.md)。
