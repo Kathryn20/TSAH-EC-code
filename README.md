@@ -25,8 +25,6 @@ paths and registered random streams. Existing server deployments are unchanged.
 
 Use the [core-function map](docs/code_usage/CORE_CODE_MAP.md) when reviewing an
 implementation. Existing core paths and compatibility loaders are retained.
-Files named `prototype_*` still implement shared production rules; their names
-do not indicate disposable examples.
 
 ## Current scope
 
