@@ -1,0 +1,41 @@
+{
+  "archive": "results/code_simplification/20261106_user_entries01/TSAH-EC-user_20261106.zip",
+  "sha256": "2d6b5fbe30f3956f3669e97490e5a09ea4ad0d1326d1054b790492bc52d35c7d",
+  "bytes": 289253,
+  "files": 33,
+  "R_files": 24,
+  "package_rebuilt": false,
+  "package_sha256": "366e3f8179b4a3ad414222232913662219dbef22b56fc11adad342f5681e3d95",
+  "source_files": [
+    "R/load_aim1.R",
+    "R/load_design.R",
+    "R/source_manifest.R",
+    "R/common/prototype_core.R",
+    "R/design/aim1_methods.R",
+    "R/design/design_recruitment.R",
+    "R/design/design_reference.R",
+    "R/design/design_stage1.R",
+    "R/design/design_target_size.R",
+    "R/design/matching_selector.R",
+    "R/design/planning_helpers.R",
+    "R/design/prototype_analysis.R",
+    "R/design/prototype_ec.R",
+    "R/design/prototype_source.R",
+    "R/design/target_size_planning.R",
+    "R/simulation/aim1_plan.R",
+    "R/simulation/aim1_records.R",
+    "R/simulation/aim1_replicate.R",
+    "R/simulation/prototype_data.R",
+    "R/simulation/simulation_audit.R",
+    "R/workflows/aim1_user_runtime.R",
+    "user/simulation_aim1.R",
+    "user/simulation_aim2.R",
+    "scripts/package/run_simulation_aim2.R"
+  ],
+  "document_files": [
+    "user/README.md",
+    "docs/code_usage/AIM1_USER_MANUAL_EN.md",
+    "docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md",
+    "docs/code_usage/CORE_CODE_MAP.md"
+  ]
+}

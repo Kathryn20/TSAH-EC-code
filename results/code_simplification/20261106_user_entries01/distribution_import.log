@@ -1,0 +1,2 @@
+PASS: clean distribution imports both user entries from unrelated cwd;
+all 24 R files parse; no engine/package/RNG/patient execution.

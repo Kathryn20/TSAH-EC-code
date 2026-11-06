@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/opt/homebrew/bin/Rscript",
+        "--vanilla",
+        "tests/test_aim1_user_entry.R"
+      ],
+      "exit_code": 0,
+      "evidence": "test_aim1_user_entry.log",
+      "kind": "deterministic mocked controller checks"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/Rscript",
+        "--vanilla",
+        "tests/test_aim2_user_entry.R"
+      ],
+      "exit_code": 0,
+      "evidence": "test_aim2_user_entry.log",
+      "kind": "deterministic mocked controller checks"
+    },
+    {
+      "command": [
+        "Rscript",
+        "--vanilla",
+        "check_bundle.R",
+        "EXTRACTED_CLEAN_DISTRIBUTION"
+      ],
+      "exit_code": 0,
+      "evidence": "distribution_import.log",
+      "all_member_hashes_verified": true
+    }
+  ],
+  "real_trial_count": 0,
+  "bootstrap_count": 0,
+  "formal_calibration": 0,
+  "formal_validation": 0
+}
