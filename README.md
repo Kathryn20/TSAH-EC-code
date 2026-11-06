@@ -21,9 +21,6 @@ paths and registered random streams. Existing server deployments are unchanged.
 | `R/simulation/` | Data generation, Aim 1 packet/replicate, complete trials, batches and summaries |
 | `R/calibration/` | Candidate maps, reference screening, hybrid evidence and selection |
 | `R/common/` | Shared contracts, random streams and numerical/error handling |
-| `tests/` | Automated local checks; not part of the user runtime |
-| `development/` | Debug fixtures, experimental pilots, preflight and archived previews |
-| `scripts/` | Maintainer packaging, deployed server controllers and compatibility commands |
 | `results/` | Immutable historical audits and delivery evidence |
 
 Use the [core-function map](docs/code_usage/CORE_CODE_MAP.md) when reviewing an
