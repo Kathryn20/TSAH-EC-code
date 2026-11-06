@@ -25,22 +25,3 @@ paths and registered random streams. Existing server deployments are unchanged.
 
 Use the [core-function map](docs/code_usage/CORE_CODE_MAP.md) when reviewing an
 implementation. Existing core paths and compatibility loaders are retained.
-
-## Current scope
-
-Aim 1 supports the stable-baseline four-method fixed-input workflow, shared
-prediction banks and outcomes paired by patient ID plus arm. Its `M` is currently
-labelled. 
-
-Aim 2 reuses the installed-package runner for preview or qualified formal
-calibration/validation. The default user example is a small preview. A preview
-or a planning map does not establish admissibility. Formal selection requires
-complete hybrid evidence and independent validation uses a frozen selected rule.
-Table 8 debug exports remain distinct from formal validation results.
-
-The existing `tsahec 0.1.0` package provides the Aim 2 runtime. Aim 1 currently
-loads maintained repository sources; it is not added to that installed package
-by copying files into its library. This cleanup does not rebuild/install a package
-or update a running server copy.
-
-For development history, see the [previous README](development/history/README_before_user_entries_20261106.md).
