@@ -95,10 +95,11 @@ def verify():
   if path not in scope:assert remote.get(path)==row,path
  assert set(remote)-set(expected)<=scope
  for row in plan['files']:assert remote[row['path']]['sha']==row['git_blob_sha1'],row['path']
+ # Use the promisor-remote noop negotiation for explicit blob OIDs.
  # Bulk fetch all wanted blobs once into the fresh verifier, never from the local
  # publisher object database. The promisor protocol supports multiple OIDs/stdin.
  wanted=sorted({r['git_blob_sha1'] for r in plan['files']})
- git(repo,'fetch','origin','--no-tags','--no-write-fetch-head','--recurse-submodules=no',
+ git(repo,'-c','fetch.negotiationAlgorithm=noop','fetch','origin','--no-tags','--no-write-fetch-head','--recurse-submodules=no',
   '--filter=blob:none','--stdin',data=''.join(x+'\n' for x in wanted).encode())
  stream=git(repo,'cat-file','--batch',data=''.join(x+'\n' for x in wanted).encode())
  data_by_sha={};offset=0
