@@ -20,7 +20,6 @@ paths and registered random streams. Existing server deployments are unchanged.
 | `R/design/` | Stage 1 gate, target-size planning, EC planning, recruitment, lock/top-up, final ATE |
 | `R/simulation/` | Data generation, Aim 1 packet/replicate, complete trials, batches and summaries |
 | `R/calibration/` | Candidate maps, reference screening, hybrid evidence and selection |
-| `R/reporting/` | Table 8 export from saved records |
 | `R/common/` | Shared contracts, random streams and numerical/error handling |
 | `tests/` | Automated local checks; not part of the user runtime |
 | `development/` | Debug fixtures, experimental pilots, preflight and archived previews |
