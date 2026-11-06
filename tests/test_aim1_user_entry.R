@@ -1,5 +1,8 @@
 # Deterministic entry-controller tests: mock records only, no DGP/planning/bootstrap.
 entry <- normalizePath("user/simulation_aim1.R", mustWork = TRUE)
+helper <- normalizePath("R/simulation/aim1_user_runtime.R", mustWork = TRUE)
+stopifnot(length(readLines(entry)) < 50L,
+  !file.exists("R/workflows/aim1_user_runtime.R"))
 old_wd <- getwd()
 scratch <- tempfile("aim1-user-test-", tmpdir = tempdir())
 dir.create(scratch)
@@ -10,7 +13,9 @@ setwd(scratch)
 source(entry, local = env)
 entry_env <- new.env(parent = .GlobalEnv)
 sys.source(entry, envir = entry_env)
-stopifnot(identical(entry_env$.aim1_user_root, env$.aim1_user_root))
+stopifnot(identical(entry_env$.aim1_user_root, env$.aim1_user_root),
+  identical(env$.aim1_user_files(), file.path(env$.aim1_user_root,
+    c("user/simulation_aim1.R", "R/simulation/aim1_user_runtime.R"))))
 stopifnot(identical(getwd(), scratch), !exists("prepare_aim1_plan", env, inherits = FALSE),
   identical(seed_before, if (exists(".Random.seed", .GlobalEnv)) get(".Random.seed", .GlobalEnv) else NULL))
 env$.aim1_user_load <- function() invisible(NULL)

@@ -4,6 +4,9 @@ entry_hash <- unname(tools::md5sum(entry))
 legacy <- normalizePath(file.path("scripts", "package", "run_simulation_aim2.R"),
                         mustWork = TRUE)
 legacy_hash <- unname(tools::md5sum(legacy))
+helper <- normalizePath("R/simulation/aim2_user_runtime.R", mustWork = TRUE)
+helper_hash <- unname(tools::md5sum(helper))
+stopifnot(length(readLines(entry)) < 50L)
 original_wd <- getwd()
 set.seed(42)
 original_rng <- .Random.seed
@@ -29,6 +32,19 @@ stopifnot(identical(config$search$M_range, 140:200),
           identical(config$budget, list(R_calibration = 5L, R_validation = 0L,
                                        B = 100L, B_boot = 100L)),
           !dir.exists("output"), identical(.Random.seed, original_rng))
+
+# Bad/ignored inputs must stop before the existing controller is called.
+expect_error <- function(expr, pattern) {
+  value <- tryCatch({ force(expr); NULL }, error = identity)
+  stopifnot(inherits(value, "error"), grepl(pattern, conditionMessage(value), fixed = TRUE))
+}
+unknown <- config; unknown$search$prior <- c(1, 1)
+expect_error(scope$prepare_aim2_user(unknown), "Unsupported or missing Aim 2 fields in search")
+ignored <- config; ignored$run$rng_registry_dir <- "not_used_registry"
+expect_error(scope$prepare_aim2_user(ignored), "local_preview does not use")
+ignored <- config; ignored$run$validation_seed <- 2026110602L
+expect_error(scope$prepare_aim2_user(ignored), "local_preview does not use")
+stopifnot(!dir.exists("output"), identical(.Random.seed, original_rng))
 
 calls <- list()
 scope$.aim2_user$runner$prepare_aim2 <- function(config, preparation_file, mode) {
@@ -70,7 +86,8 @@ stopifnot(inherits(error, "error"), grepl("intentional mock error", conditionMes
 stopifnot(inherits(tryCatch(scope$run_aim2_user("plan", resume = 1), error = identity), "error"),
           identical(.Random.seed, original_rng),
           identical(entry_hash, unname(tools::md5sum(entry))),
-          identical(legacy_hash, unname(tools::md5sum(legacy))))
+          identical(legacy_hash, unname(tools::md5sum(legacy))),
+          identical(helper_hash, unname(tools::md5sum(helper))))
 setwd(original_wd)
 unlink(scratch, recursive = TRUE)
 cat("PASS: Aim 2 definitions, configuration and mocked dispatch; zero searches/trials.\n")

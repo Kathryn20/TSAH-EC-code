@@ -1,0 +1,7 @@
+{
+  "README.md": {
+    "git_blob_sha1": "fc867ae40a1c9f5d9c4fddd336cd03d068f00235",
+    "reviewed_commit": "800fd34deea500dfbe014e21574280946cd0d41a",
+    "action": "preserve remote shortened structure; apply only current refactor navigation"
+  }
+}

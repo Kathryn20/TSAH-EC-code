@@ -91,6 +91,14 @@ export final manuscript Tables 3–7. Fixed-input rejection rates are not comple
 two-stage pi+ or Type I error/power estimates. A known internal conduct-failure
 snapshot gap also remains a separate repair before formal batch deployment.
 
+The short user entry loads `R/simulation/aim1_user_runtime.R`; scientific
+functions stay in the design and simulation modules.
+
 Core path: `prepare_aim1_plan()` → `run_aim1_replicate()` → shared packet →
 four conduct paths → ID/arm outcome bank → `analyze_locked_stage2()` →
 `aim1_method_record()`. See the [file map](CORE_CODE_MAP.md).
+
+For a server job, place the same source/configure/prepare/run calls in your own
+job R script and invoke it with `Rscript --vanilla your_job.R` in the allocated
+compute session. Set `project` and any private library for that host; keep the
+source tree intact. This guide does not submit jobs or update an active deployment.

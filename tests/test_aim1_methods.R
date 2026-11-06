@@ -1,7 +1,8 @@
 # Isolated contract tests: hand-built baseline fixtures and mocked Source PS.
 # No trial DGP, GLM/Firth, recruitment simulation or bootstrap is executed.
 source("R/load_design.R")
-source("R/design/aim1_methods.R")
+source("R/design/matching_planning.R")
+source("R/simulation/stage2_comparators.R")
 
 expect_error <- function(expr, pattern) {
   e <- tryCatch({ force(expr); NULL }, error = identity)

@@ -1,7 +1,8 @@
 # Deterministic Stage 1 fixture-input checks only. No RNG, DGP, complete trial,
 # recruitment or bootstrap is executed; the scenario below is a local formula
 # fixture, never a simulation scenario or evidence of a calibrated design.
-source("R/common/prototype_core.R", local = FALSE)
+source("R/common/runtime_support.R", local = FALSE)
+source("R/design/design_config.R", local = FALSE)
 source("R/simulation/simulate_complete_trial.R", local = FALSE)
 
 run_stage1_fixture_shape_tests <- function() {

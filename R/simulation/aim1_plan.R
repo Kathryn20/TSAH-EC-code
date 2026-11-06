@@ -4,10 +4,7 @@
 .aim1_methods <- c("support", "matching", "planning_only", "rct_only")
 
 .aim1_sources <- function() {
-  unique(c(tsah_source_files("design"), "R/load_aim1.R",
-    "R/simulation/prototype_data.R", "R/simulation/simulation_audit.R",
-    "R/design/aim1_methods.R", "R/simulation/aim1_plan.R",
-    "R/simulation/aim1_records.R", "R/simulation/aim1_replicate.R"))
+  tsah_source_files("aim1")
 }
 
 .aim1_runtime <- function() {

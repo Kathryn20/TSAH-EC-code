@@ -1,8 +1,14 @@
-# Explicit source inventory for the reorganized code. Definitions only.
-# Paths are for NEW tasks; saved fingerprints are never translated or re-stamped.
+# Explicit source inventory for NEW tasks. Definitions only.
+# Historical audits/plans retain their original paths and fingerprints.
 
 .tsah_source_inventory <- function() {
   c(
+    "aim1_four_method_debug.R" = "development/debug/aim1_four_method_debug.R",
+    "aim1_plan.R" = "R/simulation/aim1_plan.R",
+    "aim1_records.R" = "R/simulation/aim1_records.R",
+    "aim1_replicate.R" = "R/simulation/aim1_replicate.R",
+    "aim1_user_runtime.R" = "R/simulation/aim1_user_runtime.R",
+    "aim2_user_runtime.R" = "R/simulation/aim2_user_runtime.R",
     "calibration_candidates.R" = "R/calibration/calibration_candidates.R",
     "calibration_contract.R" = "R/calibration/calibration_contract.R",
     "calibration_controller.R" = "development/debug/calibration_controller.R",
@@ -13,10 +19,15 @@
     "calibration_preflight12_resources.R" = "development/preflight/calibration_preflight12_resources.R",
     "calibration_production.R" = "R/calibration/calibration_production.R",
     "calibration_selection.R" = "R/calibration/calibration_selection.R",
+    "data_generation.R" = "R/simulation/data_generation.R",
+    "design_config.R" = "R/design/design_config.R",
     "design_recruitment.R" = "R/design/design_recruitment.R",
     "design_reference.R" = "R/design/design_reference.R",
     "design_stage1.R" = "R/design/design_stage1.R",
     "design_target_size.R" = "R/design/design_target_size.R",
+    "ec_information.R" = "R/design/ec_information.R",
+    "final_analysis.R" = "R/design/final_analysis.R",
+    "load_aim1.R" = "R/load_aim1.R",
     "load_calibration.R" = "R/load_calibration.R",
     "load_calibration_debug.R" = "R/load_calibration_debug.R",
     "load_calibration_preflight12.R" = "R/load_calibration_preflight12.R",
@@ -31,7 +42,9 @@
     "load_true_x_pilot.R" = "R/load_true_x_pilot.R",
     "load_validation.R" = "R/load_validation.R",
     "load_validation_debug.R" = "R/load_validation_debug.R",
+    "matching_planning.R" = "R/design/matching_planning.R",
     "matching_selector.R" = "R/design/matching_selector.R",
+    "matching_stage2_debug.R" = "development/debug/matching_stage2_debug.R",
     "pilot_bootstrap_precision.R" = "development/pilots/pilot_bootstrap_precision.R",
     "pilot_precision11_adapters.R" = "development/pilots/pilot_precision11_adapters.R",
     "pilot_precision11_controller.R" = "development/pilots/pilot_precision11_controller.R",
@@ -46,13 +59,11 @@
     "pilot_true_x_models.R" = "development/pilots/pilot_true_x_models.R",
     "pilot_true_x_summary.R" = "development/pilots/pilot_true_x_summary.R",
     "planning_helpers.R" = "R/design/planning_helpers.R",
-    "production_runtime.R" = "R/common/production_runtime.R",
-    "prototype_analysis.R" = "R/design/prototype_analysis.R",
-    "prototype_core.R" = "R/common/prototype_core.R",
-    "prototype_data.R" = "R/simulation/prototype_data.R",
-    "prototype_ec.R" = "R/design/prototype_ec.R",
+    "planning_only_debug.R" = "development/debug/planning_only_debug.R",
+    "production_runtime.R" = "R/simulation/production_runtime.R",
     "prototype_run.R" = "development/debug/prototype_run.R",
-    "prototype_source.R" = "R/design/prototype_source.R",
+    "rct_only_debug.R" = "development/debug/rct_only_debug.R",
+    "runtime_support.R" = "R/common/runtime_support.R",
     "simulate_complete_trial.R" = "R/simulation/simulate_complete_trial.R",
     "simulation_audit.R" = "R/simulation/simulation_audit.R",
     "simulation_data.R" = "R/simulation/simulation_data.R",
@@ -64,6 +75,12 @@
     "simulation_runtime.R" = "R/simulation/simulation_runtime.R",
     "simulation_summary.R" = "R/simulation/simulation_summary.R",
     "source_manifest.R" = "R/source_manifest.R",
+    "source_ps.R" = "R/design/source_ps.R",
+    "stage2_comparators.R" = "R/simulation/stage2_comparators.R",
+    "stage2_implementation.R" = "R/simulation/stage2_implementation.R",
+    "table8_export.R" = "R/reporting/table8_export.R",
+    "target_bounds_comparison.R" = "development/preflight/target_bounds_comparison.R",
+    "target_bounds_refinement.R" = "development/preflight/target_bounds_refinement.R",
     "target_size_planning.R" = "R/design/target_size_planning.R",
     "validation_assessment.R" = "R/validation/validation_assessment.R",
     "validation_controller.R" = "development/debug/validation_controller.R",
@@ -73,26 +90,55 @@
   )
 }
 
-# Purpose: resolve known live implementation names; never resolve historical audit paths.
-# Input: registered basenames. Output: repository-relative implementation paths.
-tsah_source_path <- function(files) {
-  inventory <- .tsah_source_inventory()
-  if (!is.character(files) || anyNA(files) || any(!files %in% names(inventory))) {
-    stop("Unknown source name; use the explicit TSAH-EC source inventory.", call. = FALSE)
-  }
-  unname(inventory[files])
+# Old module names resolve only for maintained compatibility loaders.
+# These aliases never translate or re-stamp historical audit fingerprints.
+.tsah_source_aliases <- function() {
+  list(
+    "prototype_core.R" = c("runtime_support.R", "design_config.R"),
+    "prototype_source.R" = "source_ps.R",
+    "prototype_analysis.R" = "final_analysis.R",
+    "prototype_ec.R" = c("ec_information.R", "stage2_implementation.R"),
+    "prototype_data.R" = "data_generation.R",
+    "aim1_methods.R" = c("matching_planning.R", "stage2_comparators.R")
+  )
 }
 
-# Purpose: declare complete provenance by workflow without scanning or loading debug code.
-# Input: workflow scope. Output: unique source paths, including manifest and entry loaders.
+# Purpose: resolve explicit canonical module names or documented old basenames.
+# Input: module names. Output: unique live paths; no filesystem scan at runtime.
+tsah_source_path <- function(files) {
+  inventory <- .tsah_source_inventory()
+  aliases <- .tsah_source_aliases()
+  if (!is.character(files) || anyNA(files) ||
+      any(!files %in% c(names(inventory), names(aliases)))) {
+    stop("Unknown source name; use the explicit TSAH-EC source inventory.", call. = FALSE)
+  }
+  resolved <- unlist(lapply(files, function(name) {
+    if (name %in% names(aliases)) aliases[[name]] else name
+  }), use.names = FALSE)
+  unique(unname(inventory[resolved]))
+}
+
+# Purpose: declare fingerprint coverage without loading DGP, debug or user code.
+# Input: workflow scope. Output: complete canonical paths for that workflow.
 tsah_source_files <- function(scope = c("simulation", "design", "calibration", "validation",
-                                         "production", "all")) {
+                                         "production", "aim1", "package", "all")) {
   scope <- match.arg(scope)
-  design <- c("planning_helpers.R", "target_size_planning.R", "prototype_core.R", "design_reference.R", "design_stage1.R", "design_target_size.R", "prototype_source.R", "design_recruitment.R", "prototype_ec.R", "matching_selector.R", "prototype_analysis.R")
-  simulation <- c("prototype_data.R", "simulation_data.R", "simulation_reservoir.R", "simulation_audit.R", "simulate_complete_trial.R", "simulation_replay.R", "simulation_replicates.R", "simulation_summary.R", "simulation_runtime.R")
-  shared <- c("calibration_selection.R", "calibration_contract.R", "validation_frozen.R", "validation_assessment.R", "validation_entry.R", "production_runtime.R", "calibration_handoff.R")
+  design <- c("runtime_support.R", "design_config.R", "planning_helpers.R",
+    "target_size_planning.R", "design_reference.R", "design_stage1.R",
+    "design_target_size.R", "source_ps.R", "design_recruitment.R",
+    "ec_information.R", "matching_selector.R", "matching_planning.R", "final_analysis.R")
+  simulation <- c("data_generation.R", "simulation_data.R", "simulation_reservoir.R",
+    "stage2_implementation.R", "simulation_audit.R", "simulate_complete_trial.R",
+    "simulation_replay.R", "simulation_replicates.R", "simulation_summary.R", "simulation_runtime.R")
+  shared <- c("calibration_selection.R", "calibration_contract.R", "validation_frozen.R",
+    "validation_assessment.R", "validation_entry.R", "production_runtime.R", "calibration_handoff.R")
   calibration <- c("calibration_candidates.R", "calibration_production.R")
-  validation <- c("validation_production.R")
+  validation <- "validation_production.R"
+  aim1 <- c("load_design.R", "load_aim1.R", design, "data_generation.R",
+    "stage2_implementation.R", "stage2_comparators.R", "simulation_audit.R",
+    "aim1_plan.R", "aim1_records.R", "aim1_replicate.R")
+  production <- c("load_design.R", "load_trial_runtime.R", "load_calibration.R",
+    "load_validation.R", design, simulation, shared, calibration, validation)
   files <- switch(scope,
     design = c("load_design.R", design),
     simulation = c("load_design.R", "load_trial_runtime.R", design, simulation),
@@ -100,13 +146,14 @@ tsah_source_files <- function(scope = c("simulation", "design", "calibration", "
                     design, simulation, shared, calibration),
     validation = c("load_design.R", "load_trial_runtime.R", "load_validation.R",
                    design, simulation, shared, validation),
-    production = c("load_design.R", "load_trial_runtime.R", "load_calibration.R",
-                   "load_validation.R", design, simulation, shared, calibration, validation),
+    production = production,
+    aim1 = aim1,
+    package = c(production, aim1, "table8_export.R"),
     all = names(.tsah_source_inventory()))
   unique(tsah_source_path(c("source_manifest.R", files)))
 }
 
-# Internal loader helper; importing modules allocates no patient data or RNG.
+# Imports are definitions only: no patient generation, plan preparation or tests.
 .tsah_load_sources <- function(files) {
   for (path in tsah_source_path(files)) source(path, local = FALSE)
   invisible(NULL)

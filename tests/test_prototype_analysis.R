@@ -1,9 +1,10 @@
 # Base-R unit tests for one fixed final-analysis fixture. These checks do not
 # estimate power, Type I error, coverage, or any complete-design probability.
-source("R/common/prototype_core.R")
-source("R/simulation/prototype_data.R")
-source("R/design/prototype_source.R")
-source("R/design/prototype_analysis.R")
+source("R/common/runtime_support.R")
+source("R/design/design_config.R")
+source("R/simulation/data_generation.R")
+source("R/design/source_ps.R")
+source("R/design/final_analysis.R")
 
 run_prototype_analysis_tests <- function() {
   checks <- 0L
@@ -188,7 +189,7 @@ run_prototype_analysis_tests <- function() {
   # All three attempts remain in evidence; the algorithm then performs a full
   # CC-only bootstrap, without dropping/replacing that failed hybrid draw.
   isolated <- new.env(parent = globalenv())
-  sys.source("R/design/prototype_analysis.R", envir = isolated)
+  sys.source("R/design/final_analysis.R", envir = isolated)
   original_fit <- fit_prototype_source
   count <- 0L
   isolated$fit_prototype_source <- function(trial, historical, config, stage,

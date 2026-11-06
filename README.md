@@ -18,10 +18,16 @@ paths and registered random streams. Existing server deployments are unchanged.
 |---|---|
 | `user/` | The two user entries and copyable examples |
 | `R/design/` | Stage 1 gate, target-size planning, EC planning, recruitment, lock/top-up, final ATE |
-| `R/simulation/` | Data generation, Aim 1 packet/replicate, complete trials, batches and summaries |
+| `R/simulation/` | Data generation, Stage 2 adapters, Aim 1/complete-trial execution and user controllers |
 | `R/calibration/` | Candidate maps, reference screening, hybrid evidence and selection |
 | `R/common/` | Shared contracts, random streams and numerical/error handling |
 | `results/` | Immutable historical audits and delivery evidence |
 
 Use the [core-function map](docs/code_usage/CORE_CODE_MAP.md) when reviewing an
-implementation. Existing core paths and compatibility loaders are retained.
+implementation. Public function names and loader entry paths are retained;
+implementation files are now grouped by responsibility. See the
+[migration table](docs/code_usage/CODE_MIGRATION_20261106.md).
+
+The [package API plan](docs/code_usage/PACKAGE_API_PLAN.md) describes the future
+build inventory. This refactor does not rebuild/install the package or update
+an active server deployment.

@@ -1,5 +1,7 @@
 # Aim 1：准备计划与单条四方法执行
 
+> 本文保留原批次／开发过程说明。当前使用入口见 [user guide](../../user/README.md)，当前函数位置见 [core map](CORE_CODE_MAP.md)，文件移动见 [migration](CODE_MIGRATION_20261106.md)。历史路径和结果不代表当前可执行来源。
+
 状态：仓库源码接口已实现并完成一组固定输入调试；尚未加入已安装的 `tsahec` 包公开接口。
 
 ## 两个入口

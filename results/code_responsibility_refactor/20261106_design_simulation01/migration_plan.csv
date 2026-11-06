@@ -1,0 +1,16 @@
+current_path,target_path,functions,responsibility,action
+R/design/prototype_source.R,R/design/source_ps.R,all functions,Source PS / weighting rules,rename only
+R/design/prototype_analysis.R,R/design/final_analysis.R,all functions,Final ATE / bootstrap / fallback,rename only
+R/design/prototype_ec.R,R/design/ec_information.R,all except implement_stage2,EC forecast / screen / ESS / CC target,split without changing function bodies
+R/design/prototype_ec.R,R/simulation/stage2_implementation.R,prototype_ec_review; implement_stage2,candidate consumption / simulation review / Stage2 orchestration,split without changing function body
+R/design/aim1_methods.R,R/design/matching_planning.R,aim1_matching_plan,Matching forecast rule,split without changing function body
+R/design/aim1_methods.R,R/simulation/stage2_comparators.R,aim1_implement_matching; aim1_implement_planning_only,simulated comparator recruitment / lock,split without changing function bodies
+R/simulation/prototype_data.R,R/simulation/data_generation.R,all functions,DGP truth / baselines / outcomes,rename only
+R/workflows/aim1_user_runtime.R,R/simulation/aim1_user_runtime.R,all functions,Aim1 config / user batch adapter,move with source-path updates
+user/simulation_aim2.R,R/simulation/aim2_user_runtime.R,aim2 config/path/dispatch helpers,user controller definitions,extract thin entry without changing scientific controller
+user/simulation_aim1.R; user/simulation_aim2.R,same two entry paths,entry setup only,two short user front doors,preserve public API
+R/source_manifest.R; R/load_*.R,same paths,source inventory / loader declarations,explicit design/simulation dependency boundary,update paths/scopes; old basename resolution remains explicit
+R/common/production_runtime.R,R/simulation/production_runtime.R,all functions,sealed production simulation execution/contracts,move unchanged
+scripts/package/stage_tsahec.R,same path,build inventory / package adapters,future package structure only,no package build/install
+R/common/prototype_core.R,R/common/runtime_support.R,count/dependencies/RNG/audit/error helpers,shared runtime support,split without changing function bodies
+R/common/prototype_core.R,R/design/design_config.R,prototype_config; validate_prototype_config; validate_prototype_baselines,legacy-compatible input contracts,split; current primary settings remain design_reference_parameters

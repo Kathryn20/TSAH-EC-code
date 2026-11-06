@@ -1,0 +1,2 @@
+Aim 1 execution stopped; saved snapshot: /private/var/folders/jw/tmw996hd0r59x6f2j7cg53gr0000gn/T/RtmpodZziC/aim1_interface_contract_1596725567ccf/stable_lambda050__H1__00001/failure.rds
+Aim 1 interface checks passed: 50 ; mock packets: 1 ; mock analyzer faults: 1 ; actual clinical/DGP/prediction/bootstrap executions: 0.

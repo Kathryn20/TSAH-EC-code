@@ -16,3 +16,11 @@
 `source()` 只加载定义。`prepare_*_user()` 会检查输入并保存计划；Aim 2 同时做精确 planning/reference 计算。`run_*_user()` 才开始生成患者并执行适用的分析。
 
 当前小例子是 debug/preview。Aim 1 的 supplied M 不是正式校准结果；Aim 2 preview 不执行独立验证。当前 Aim 1 尚不自动导出正式 Tables 3–7。需要审核底层规则时，再沿对应表进入 `R/`；日常用户无需读取 `development/`、`tests/` 或历史 audit。
+
+底层职责：`R/design/` 只负责试验规则和分析；`R/simulation/` 负责虚拟数据、
+单独 Stage 2／完整 trial 的执行和用户调度。随机分配、prediction draws 和
+bootstrap 仍属于设计方法。两个入口均只加载用户接口定义，不自动加载测试或
+pilot。
+
+未来 R package 的模块和公开函数见 [package API 计划](../docs/code_usage/PACKAGE_API_PLAN.md)。
+本轮没有重新打包或安装；既有 ZIP／安装包仍代表其原始版本。

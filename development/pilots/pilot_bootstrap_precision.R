@@ -276,7 +276,7 @@ pilot_analyze_bootstrap_prefixes <- function(trial, locked_ec, config, streams,
     summary$ci_width <- summary$ci_upper - summary$ci_lower
     summary$ci_width_difference_from_largest <- summary$ci_width - summary$ci_width[nrow(summary)]
     summary$decision_differs_from_largest <- summary$phi2 != summary$phi2[nrow(summary)]
-    sources <- c("R/design/prototype_analysis.R", "R/design/prototype_source.R", "development/pilots/pilot_bootstrap_precision.R")
+    sources <- c("R/design/final_analysis.R", "R/design/source_ps.R", "development/pilots/pilot_bootstrap_precision.R")
     output <- list(schema = "tsah_bootstrap_precision_pilot_v1", budgets = budgets,
       frozen_identity = frozen_identity, streams = streams, analyses = analyses,
       summary = summary, branch_banks = as.list(bank_store),

@@ -94,8 +94,9 @@ run_prototype_data_source_tests <- function() {
 }
 
 if (sys.nframe() == 0L) {
-  source("R/common/prototype_core.R")
-  source("R/simulation/prototype_data.R")
-  source("R/design/prototype_source.R")
+  source("R/common/runtime_support.R")
+  source("R/design/design_config.R")
+  source("R/simulation/data_generation.R")
+  source("R/design/source_ps.R")
   run_prototype_data_source_tests()
 }

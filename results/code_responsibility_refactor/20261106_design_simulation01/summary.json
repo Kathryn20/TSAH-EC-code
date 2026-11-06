@@ -1,0 +1,23 @@
+{
+  "source_changes": {
+    "add": 15,
+    "modify": 36,
+    "remove": 8
+  },
+  "responsibility_checks": 145,
+  "unchanged_function_ASTs": 56,
+  "loader_profiles": 7,
+  "scoped_test_files_passed": 8,
+  "parse_files": 60,
+  "historical_result_files_unchanged": 9366,
+  "named_RNG_state_comparisons": "identical",
+  "new_patients": 0,
+  "new_trials": 0,
+  "new_predictive_draws": 0,
+  "new_bootstrap_analyses": 0,
+  "formal_calibration": 0,
+  "formal_validation": 0,
+  "package_staging_build_install": 0,
+  "server_jobs_changed": 0,
+  "manuscript_commit": "f7494c47be9e8f1caee6365d8affeedfb35d93d6"
+}

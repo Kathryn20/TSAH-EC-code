@@ -1,10 +1,12 @@
 # Focused base-R tests for the EC forecast and baseline-only Stage 2 trajectory.
 # These are component/branch checks, not a repeated operating-characteristic run.
-source("R/common/prototype_core.R")
-source("R/simulation/prototype_data.R")
-source("R/design/prototype_source.R")
+source("R/common/runtime_support.R")
+source("R/design/design_config.R")
+source("R/simulation/data_generation.R")
+source("R/design/source_ps.R")
 source("R/design/design_recruitment.R")
-source("R/design/prototype_ec.R")
+source("R/design/ec_information.R")
+source("R/simulation/stage2_implementation.R")
 
 local({
   checks <- 0L

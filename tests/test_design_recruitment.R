@@ -1,9 +1,10 @@
 # D4-D5 checks use common design rules directly. No outcome generator or outer
 # simulation runner is loaded; deterministic baseline fixtures are test data.
-source("R/common/prototype_core.R")
-source("R/design/prototype_source.R")
+source("R/common/runtime_support.R")
+source("R/design/design_config.R")
+source("R/design/source_ps.R")
 source("R/design/design_recruitment.R")
-source("R/design/prototype_ec.R")
+source("R/design/ec_information.R")
 
 local({
   checks <- 0L

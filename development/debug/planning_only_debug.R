@@ -106,7 +106,7 @@ run_planning_only_debug <- function(run_id) {
     n_cc_plan = main$plan$n_cc_plan,
     initial_allocation = labels, debug_seed = seed, streams = streams,
     source_files = trial_batch_source_fingerprints(c(tsah_source_files("design"),
-      "R/simulation/prototype_data.R", "R/simulation/simulation_audit.R",
+      "R/simulation/data_generation.R", "R/simulation/simulation_audit.R",
       "R/simulation/simulation_replicates.R", "R/load_trial_runtime.R",
       "development/debug/planning_only_debug.R", "scripts/run/run_planning_only_debug.R")))
   .batch4_rds(provenance, file.path(root, "run_plan.rds"))

@@ -48,10 +48,11 @@ result <- run_aim2_user(plan_dir)
 Use a new output path and prespecified seed for each new task. Preparation computes
 exact PreP/reference quantities but no patients or bootstrap samples. If no rule
 advances through reference screening, execution reports that state without trials.
-The preview is test-only and performs no independent validation. Its legacy
-controller does not ingest `rng_registry_dir`; use an externally checked new seed
-and keep its saved schedule. The cross-machine formal registry guard is not
-automatically provided by this preview wrapper.
+The preview is test-only and performs no independent validation. The preview entry rejects non-NULL `rng_registry_dir` or `validation_seed` because
+the legacy preview controller would not use them. Use an externally checked new
+seed and keep its saved schedule. The formal cross-machine registry guard is
+not automatically provided by this preview. Unknown or missing configuration
+fields are rejected before dispatch.
 
 | Input | Meaning |
 |---|---|
@@ -112,3 +113,8 @@ Preview outputs cannot become formal evidence by changing labels or increasing a
 reported R. Independent validation uses fresh data without reselection; only that
 stage can support the formal Table 8 classification. See the
 [file map](CORE_CODE_MAP.md) for existing core functions.
+
+For a server job, place the same source/configure/prepare/run calls in your own
+job R script and invoke it with `Rscript --vanilla your_job.R` in the allocated
+compute session. Set `project` and any private library for that host; keep the
+source tree intact. This guide does not submit jobs or update an active deployment.

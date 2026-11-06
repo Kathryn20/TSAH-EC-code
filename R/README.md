@@ -1,24 +1,33 @@
-# Shared implementation
+# Core implementation
 
-Ordinary users start with `../user/simulation_aim1.R` or
-`../user/simulation_aim2.R`; see the [short guide](../user/README.md).
+Users start with the two entries in [user/](../user/README.md). Core functions
+are maintained once and grouped by responsibility.
 
-- `design/`: D1–D6 statistical and operational rules shared by both aims.
-- `simulation/`: data generation, Aim 1 packets, complete trials, batches, summaries and audit.
-- `calibration/`: candidate rules, reference screening, hybrid evidence and selection.
-- `validation/`: frozen-rule handoff and independent validation.
-- `reporting/`: saved-record Table 8 export.
-- `common/`: shared contracts and infrastructure.
-- `workflows/`: thin user controllers; no duplicated statistical rules.
+| Directory | Responsibility |
+|---|---|
+| `design/` | Trial decisions, EC prediction/screening/ESS, allocation/checkpoint/lock/top-up and ATE/bootstrap rules |
+| `simulation/` | DGP, synthetic review adapters, candidate consumption, Stage 2/complete trials, repeated runs, records/audit and source-side user controllers |
+| `calibration/` | Candidate/reference screening, complete-hybrid evidence and rule selection |
+| `validation/` | Frozen-rule checks, independent runs and classification |
+| `reporting/` | Table exports from saved records |
+| `common/` | Shared counts, dependencies, RNG, audit/error infrastructure |
 
-Core loaders and paths are preserved. `load_design.R` loads no DGP/controller;
-`load_trial_runtime.R` provides the clean complete-trial runtime. `load_aim1.R`
-provides the fixed-input four-method engine. Production-capable loaders remain
-`load_calibration.R` and `load_validation.R`; loading them does not establish
-readiness or execute trials. Other loaders preserve explicit historical/debug
-and pilot workflows.
+Random predictive draws, randomization and bootstrap are design methods. Generating
+virtual patient X/Y and driving those patients through the protocol is simulation.
+DGP outcome truth and synthetic EC review are never supplied by the design loader.
 
-See the [core-function map](../docs/code_usage/CORE_CODE_MAP.md) before reading
-individual files. `source_manifest.R` declares fingerprint coverage. Historical
-fingerprints are not translated to new paths, and prototype-named shared kernels
-remain active implementations.
+`load_design.R` loads only rules/analysis and legacy-compatible input contracts.
+`load_trial_runtime.R` adds the complete-trial simulation definitions.
+`load_aim1.R` adds shared fixed-input data and the four-method adapters.
+`load_calibration.R` and `load_validation.R` add their outer controllers; validation
+does not load candidate search. Imports do not execute patients, tests or pilots.
+
+`source_manifest.R` declares engine and future-package scopes. `package` includes
+the production engine, Aim 1 engine and Table 8; it excludes source-side user
+controllers and development files. `all` is a maintenance inventory, not a user
+loader or package scope. Old basenames resolve explicitly for compatible source
+loaders; saved historical plan fingerprints remain unchanged and stale plans stop.
+
+See the [function map](../docs/code_usage/CORE_CODE_MAP.md),
+[migration](../docs/code_usage/CODE_MIGRATION_20261106.md) and
+[future package API](../docs/code_usage/PACKAGE_API_PLAN.md).

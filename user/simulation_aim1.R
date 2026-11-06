@@ -30,5 +30,5 @@
   if (!file.exists(file.path(root, "R/load_aim1.R"))) stop("Aim 1 checkout is incomplete.")
   root
 })
-sys.source(file.path(.aim1_user_root, "R/workflows/aim1_user_runtime.R"),
+sys.source(file.path(.aim1_user_root, "R/simulation/aim1_user_runtime.R"),
            envir = environment())

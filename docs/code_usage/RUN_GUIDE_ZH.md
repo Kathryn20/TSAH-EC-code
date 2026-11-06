@@ -1,5 +1,7 @@
 # TSAH-EC R 代码使用与运行说明
 
+> 本文保留原批次／开发过程说明。当前使用入口见 [user guide](../../user/README.md)，当前函数位置见 [core map](CORE_CODE_MAP.md)，文件移动见 [migration](CODE_MIGRATION_20261106.md)。历史路径和结果不代表当前可执行来源。
+
 > 2026-10-28 目录迁移说明：当前路径与干净 runtime 入口见
 > [代码导航](../CODE_LAYOUT_GUIDE_ZH.md)。原 loader 和旧 scripts 命令入口保留兼容；
 > 本文的源码定位及2026-10-27状态说明保留为当时快照。已有冻结任务不能在新来源下静默续跑。

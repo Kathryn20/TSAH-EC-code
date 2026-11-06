@@ -1,0 +1,289 @@
+[
+  {
+    "path": "R/README.md",
+    "action": "modify",
+    "sha256": "a8125b95e488054a0b5fcc488f929c2ec7a1b9f22d4e4066bfa758415bfffef1"
+  },
+  {
+    "path": "R/common/runtime_support.R",
+    "action": "add",
+    "sha256": "3a37e959883a75be6f02797d664a98bf3a1969cce2fb08dd7af2ad39c1aa3a6e"
+  },
+  {
+    "path": "R/design/design_config.R",
+    "action": "add",
+    "sha256": "e081d54a412110d70676797b1504b2743826d01e8fdced7b18c086fb71ffd4ed"
+  },
+  {
+    "path": "R/design/ec_information.R",
+    "action": "add",
+    "sha256": "0f35021e5ddbffa2c2336c52feddd7edb2097f12a9428f77d9e2197a1974ed92"
+  },
+  {
+    "path": "R/design/final_analysis.R",
+    "action": "add",
+    "sha256": "384a37349f5c70031190a7d1e116f5efc7ab9c8e8d7906fdab51a4744074201f"
+  },
+  {
+    "path": "R/design/matching_planning.R",
+    "action": "add",
+    "sha256": "3005144aecc75abd93de67988047c0bf040ed9676c503fc59804cbc4193fc6d7"
+  },
+  {
+    "path": "R/design/source_ps.R",
+    "action": "add",
+    "sha256": "6bfbbaf48f49a801480a9f088cfc17a566ab50839c49206dfcea3dec68a3a5d2"
+  },
+  {
+    "path": "R/load_aim1.R",
+    "action": "modify",
+    "sha256": "11b8d0521cc3f0e1cc206d68d57e867a980de933b0c746781a2017dea42c7105"
+  },
+  {
+    "path": "R/load_design.R",
+    "action": "modify",
+    "sha256": "de9964b4d5549e7c00dbb974590139d9ffdab6c63c354394d0749fe34d507260"
+  },
+  {
+    "path": "R/load_fixed_input_prototype.R",
+    "action": "modify",
+    "sha256": "b0f535341eed103f6a3b069c656735ea0eb49e2a1125805b835441dcd86d0395"
+  },
+  {
+    "path": "R/load_precision11_pilot.R",
+    "action": "modify",
+    "sha256": "0549b9326dcd9bcd05cf943fdc41a714069f7db3e3cfe0496fefe5cd75884e24"
+  },
+  {
+    "path": "R/load_simulation.R",
+    "action": "modify",
+    "sha256": "ce385a16f74ce87922c9b267b70ec4162b5c1db7fe7c21d10af3adfe7bb6c735"
+  },
+  {
+    "path": "R/load_trial_runtime.R",
+    "action": "modify",
+    "sha256": "882217118a756d0215271cf2f5c2d86a078b241eceadb62e41d6671ccebb80a7"
+  },
+  {
+    "path": "R/load_true_x_pilot.R",
+    "action": "modify",
+    "sha256": "0d4fd8cd14f3bd460d54f29aab819ec3a5328eab06456b5553baa471a391966e"
+  },
+  {
+    "path": "R/simulation/aim1_plan.R",
+    "action": "modify",
+    "sha256": "fbb307b26639869f7719e3101c58c59d44f1536a2ef967c28cc43ca6f8411dbc"
+  },
+  {
+    "path": "R/simulation/aim1_user_runtime.R",
+    "action": "add",
+    "sha256": "c1a0166159966f76e2a614863e4be964bd9c2895bc065a09dff4ff14500bae9c"
+  },
+  {
+    "path": "R/simulation/aim2_user_runtime.R",
+    "action": "add",
+    "sha256": "69f57f4ef18ea9fcb6c55e8260b0c598fb3b04815b5b907eb970443e9a859537"
+  },
+  {
+    "path": "R/simulation/data_generation.R",
+    "action": "add",
+    "sha256": "35d0b0d4f020c53a5f7a090ac261498879294a4bdd719496f96bf46e3b66f902"
+  },
+  {
+    "path": "R/simulation/production_runtime.R",
+    "action": "add",
+    "sha256": "f3aecf48cd2a4f562a033237db34ce5219a9e6b96710c99b5ea0dad1b63fe8d6"
+  },
+  {
+    "path": "R/simulation/stage2_comparators.R",
+    "action": "add",
+    "sha256": "297f0538014fbe2a01682c8e5cdd3377003e192c36b94ddbc3cd7f9ab20cb605"
+  },
+  {
+    "path": "R/simulation/stage2_implementation.R",
+    "action": "add",
+    "sha256": "706a4a90b603b242daae5cdbe20d5c5282fb5c04f19545a86fb602f92a8a94e2"
+  },
+  {
+    "path": "R/source_manifest.R",
+    "action": "modify",
+    "sha256": "a7dd8d5646fc24cc498aa348c40da1955021954b7523a4f2dce8435da54c83d2"
+  },
+  {
+    "path": "README.md",
+    "action": "modify",
+    "sha256": "d3736cb8a68de0cbdf31be8a4a5e5ddfa6fb5f82132a09a7f7df4d0c11a25557"
+  },
+  {
+    "path": "development/debug/planning_only_debug.R",
+    "action": "modify",
+    "sha256": "abc56c383cdba2dd8a291c4aca636651b5aaaae8125377257d2517d4ec4dcf4f"
+  },
+  {
+    "path": "development/pilots/pilot_bootstrap_precision.R",
+    "action": "modify",
+    "sha256": "25699805bc5fc4bf5013534395e115ff8b78a593708d920272f50ea85986d3e1"
+  },
+  {
+    "path": "docs/code_usage/AIM1_INTERFACES_DEBUG_ZH.md",
+    "action": "modify",
+    "sha256": "bc170836ee304a0da9990fa318181e6e31d9004f7bc3d1c7b316d1b8ffa45d44"
+  },
+  {
+    "path": "docs/code_usage/AIM1_USER_MANUAL_EN.md",
+    "action": "modify",
+    "sha256": "9aa7e73ca577eabfc69a9624639aa3778c505814f271bbd02d32c69674704b7c"
+  },
+  {
+    "path": "docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md",
+    "action": "modify",
+    "sha256": "ecede333ea18bd66f11570875e1e981584d08fcf5a19a1e15d3c317ee69b0c3f"
+  },
+  {
+    "path": "docs/code_usage/CODE_MIGRATION_20261106.md",
+    "action": "add",
+    "sha256": "7d23e05a1c5da5de8c850704c2bb72787779d706473250a1d9bd868c737ef483"
+  },
+  {
+    "path": "docs/code_usage/CORE_CODE_MAP.md",
+    "action": "modify",
+    "sha256": "6d0d3d91405fa50cad61d946999c53fb3807efe660cc1fb8f18b9c97f00e4b2e"
+  },
+  {
+    "path": "docs/code_usage/PACKAGE_API_PLAN.md",
+    "action": "add",
+    "sha256": "feb6844110954ef7d1bd8c273e3aa591ea9b4810604a30de16f05c84c521cf33"
+  },
+  {
+    "path": "docs/code_usage/RUN_GUIDE_ZH.md",
+    "action": "modify",
+    "sha256": "99b08c6554014272b74b2ca4043d4b3de5a9aed7174f29be58e4463cb303707c"
+  },
+  {
+    "path": "scripts/package/README.md",
+    "action": "modify",
+    "sha256": "7f134ace67b8df62fcdac5a5038f848d028be8b66cb06aade6804bbe2ef7162c"
+  },
+  {
+    "path": "scripts/package/installed_runtime.R",
+    "action": "modify",
+    "sha256": "9a040db155080cd67e7dc01ad2bbbf828b093e05dcede9203eb366f4566b1b4b"
+  },
+  {
+    "path": "scripts/package/stage_tsahec.R",
+    "action": "modify",
+    "sha256": "1d947808a5c7af79b388e9b476572354788244d9baf169de50630dc132a906b0"
+  },
+  {
+    "path": "scripts/restore_audit_rds.R",
+    "action": "modify",
+    "sha256": "7bc7d05f11266d65011735f53f1bbaf882c4147a23a14842f0aa3a75d43ae591"
+  },
+  {
+    "path": "tests/test_aim1_methods.R",
+    "action": "modify",
+    "sha256": "b43bb1a580d66ef63d1f4b7259fe4e5165c289b7bbb73cd90cb72b9e1d0eee79"
+  },
+  {
+    "path": "tests/test_aim1_user_entry.R",
+    "action": "modify",
+    "sha256": "23ca6942c48ad6b4770e11fdf657ee3c3dfd9ee1e240d4a7f30d7173f0ba9d2d"
+  },
+  {
+    "path": "tests/test_aim2_user_entry.R",
+    "action": "modify",
+    "sha256": "12cfe28e7ce356f780fc635c8c70f4c13bce61eb33eab2170aec3b07c9d4dba9"
+  },
+  {
+    "path": "tests/test_code_layout.R",
+    "action": "modify",
+    "sha256": "f94ec4bc670a8befa0699f9d25d5c63265d332f6c2dc8cb465b1bb5ae32ea89f"
+  },
+  {
+    "path": "tests/test_design_recruitment.R",
+    "action": "modify",
+    "sha256": "ae861f366e25ea19009c658e2d2ac9de722c864566590a9b5fcc3da99386744e"
+  },
+  {
+    "path": "tests/test_production_runtime.R",
+    "action": "modify",
+    "sha256": "0cdd133ee3bd11391a094f509c98ceaec10c78fc7ca80a71b101b85a27a38077"
+  },
+  {
+    "path": "tests/test_prototype_analysis.R",
+    "action": "modify",
+    "sha256": "ab7e209801ada4a27169eef9f7cae4c0f1d840d0cfeb96774306a2acf44fa055"
+  },
+  {
+    "path": "tests/test_prototype_data_source.R",
+    "action": "modify",
+    "sha256": "9dd8e7943d83fb2fe272f93bc43b9d2d66885e27ac5d40a2b812091ddb5d76df"
+  },
+  {
+    "path": "tests/test_prototype_ec.R",
+    "action": "modify",
+    "sha256": "2af977f1458684036e6826eb3bb57e350bb1a411329d7783d368d2fbe72579bb"
+  },
+  {
+    "path": "tests/test_simulation_data.R",
+    "action": "modify",
+    "sha256": "e7cb91f3e5e490053061389f37104f776737e9603f6b015275f1dd3b68205e90"
+  },
+  {
+    "path": "tests/test_source_responsibilities.R",
+    "action": "add",
+    "sha256": "9e692ee0b2d2e0ab44b489ac48d1dd3043359ecd469bcaed32b1cf8256b41d4b"
+  },
+  {
+    "path": "tests/test_stage1_fixture_shape.R",
+    "action": "modify",
+    "sha256": "c09fafdebbe06770e282530796291cd34c07e07718ce1012dee40e5a6d4f0334"
+  },
+  {
+    "path": "user/README.md",
+    "action": "modify",
+    "sha256": "9c85b5d8477d1703dba607c6a394dbbdde75d529566eb715cdc9954f9f180351"
+  },
+  {
+    "path": "user/simulation_aim1.R",
+    "action": "modify",
+    "sha256": "1323ef7ebb16b52a3530bf38c1861928cf44260bbd9a518cde5b0aa07048f540"
+  },
+  {
+    "path": "user/simulation_aim2.R",
+    "action": "modify",
+    "sha256": "06f8b9f84e3194385647f5ecf29100b19340d483c88fb2c2e96b10a533c5a59f"
+  },
+  {
+    "path": "R/common/production_runtime.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/common/prototype_core.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/design/aim1_methods.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/design/prototype_analysis.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/design/prototype_ec.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/design/prototype_source.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/simulation/prototype_data.R",
+    "action": "remove"
+  },
+  {
+    "path": "R/workflows/aim1_user_runtime.R",
+    "action": "remove"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "test": "tests/test_design_interfaces.R",
+    "exit_code": 0,
+    "seconds": 0.20285137498285621,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_design_interfaces.log",
+    "output": "Design loader/reference interface checks passed: 5 checks\n"
+  },
+  {
+    "test": "tests/test_design_recruitment.R",
+    "exit_code": 0,
+    "seconds": 1.160484042018652,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_design_recruitment.log",
+    "output": "Design recruitment checks passed: 62 \n"
+  },
+  {
+    "test": "tests/test_matching_selector.R",
+    "exit_code": 0,
+    "seconds": 0.20796820800751448,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_matching_selector.log",
+    "output": "Matching selector checks passed: 14 deterministic checks.\n"
+  },
+  {
+    "test": "tests/test_aim1_methods.R",
+    "exit_code": 0,
+    "seconds": 0.3862335419980809,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_aim1_methods.log",
+    "output": "PASS: Aim 1 comparator contracts, shared-bank capture/default regression and expected failures\n"
+  },
+  {
+    "test": "tests/test_aim1_interfaces.R",
+    "exit_code": 0,
+    "seconds": 1.485295124934055,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_aim1_interfaces.log",
+    "output": "Aim 1 execution stopped; saved snapshot: /private/var/folders/jw/tmw996hd0r59x6f2j7cg53gr0000gn/T/RtmpodZziC/aim1_interface_contract_1596725567ccf/stable_lambda050__H1__00001/failure.rds\nAim 1 interface checks passed: 50 ; mock packets: 1 ; mock analyzer faults: 1 ; actual clinical/DGP/prediction/bootstrap executions: 0.\n"
+  },
+  {
+    "test": "tests/test_aim1_user_entry.R",
+    "exit_code": 0,
+    "seconds": 0.24458175001200289,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_aim1_user_entry.log",
+    "output": "Prepared 2 fixed-input packets / 8 method executions. Prior RNG checks cover only the supplied schedule files.\nPrepared 2 fixed-input packets / 8 method executions. Prior RNG checks cover only the supplied schedule files.\nPrepared 2 fixed-input packets / 8 method executions. Prior RNG checks cover only the supplied schedule files.\nPrepared 2 fixed-input packets / 8 method executions. Prior RNG checks cover only the supplied schedule files.\nPASS: Aim 1 user entry, identities, audit hashes, completed-task resume and stop-on-error (mock records only).\n"
+  },
+  {
+    "test": "tests/test_aim2_user_entry.R",
+    "exit_code": 0,
+    "seconds": 0.16459895798470825,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_aim2_user_entry.log",
+    "output": "PASS: Aim 2 definitions, configuration and mocked dispatch; zero searches/trials.\n"
+  },
+  {
+    "test": "tests/test_table8_export.R",
+    "exit_code": 0,
+    "seconds": 0.3586992910131812,
+    "log": "results/code_responsibility_refactor/20261106_design_simulation01/local_checks/test_table8_export.log",
+    "output": "Table 8 checks passed for 10 historical records, incomplete enrollment, early stops, and synthetic classification.\n"
+  }
+]

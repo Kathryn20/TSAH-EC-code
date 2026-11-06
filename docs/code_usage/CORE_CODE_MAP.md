@@ -1,42 +1,45 @@
-# Core code map
+# Core function map
 
-This map names files in the full maintenance repository. A minimal user
-distribution includes Aim 1 source dependencies and the unchanged Aim 2 runner;
-Aim 2 uses the installed package, whose retained source is available at
-`system.file("source", package="tsahec")`.
+Start at one user file, then follow the functions below. Public function names
+remain unchanged; scientific functions are implemented once. The table names
+maintained repository files. An existing installed package retains its own source
+version until a separate build/install task.
 
-The user files collect inputs and dispatch existing functions. Statistical and
-operational rules remain in the modules below; no second design engine is copied
-into `user/`.
-
-| Task | Main functions | Maintained source |
+| Task | Main functions | File |
 |---|---|---|
-| Aim 1 configuration and frozen task plan | `prepare_aim1_plan()` | `R/simulation/aim1_plan.R` |
-| Aim 1 shared packet and four-method execution | `run_aim1_replicate()`, `.aim1_build_packet()` | `R/simulation/aim1_replicate.R` |
-| Aim 1 matching/planning-only adapters | `aim1_matching_plan()`, `aim1_implement_matching()`, `aim1_implement_planning_only()` | `R/design/aim1_methods.R` |
-| Aim 1 one-row method record | `aim1_method_record()` | `R/simulation/aim1_records.R` |
-| Joint Stage 1 baseline/outcome generation | `generate_stage1_cohort()` | `R/simulation/simulation_data.R` |
-| Stage 1 decision | `stage1_gate()` | `R/design/design_stage1.R` |
-| PoP, PreP and minimum target | `posterior_superiority()`, `predictive_probability()`, `select_target_size()` | `R/design/planning_helpers.R` |
-| Complete mapping, integrity lock and query | `build_design_target_map()`, `freeze_target_map()`, `query_target_size()` | `R/design/design_target_size.R` |
-| EC prediction, ESS and CC target | `plan_ec_information()` | `R/design/prototype_ec.R` |
-| Source PS, source odds and weighting | `fit_prototype_source()` and related score/weight helpers | `R/design/prototype_source.R` |
-| Recruitment, checkpoint, lock/top-up | `implement_stage2()`, `reassess_lock_topup()` | `R/design/prototype_ec.R`, `R/design/design_recruitment.R` |
-| Final ATE and whole-analysis fallback | `analyze_locked_stage2()` | `R/design/prototype_analysis.R` |
-| Baseline/outcome DGP | `generate_prototype_data()`, `draw_prototype_outcomes()` | `R/simulation/prototype_data.R` |
+| Current primary settings | `design_reference_parameters()` | `R/design/design_reference.R` |
+| Legacy-compatible input object/contracts | `prototype_config()`, `validate_prototype_config()` | `R/design/design_config.R` |
+| Stage 1 gate | `stage1_gate()` | `R/design/design_stage1.R` |
+| PoP / PreP / minimum M | `posterior_superiority()`, `predictive_probability()`, `select_target_size()` | `R/design/planning_helpers.R` |
+| Complete planning map | `build_target_map()`, `evaluate_target_map()` | `R/design/target_size_planning.R` |
+| Mapping seal / validation / query | `build_design_target_map()`, `freeze_target_map()`, `query_target_size()` | `R/design/design_target_size.R` |
+| Source PS / source odds | `fit_prototype_source()`, `prototype_source_scores()`, `source_odds_weights()` | `R/design/source_ps.R` |
+| EC forecast / screening / ESS / initial CC | `plan_ec_information()` | `R/design/ec_information.R` |
+| Nearest-neighbor selection | `.matching_ec_indices()` | `R/design/matching_selector.R` |
+| Matching forecast | `aim1_matching_plan()` | `R/design/matching_planning.R` |
+| Allocation / checkpoint / lock / top-up rules | `design_initial_allocation()`, `design_checkpoint_index()`, `reassess_lock_topup()` | `R/design/design_recruitment.R` |
+| Final ATE / bootstrap / whole-analysis fallback | `analyze_locked_stage2()` | `R/design/final_analysis.R` |
+| DGP truth / baselines / outcomes | `generate_prototype_data()`, `draw_prototype_outcomes()` | `R/simulation/data_generation.R` |
+| Stage 1 joint X/Y / Stage 2 baseline interface | `generate_stage1_cohort()`, `make_stage2_compat_config()` | `R/simulation/simulation_data.R` |
+| Support Stage 2 simulation adapter | `implement_stage2()` | `R/simulation/stage2_implementation.R` |
+| Matching / planning-only simulation adapters | `aim1_implement_matching()`, `aim1_implement_planning_only()` | `R/simulation/stage2_comparators.R` |
+| Aim 1 frozen plan | `prepare_aim1_plan()` | `R/simulation/aim1_plan.R` |
+| Aim 1 shared packet / outcome pairing / execution | `run_aim1_replicate()` | `R/simulation/aim1_replicate.R` |
+| Aim 1 scalar records | `aim1_method_record()` | `R/simulation/aim1_records.R` |
 | Complete two-stage trial | `simulate_complete_trial()` | `R/simulation/simulate_complete_trial.R` |
-| Repetition/resume | `prepare_trial_batch()`, `run_trial_batch()` | `R/simulation/simulation_replicates.R` |
-| Decision and enrollment summaries | `summarize_trial_records()` | `R/simulation/simulation_summary.R` |
-| Candidate generation and reference screening | `prepare_calibration_candidates()` | `R/calibration/calibration_candidates.R` |
-| Formal hybrid evidence producer | `prepare_hybrid_calibration()`, `run_hybrid_calibration()` | `R/calibration/calibration_production.R` |
-| Evidence verification/frozen handoff | `adapt_calibration_evidence()`, `freeze_calibration_winner()` | `R/calibration/calibration_handoff.R`, `R/validation/validation_frozen.R` |
-| Independent validation dispatch/classification | production validation entry and assessment helpers | `R/validation/validation_production.R`, `R/validation/validation_assessment.R` |
+| Qualified production simulation adapter | `simulate_production_trial()` | `R/simulation/production_runtime.R` |
+| Batch / resume | `prepare_trial_batch()`, `run_trial_batch()` | `R/simulation/simulation_replicates.R` |
+| Decision / enrollment summaries | `summarize_trial_records()` | `R/simulation/simulation_summary.R` |
+| Candidate / reference screening | `prepare_calibration_candidates()` | `R/calibration/calibration_candidates.R` |
+| Hybrid calibration | `prepare_hybrid_calibration()`, `run_hybrid_calibration()` | `R/calibration/calibration_production.R` |
+| Evidence / frozen winner | `adapt_calibration_evidence()`, `freeze_calibration_winner()` | `R/calibration/calibration_handoff.R` |
+| Independent validation plan / assessment | `make_independent_validation_plan()`, `.assess_independent_validation()` | `R/validation/validation_production.R` |
 | Table 8 export | `export_table8()` | `R/reporting/table8_export.R` |
 
-`R/load_aim1.R`, `R/load_design.R`, `R/load_trial_runtime.R`,
-`R/load_calibration.R` and `R/load_validation.R` are developer loaders. Ordinary
-users start with the two files in `user/`.
+The source-side `*_user_runtime.R` files provide config/prepare/run adapters, not
+scientific kernels. They are excluded from package imports and engine scopes.
+Tests, debug fixtures and pilot controllers are not loaded by ordinary user entries.
 
-The installed Aim 2 runtime is staged from canonical modules with documented
-package adapters. Its immutable provenance is part of each run. New repository
-sources do not silently update an already installed package or a running job.
+`prototype_config()` retains historical debug defaults for compatibility. Current
+primary settings come from `design_reference_parameters()` and explicit plans;
+the old constructor is not the primary study configuration.
