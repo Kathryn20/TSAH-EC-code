@@ -30,7 +30,7 @@ implementation. Existing core paths and compatibility loaders are retained.
 
 Aim 1 supports the stable-baseline four-method fixed-input workflow, shared
 prediction banks and outcomes paired by patient ID plus arm. Its `M` is currently
-labelled `supplied_debug`. Formal Aim 2 winner handoff, the shifted-baseline
+labelled. Formal Aim 2 winner handoff, the shifted-baseline
 profile and the final Tables 3–7 exporters remain separate development tasks.
 
 Aim 2 reuses the installed-package runner for preview or qualified formal
