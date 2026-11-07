@@ -1,33 +1,67 @@
 # Simulation Aim 1
 
-Aim 1 holds `x` and `M` fixed and compares Support, Matching, Planning-only and
-randomized-only RCT. One replicate uses shared baselines and one working Source
-PS + Normal prediction bank. Outcomes are paired by patient ID and arm; each
-method retains its own recruitment, EC lock and bootstrap analysis.
+Aim 1 fixes `x` and `M` and compares four Stage 2 methods. Stage 1 baselines are
+generated unconditionally, with x supplied separately: no Stage 1 outcomes, gate
+or M search is run. These fixed-input evaluations do not estimate q_j(x,m)
+conditional on a realized response count or complete-design pi+ probabilities.
+
+| Method | Planning | Recruitment and EC lock |
+|---|---|---|
+| Support | Working Source PS + Normal prediction with support screening | Checkpoint reassessment/lock and capped CC top-up |
+| Matching | Same fitted Source PS and Normal bank; matching replaces screening | Matching at its checkpoint, EC lock and capped CC top-up |
+| Planning-only | Shares the Support forecast and initial allocation labels | Completes planned recruitment, then screens/locks EC; no interim reassessment or top-up |
+| Randomized-only RCT | No EC planning | M E + M CC; no EC lock |
+
+Within a replicate, methods share historical data and the candidate baseline
+sequence. All four methods complete baseline-only recruitment and any applicable
+EC lock before the common outcome bank is opened. Outcomes are paired by ID **and arm**; changed assignments
+need not yield the same Y. Bootstrap streams are method-specific. EC usability
+reviews use the simulation's DGP harmonization assumption, not a clinical
+exchangeability assessment.
 
 ## Load
 
-Keep the supplied source tree intact. Install dependencies once if needed:
+Use the latest complete source checkout and preserve its directory structure.
+Existing ZIPs were not rebuilt by the refactor; use a distribution only when it
+explicitly matches the intended source version. Install dependencies once if needed:
 
 ```r
 install.packages(c("brglm2", "detectseparation", "jsonlite"))
 ```
 
-Set `project` to the repository or clean user distribution, then load the entry:
+Change `project` to the checkout's location; add any private library first:
 
 ```r
-project <- path.expand("~/Desktop/TSAH-EC-user")
-# If dependencies are in a private library, add it with .libPaths() first.
+project <- path.expand("~/Desktop/TSAH-EC-code")
+# Example, if dependencies are in this private library:
+# .libPaths(c(path.expand("~/Library/R/tsahec-library"), .libPaths()))
 source(file.path(project, "user", "simulation_aim1.R"))
 ```
 
-This defines functions without generating patients. Aim 1 uses repository sources;
-its new functions are not exports of the existing installed `tsahec 0.1.0`.
+Loading defines interfaces only; it generates no patients and runs no tests or
+pilots. Aim 1 uses repository sources. These new APIs are not exports of the
+existing installed `tsahec 0.1.0` package.
 
 ## Configure → prepare → run
 
-Use a new output path and a seed not reserved by another task. Supply the relevant
-prior RNG schedule CSVs from both local and server runs.
+Choose a new output directory and a prespecified seed not reserved by another
+task. Collect applicable local/server schedule CSVs; only supplied files are
+checked, and each must contain `rng_state`. For example, after copying schedules
+into a registry directory:
+
+```r
+registry <- path.expand("~/tsahec_runs/prior_rng")
+prior_csv <- list.files(
+  registry, pattern = "^(rng_schedule|rng_streams)[.]csv$",
+  recursive = TRUE, full.names = TRUE
+)
+# Confirm this list includes the applicable local and server reservations.
+prior_csv
+```
+
+An empty list checks no previous schedules; it is appropriate only when there
+are no applicable reservations. The seed below is an example, not a guarantee
+of cross-machine independence. Replace the output/seed for an unrelated new task.
 
 ```r
 cfg <- aim1_config(
@@ -35,70 +69,113 @@ cfg <- aim1_config(
   master_seed = 2026110607L,
   manuscript_commit = "f7494c47be9e8f1caee6365d8affeedfb35d93d6",
   x = 41L, M = 140L, n_H = 230L,
-  R = 1L, scenario_ids = "H1", lambda = .50,
+  scenario_ids = "H1", R = 1L, lambda = .50,
   B = 100L, B_boot = 100L,
-  prior_rng_schedule_files = character() # replace with applicable CSV paths
+  prior_rng_schedule_files = prior_csv
 )
 plan_dir <- prepare_aim1_user(cfg)
-# Preparation saves the plan/tasks/RNG schedule; it does not generate patients.
+```
+
+Preparation checks inputs and saves the plan, task list, truth and named RNG
+states. It generates no patients, predictive cohorts or bootstrap samples.
+The following call starts execution:
+
+```r
 result <- run_aim1_user(plan_dir)
 ```
 
-An empty prior list checks no previous schedules; it is only appropriate when
-there are no applicable prior reservations. The seed shown is an example, not a
-cross-machine registry guarantee. Do not reuse it for an unrelated new task.
-
 | Input | Meaning |
 |---|---|
-| `x`, `M` | Supplied Stage 1 response count and positive Stage 2 E/control-information target; no M search occurs |
-| `n_H` | Historical candidate count; primary setting 230; 280 remains exploratory |
-| `R` | Packets per scenario; each packet executes all four methods |
-| `scenario_ids` | `"H0"`, `"H1"`, or both |
-| `lambda` | Aligned historical-mixture fraction, not selected EC fraction |
-| `B` | Predictive cohorts in the shared planning bank |
-| `B_boot` | Requested bootstrap resamples per final analysis branch |
-| `master_seed`, prior schedules | Prespecified root stream and reuse checks |
-| `manuscript_commit` | Exact scientific source reference, retained in the plan |
+| `x`, `M` | Supplied Stage 1 response count and positive Stage 2 E/control-information target; M is not total Stage 2 enrollment |
+| `n_H`, `lambda` | Historical candidate count and aligned-mixture fraction; primary n_H=230, while 280 remains exploratory |
+| `scenario_ids` | Stable primary H0: p_E=p_C=.45, ATE=0; H1: p_E=.60, p_C=.45, ATE=.15. Use `c("H0", "H1")` for both |
+| `R` | Packets per scenario; each packet runs all four methods. R=10 with both scenarios gives 20 packets / 80 method analyses |
+| `B`, `B_boot` | Predictive cohorts in the shared planning bank; requested bootstrap draws per analysis branch |
+| `master_seed`, prior schedules | Prespecified root seed and component-state reuse checks against supplied CSVs |
+| `manuscript_commit` | Manuscript reference matching the run's scientific specification, retained in the plan |
 
-Current rules fix `n_S=68`, continuation `x=29:44`, stable baselines,
-`p0=.45`, `p1=.60`, `kappa=.50`, `rho_min=.10`, `xi=.50`, and
-`alpha_star=.05`. The constructor records these rules explicitly. Changing
-unsupported scientific settings is rejected. Eta, theta_U and Beta priors belong
-to Aim 2 planning and are not inputs to this fixed-M workflow.
+Current rules fix n_S=68, continuation x=29:44, stable baselines, p0=.45, p1=.60,
+kappa=.50, rho_min=.10, xi=.50 and alpha_star=.05. Unsupported changes are rejected.
+Eta, theta_U and Beta priors belong to Aim 2 planning, not this fixed-M interface.
 
 ## Read the output
 
-The output root contains the saved plan, complete requested task list, RNG
-schedule, task status and combined method records. Every completed packet has its
-own original data, allocation, lock, outcomes, final results, bootstrap indices
-and audit manifest. The combined records are the starting point for summaries;
-keep unavailable quantities as missing rather than replacing them with zero.
+```r
+result$task_status
+result$method_records[, c(
+  "method", "planning_ess", "n_cc_plan", "n_e_final", "n_cc_final",
+  "ess_op", "ess_lock", "final_ec_ess", "N2", "ate", "se",
+  "ci_lower", "ci_upper", "ci_available", "phi2", "analysis_status"
+)]
+```
 
-Support/Matching have operational ESS at their checkpoint. Planning-only has
-end-of-enrollment lock ESS, with operational ESS not applicable. RCT has no EC
-ESS; its CC-only analysis is by design and is not a fallback. A valid empty EC
-pool has ESS=0; unavailable ESS remains missing and recruitment credit is zero.
+| Location under `plan_dir` | Contents |
+|---|---|
+| `user_plan.rds`, `user_context.rds`, `rng_schedule.csv` | Frozen inputs/tasks, entry identity and RNG schedule |
+| `task_status.csv` | Status of every requested packet |
+| `method_records.csv` | Combined method rows, written only after all packets complete |
+| `<task_id>/` | `replicate.rds`, `shared_packet.rds` and `artifact_manifest.csv`: packet result, common data/prediction bank and audit hashes |
+| `<task_id>/methods/<method>/result.rds` | Recruitment/lock, outcomes, final analysis, bootstrap indices and audit |
 
-To resume the same saved task, call `run_aim1_user(plan_dir, resume=TRUE)`.
-Only verified complete packets are skipped. Partial or failed packet directories
-stop for investigation and are not overwritten or silently restarted.
+Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
+`final_weights.csv`, `bootstrap_draws.csv` and `outcome_pairing.csv`. Bootstrap
+indices are retained in the RDS analysis object, not the draw-summary CSV.
 
-## Scope and implementation
+| Fields | Interpretation |
+|---|---|
+| `planning_ess`, `n_cc_plan` | Forecast EC information and initial CC target |
+| `ess_op`, `ess_lock`, `final_ec_ess` | Checkpoint, membership-lock and final-analysis EC information |
+| `delta_ess`, `ess_below_plan` | Operational minus planning ESS, and whether that paired difference is negative; only applicable to Support/Matching |
+| `N2`, `saved_n_vs_rct`, `saving_pct_vs_rct` | Stage 2 enrollment n_E+n_CC; savings 2M−N2 and 100(1−N2/(2M)). Stage 1 and historical patients are excluded |
+| `ate`, `se`, `ci_lower`, `ci_upper` | Risk-difference estimate, bootstrap SE and two-sided **90% Wald CI** at alpha_star=.05; `ci_level` records the level |
+| `p_one_sided`, `phi2` | One-sided p-value and comparative decision; phi2=1 indicates rejection |
+| `analysis_status`, `ci_available`, `fallback_reason` | Analysis/inference status, interval availability and reason for EC non-use or fallback |
 
-The current wrapper runs the stable `supplied_debug` workflow. It does not
-establish a qualified M handoff, implement the shifted-baseline scenario, or
-export final manuscript Tables 3–7. Fixed-input rejection rates are not complete
-two-stage pi+ or Type I error/power estimates. A known internal conduct-failure
-snapshot gap also remains a separate repair before formal batch deployment.
+Planning-only has no operational ESS; `ess_lock` is measured after recruitment.
+RCT has no EC ESS and uses CC-only analysis by design. Valid empty pools have
+ESS=0 in planning/operational/lock records; unavailable ESS remains NA with zero
+recruitment credit where applicable. Final CC-only analysis has `final_ec_ess=NA`
+because ECs are not used. Do not replace these missing values with zero.
 
-The short user entry loads `R/simulation/aim1_user_runtime.R`; scientific
-functions stay in the design and simulation modules.
+EC methods retain whole-analysis CC-only fallback: a hybrid numerical/inference
+failure causes recomputation of the CC-only point estimate and complete bootstrap.
+Failed hybrid draws are retained; branches are not mixed. Attempted/valid draw
+counts are recorded separately by branch, so total attempts can exceed B_boot.
+If CC-only inference is also unavailable, `analysis_status="no_valid_inference"`,
+phi2=0 and SE/CI/p are missing; this is distinct from valid non-rejection.
+
+One row represents one method in one packet. Summaries retain requested task counts and
+disclose evaluable counts; CI coverage uses valid intervals, while CI availability
+uses requested packets per method/scenario. The four paired methods are not four
+independent replicates.
+
+## Running boundaries
+
+Software/data errors stop execution and preserve status plus `user_failure.rds`
+at the root and, when available, `<task_id>/failure.rds`. Earlier complete packet
+audits remain; the root combined CSV may not exist. Do not present successful
+packets alone as the complete requested R.
+
+`run_aim1_user(plan_dir, resume=TRUE)` verifies/skips complete packets and runs
+unstarted ones under the original plan. Partial/failed packets are not retried.
+Keep the output location, source, runtime and prior registry unchanged; changing
+R, M, budgets or seed requires a new plan. Completed packet audits are sealed:
+save later plots/summaries elsewhere rather than adding files to those directories.
+
+This source-side runner is serial: use **one controller per plan directory**.
+For a server job, put the same source/configure/prepare/run calls in a job script
+and invoke `Rscript --vanilla your_job.R` in the allocated compute session. Set
+the host's project/library paths; this is not a Slurm-array dispatcher and does
+not update active deployments.
+
+## Current scope
+
+Runs are stable-baseline `supplied_debug` evaluations. Qualified Aim 2 M handoff,
+the shifted-baseline scenario and final Tables 3–7 exporters are not implemented
+here. Fixed-input Stage 2 rejection performance does not certify complete-design
+calibration. The known internal conduct-error snapshot gap remains a separate
+repair before formal batch deployment.
 
 Core path: `prepare_aim1_plan()` → `run_aim1_replicate()` → shared packet →
-four conduct paths → ID/arm outcome bank → `analyze_locked_stage2()` →
-`aim1_method_record()`. See the [file map](CORE_CODE_MAP.md).
-
-For a server job, place the same source/configure/prepare/run calls in your own
-job R script and invoke it with `Rscript --vanilla your_job.R` in the allocated
-compute session. Set `project` and any private library for that host; keep the
-source tree intact. This guide does not submit jobs or update an active deployment.
+four outcome-blind conduct paths → ID/arm outcomes → `analyze_locked_stage2()` →
+`aim1_method_record()`. See the [function/file map](CORE_CODE_MAP.md).
