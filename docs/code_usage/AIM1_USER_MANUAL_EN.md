@@ -87,9 +87,6 @@ result <- run_aim1_user(plan_dir)
 | `master_seed`, prior schedules | Prespecified root seed and component-state reuse checks against supplied CSVs |
 | `manuscript_commit` | Manuscript reference matching the run's scientific specification, retained in the plan |
 
-Current rules fix n_S=68, continuation x=29:44, stable baselines, p0=.45, p1=.60,
-kappa=.50, rho_min=.10, xi=.50 and alpha_star=.05. Unsupported changes are rejected.
-Eta, theta_U and Beta priors belong to Aim 2 planning, not this fixed-M interface.
 
 ## Read the output
 
