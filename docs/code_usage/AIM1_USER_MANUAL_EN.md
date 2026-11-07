@@ -54,8 +54,7 @@ prior_csv
 ```
 
 An empty list checks no previous schedules; it is appropriate only when there
-are no applicable reservations. The seed below is an example, not a guarantee
-of cross-machine independence. Replace the output/seed for an unrelated new task.
+are no applicable reservations. The seed below is an example. 
 
 ```r
 cfg <- aim1_config(
