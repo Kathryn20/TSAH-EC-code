@@ -132,10 +132,7 @@ independent replicates.
 ## Current scope
 
 Runs are stable-baseline `supplied_debug` evaluations. Qualified Aim 2 M handoff,
-the shifted-baseline scenario and final Tables 3–7 exporters are not implemented
-here. Fixed-input Stage 2 rejection performance does not certify complete-design
-calibration. The known internal conduct-error snapshot gap remains a separate
-repair before formal batch deployment.
+the shifted-baseline scenario. Fixed-input Stage 2 rejection performance does not certify complete-design calibration. 
 
 Core path: `prepare_aim1_plan()` → `run_aim1_replicate()` → shared packet →
 four outcome-blind conduct paths → ID/arm outcomes → `analyze_locked_stage2()` →
