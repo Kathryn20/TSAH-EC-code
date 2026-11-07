@@ -16,10 +16,7 @@ need not yield the same Y.  EC usability
 reviews use the simulation's DGP harmonization assumption.
 
 ## Load
-
-Use the latest complete source checkout and preserve its directory structure.
-Existing ZIPs were not rebuilt by the refactor; use a distribution only when it
-explicitly matches the intended source version. Install dependencies once if needed:
+Install dependencies once if needed:
 
 ```r
 install.packages(c("brglm2", "detectseparation", "jsonlite"))
