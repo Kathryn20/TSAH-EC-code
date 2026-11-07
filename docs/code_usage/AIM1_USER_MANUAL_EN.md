@@ -13,8 +13,7 @@ Within a replicate, methods share historical data and the candidate baseline
 sequence. All four methods complete baseline-only recruitment and any applicable
 EC lock before the common outcome bank is opened. Outcomes are paired by ID **and arm**; changed assignments
 need not yield the same Y. Bootstrap streams are method-specific. EC usability
-reviews use the simulation's DGP harmonization assumption, not a clinical
-exchangeability assessment.
+reviews use the simulation's DGP harmonization assumption.
 
 ## Load
 
