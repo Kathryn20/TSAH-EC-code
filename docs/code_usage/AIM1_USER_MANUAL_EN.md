@@ -107,9 +107,7 @@ result$method_records[, c(
 
 
 Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
-`final_weights.csv`, `bootstrap_draws.csv` and `outcome_pairing.csv`. Bootstrap
-indices are retained in the RDS analysis object, not the draw-summary CSV.
-
+`final_weights.csv`, `bootstrap_draws.csv` and `outcome_pairing.csv`. 
 | Fields | Interpretation |
 |---|---|
 | `planning_ess`, `n_cc_plan` | Forecast EC information and initial CC target |
