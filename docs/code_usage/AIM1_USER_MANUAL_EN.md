@@ -120,8 +120,7 @@ Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
 
 EC methods retain whole-analysis CC-only fallback: a hybrid numerical/inference
 failure causes recomputation of the CC-only point estimate and complete bootstrap.
-Failed hybrid draws are retained; branches are not mixed. Attempted/valid draw
-counts are recorded separately by branch, so total attempts can exceed B_boot.
+Failed hybrid draws are retained. 
 If CC-only inference is also unavailable, `analysis_status="no_valid_inference"`,
 phi2=0 and SE/CI/p are missing; this is distinct from valid non-rejection.
 
