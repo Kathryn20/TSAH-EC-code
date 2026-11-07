@@ -70,7 +70,7 @@ plan_dir <- prepare_aim1_user(cfg)
 ```
 
 Preparation checks inputs and saves the plan, task list, truth and named RNG
-states. It generates no patients, predictive cohorts or bootstrap samples.
+states. 
 The following call starts execution:
 
 ```r
