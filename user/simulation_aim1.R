@@ -11,7 +11,6 @@
 # plan_dir <- prepare_aim1_user(cfg)  # freezes inputs; no patient generation
 # result <- run_aim1_user(plan_dir)  # explicit execution
 # result <- run_aim1_user(plan_dir, resume = TRUE) # verifies/skips completed tasks
-# M is supplied_debug, not an Aim 2-selected rule. This is not a Tables 3--7 run.
 
 .aim1_user_root <- local({
   entry <- NULL
