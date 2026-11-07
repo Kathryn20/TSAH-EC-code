@@ -32,8 +32,7 @@ source(file.path(project, "user", "simulation_aim1.R"))
 ```
 
 Loading defines interfaces only; it generates no patients and runs no tests or
-pilots. Aim 1 uses repository sources. These new APIs are not exports of the
-existing installed `tsahec 0.1.0` package.
+pilots. Aim 1 uses repository sources. 
 
 ## Configure → prepare → run
 
