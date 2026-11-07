@@ -104,8 +104,7 @@ result$method_records[, c(
 | `user_plan.rds`, `user_context.rds`, `rng_schedule.csv` | Frozen inputs/tasks, entry identity and RNG schedule |
 | `task_status.csv` | Status of every requested packet |
 | `method_records.csv` | Combined method rows, written only after all packets complete |
-| `<task_id>/` | `replicate.rds`, `shared_packet.rds` and `artifact_manifest.csv`: packet result, common data/prediction bank and audit hashes |
-| `<task_id>/methods/<method>/result.rds` | Recruitment/lock, outcomes, final analysis, bootstrap indices and audit |
+
 
 Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
 `final_weights.csv`, `bootstrap_draws.csv` and `outcome_pairing.csv`. Bootstrap
