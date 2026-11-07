@@ -25,10 +25,12 @@ install.packages(c("brglm2", "detectseparation", "jsonlite"))
 Change `project` to the checkout's location; add any private library first:
 
 ```r
-project <- path.expand("~/Desktop/TSAH-EC-code")
-# Example, if dependencies are in this private library:
-# .libPaths(c(path.expand("~/Library/R/tsahec-library"), .libPaths()))
-source(file.path(project, "user", "simulation_aim1.R"))
+# Select user/simulation_aim1.R from the complete source project.
+entry <- file.choose()
+stopifnot(basename(entry) == "simulation_aim1.R")
+
+project <- dirname(dirname(normalizePath(entry)))
+source(entry)
 ```
 
 Loading defines interfaces only; it generates no patients and runs no tests or
