@@ -1,9 +1,6 @@
 # Simulation Aim 1
 
-Aim 1 fixes `x` and `M` and compares four Stage 2 methods. Stage 1 baselines are
-generated unconditionally, with x supplied separately: no Stage 1 outcomes, gate
-or M search is run. These fixed-input evaluations do not estimate q_j(x,m)
-conditional on a realized response count or complete-design pi+ probabilities.
+Aim 1 fixes `x` and `M` and compares four Stage 2 methods. 
 
 | Method | Planning | Recruitment and EC lock |
 |---|---|---|
