@@ -5,7 +5,7 @@
 # cfg <- aim1_config(output_dir = "~/tsahec_runs/aim1_example01",
 #   master_seed = YOUR_NEW_INTEGER_SEED,
 #   manuscript_commit = "YOUR_CURRENT_40_CHARACTER_MANUSCRIPT_COMMIT",
-#   x = 41L, M = 140L, n_H = 230L, R = 1L,
+#   x = 41L, M = 140L, n_H = 280L, R = 1L,
 #   scenario_ids = "H1", lambda = .50, B = 100L, B_boot = 100L,
 #   prior_rng_schedule_files = c("/absolute/path/to/prior/rng_schedule.csv"))
 # plan_dir <- prepare_aim1_user(cfg)  # freezes inputs; no patient generation
