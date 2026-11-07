@@ -118,12 +118,6 @@ Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
 | `p_one_sided`, `phi2` | One-sided p-value and comparative decision; phi2=1 indicates rejection |
 | `analysis_status`, `ci_available`, `fallback_reason` | Analysis/inference status, interval availability and reason for EC non-use or fallback |
 
-Planning-only has no operational ESS; `ess_lock` is measured after recruitment.
-RCT has no EC ESS and uses CC-only analysis by design. Valid empty pools have
-ESS=0 in planning/operational/lock records; unavailable ESS remains NA with zero
-recruitment credit where applicable. Final CC-only analysis has `final_ec_ess=NA`
-because ECs are not used. Do not replace these missing values with zero.
-
 EC methods retain whole-analysis CC-only fallback: a hybrid numerical/inference
 failure causes recomputation of the CC-only point estimate and complete bootstrap.
 Failed hybrid draws are retained; branches are not mixed. Attempted/valid draw
