@@ -129,25 +129,6 @@ disclose evaluable counts; CI coverage uses valid intervals, while CI availabili
 uses requested packets per method/scenario. The four paired methods are not four
 independent replicates.
 
-## Running boundaries
-
-Software/data errors stop execution and preserve status plus `user_failure.rds`
-at the root and, when available, `<task_id>/failure.rds`. Earlier complete packet
-audits remain; the root combined CSV may not exist. Do not present successful
-packets alone as the complete requested R.
-
-`run_aim1_user(plan_dir, resume=TRUE)` verifies/skips complete packets and runs
-unstarted ones under the original plan. Partial/failed packets are not retried.
-Keep the output location, source, runtime and prior registry unchanged; changing
-R, M, budgets or seed requires a new plan. Completed packet audits are sealed:
-save later plots/summaries elsewhere rather than adding files to those directories.
-
-This source-side runner is serial: use **one controller per plan directory**.
-For a server job, put the same source/configure/prepare/run calls in a job script
-and invoke `Rscript --vanilla your_job.R` in the allocated compute session. Set
-the host's project/library paths; this is not a Slurm-array dispatcher and does
-not update active deployments.
-
 ## Current scope
 
 Runs are stable-baseline `supplied_debug` evaluations. Qualified Aim 2 M handoff,
