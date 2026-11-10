@@ -1,151 +1,108 @@
 # Simulation Aim 2
 
-Aim 2 evaluates complete two-stage rules:
-**PreP maps → reference screening → full hybrid trials → selection → frozen-rule
-independent validation**. A rule is a complete `M(x)` table, not one fixed M.
-Each trial generates Stage 1 data, applies the gate, and queries its own x.
+Open the project root in RStudio. Aim 2 has two steps. **Calibration selects
+and freezes one complete M(x) rule. Independent validation evaluates that
+rule using fresh trials.**
 
-For the latest manuscript settings, start with the
-[calibration configuration and readiness review](AIM2_CALIBRATION_USER_MANUAL_EN.md).
-The installed-package execution example below uses the earlier profile.
+The current manuscript profile has a working exact reference search and a
+configuration review. Its full hybrid calibration adapter is pending; the
+production engine still qualifies the earlier profile.
 
-## Exact reference search
+## 1. Calibration
 
-From the project root, run the versioned exact reference search in RStudio:
+**Inputs**
+
+| Input group | Reviewed settings |
+|---|---|
+| Stage 1 | `n_S=70`, `r_L=20`, `r_U=50` |
+| Reference scenarios | H0 E/C risks `.45/.45`; H1 `.60/.45` |
+| Planning priors | Experimental `Beta(1,1)`, control `Beta(4.5,5.5)` |
+| Exploratory search | `eta=(90:99)/100`, `theta_U=c(.50,.80)`, `M=L:200` for `L=100:200`, `theta_L=.10` |
+| Hybrid design | `n_H=300`, `lambda=.50`, working Source PS + Normal prediction, support screening, `kappa=.50`, `rho_min=.10`, `xi=.50`, CC cap `M`, `alpha_star=.05` |
+| Calibration budget | `R=2000` per candidate per H0/H1, `B=B_boot=1000` |
+| Local run inputs | New output directory, prespecified calibration seed, existing directory of prior RNG schedules |
+
+**Current local operation**
+
+```r
+source("user/aim2_calibration.R")
+
+cfg <- aim2_calibration_config(
+  output_dir = "~/tsahec_runs/aim2_review01",
+  calibration_seed = 202611101L,  # Replace with your prespecified seed.
+  rng_registry_dir = "~/tsahec_runs/prior_rng"
+)
+
+review <- review_aim2_calibration(cfg)
+review$readiness
+```
+
+This call writes `configuration.csv` and `readiness.csv`. It records the seed
+and registry path; stream allocation and overlap checks belong to formal
+preparation. `ready_for_formal_calibration` is currently `FALSE`.
+
+For the available exact reference calculation, use a separate new directory.
 
 ```r
 source("user/aim2_reference.R")
-aim2_reference_config()
-out <- path.expand("~/tsahec_runs/aim2_reference01")
-run_aim2_reference(out)
-read.csv(file.path(out, "first_pass_by_pair.csv"))
+reference_dir <- path.expand("~/tsahec_runs/aim2_reference01")
+run_aim2_reference(reference_dir)
+read.csv(file.path(reference_dir, "first_pass_by_pair.csv"))
 ```
 
-Choose a fresh output path for each reference check.
+**Complete calibration workflow**
 
-| Setting | Value |
-|---|---|
-| Stage 1 | `n_S=70`, `r_L=20`, `r_U=50` |
-| Reference response rates | `p0=.45`, `p1=.60` |
-| Planning priors | Experimental `Beta(1,1)`, control `Beta(4.5,5.5)` |
-| Search | `eta=(90:99)/100`, `theta_U=c(.50,.80)`, `M=L:200` for each `L=100:200` |
-| Reference checks | One-sided Stage 2 nominal level `.05`, overall `H0<=.05` and `H1>=.80` |
-| Historical candidate pool | `n_H=300` for subsequent hybrid simulation |
+Generate full M(x) maps, retain all continuation x and M=0 rows, deduplicate,
+and reference-screen the candidates. The exploratory check uses `.05/.80`;
+formal reference shortlisting uses `.10/.80` and advances at most three maps.
+Freeze the formal candidate universe before hybrid evaluation.
 
-The entry saves the settings and manuscript commit, the PreP and Stage 2
-reference probabilities, the complete floor scan, and the first passing
-`M(x)` maps. At `L=155`, `eta=.91` and `.92` with `theta_U=.50` first pass.
-The `.91` map uses `M(36)=162` and `M(37:49)=155`, with `M=0` for `x=21:35`.
-Its H1 reference expected enrollment is 352.82. The reference calculation uses
-independent Stage 2 binomial samples. The 300 historical candidates enter
-the downstream EC, ESS, and recruitment procedures in a hybrid run.
+For each shortlisted map, run H0/H1 complete trials. Each trial generates
+Stage 1 baselines and outcomes, applies the gate, queries its realized x, and
+executes Stage 2 when M(x)>0. Summarize both positive paths, their total pi+,
+MC bounds and enrollment. Accept a candidate when `U0<=.05` and `L1>=.80`.
+Among qualifying candidates with evaluable enrollment, select the smallest
+H1 mean enrollment. Ties favor higher H1 pi+, smaller maximum M, smaller mean
+M including zeros, and then ascending eta and theta_U.
 
-Aim 1 uses the same `n_S=70` and `n_H=300`, with the fixed response count
-`x=42`. The reference map supplies `M(42)=155` for its preview. The primary
-comparison requires a positive `M(42)` from the independently validated rule.
+**Outputs**
 
-## Install and load the earlier package workflow
+The exact reference run saves PreP and reference tables, complete mappings,
+and floor-search results. Completed hybrid calibration produces
+`candidate_assessments.csv`, `ranking.csv`, `selection.json`,
+`calibration_evidence.rds` and `trial_records.csv`. A qualified selection
+supports freezing the winner. With no admissible design, the selected ID is null.
+The current reference/review calls produce no calibration winner.
 
-Install the supplied package once; select `tsahec_0.1.0.tar.gz` in the dialog:
+Core functions are `prepare_calibration_candidates()`,
+`prepare_hybrid_calibration()`, `run_hybrid_calibration()` and
+`freeze_calibration_winner()`.
 
-```r
-install.packages(c("brglm2", "detectseparation", "jsonlite"))
-install.packages(file.choose(), repos = NULL, type = "source")
-```
+## 2. Independent validation
 
-Keep the user source tree intact and load its entry:
+**Inputs**
 
-```r
-project <- path.expand("~/Desktop/TSAH-EC-user")
-# Add a private package library with .libPaths() first if applicable.
-source(file.path(project, "user", "simulation_aim2.R"))
-```
+Use the selected rule's calibration evidence and matching frozen design,
+`R=5000` per H0/H1 scenario, a separate prespecified seed, prior RNG schedules,
+and a new output directory. `B=B_boot=1000` and all design/analysis settings
+are inherited from the evaluated frozen implementation.
 
-Sourcing only defines functions. It privately loads the existing Aim 2 controller;
-preparation/execution use the installed `tsahec` runtime and its provenance.
+**Operation**
 
-## Configure → prepare → run a preview
+Check the winner and frozen rule, prepare an independent validation plan,
+and run fresh H0/H1 complete trials. The existing functions are
+`make_independent_validation_plan()` and `run_independent_validation()`.
+Preparation requires matching formal calibration evidence. For the current
+profile, this step awaits a qualified calibration winner.
 
-```r
-cfg <- aim2_config(
-  output_dir = "~/tsahec_runs/aim2/example01",
-  calibration_seed = 2026110608L,
-  n_S = 68L, r_L = 28L, r_U = 45L,
-  p0 = .45, p1 = .60,
-  M_range = 140:200, eta_grid = .93, theta_U_grid = .45,
-  R_calibration = 5L, R_validation = 0L,
-  B = 100L, B_boot = 100L,
-  x_for_aim1 = 41L
-)
-plan_dir <- prepare_aim2_user(cfg, mode = "local_preview")
-read.csv(file.path(plan_dir, "plan_summary.csv"))
-read.csv(file.path(plan_dir, "reference_shortlist.csv"))
-# Only the following call generates trial data:
-result <- run_aim2_user(plan_dir)
-```
+**Outputs**
 
-Use a new output path and prespecified seed for each new task. Preparation computes
-exact PreP/reference quantities but no patients or bootstrap samples. If no rule
-advances through reference screening, execution reports that state without trials.
-The preview is test-only and performs no independent validation. For a preview,
-leave `rng_registry_dir` and `validation_seed` as `NULL`. Check applicable prior
-RNG reservations before choosing the seed and retain the saved schedule. Unknown
-or missing configuration fields are rejected before dispatch.
+Read `trial_records.csv`, `classification.json`, `validation_status.json`
+and the scenario summaries. The joint result is `passing`, `failing`,
+`inconclusive` or `incomplete_execution`. Passing requires `U0<=.05` and
+`L1>=.80` using the conservative Clopper–Pearson bounds.
 
-| Input | Meaning |
-|---|---|
-| `n_S`, `r_L`, `r_U` | Stage 1 size; futility at x<=r_L, early positive at x>=r_U |
-| `M_range` | Fixed positive target grid; no expansion during a run |
-| `eta_grid` | Posterior-superiority threshold(s) inside PreP |
-| `theta_U_grid` | Minimum PreP threshold(s) for selecting M |
-| `R_calibration` | Complete trials per shortlisted rule per H0/H1 scenario; preview 1–200 |
-| `R_validation` | Must be 0 for preview |
-| `B`, `B_boot` | EC prediction draws and final bootstrap resamples |
-| `x_for_aim1` | Reporting row only; simulated x is generated anew for each trial |
-
-Each threshold pair defines a map by taking the smallest M meeting PreP at every
-continuation x. An infeasible x retains M=0. Identical maps are deduplicated;
-reference screening is a low-cost filter, not final hybrid qualification.
-
-## Read the output
-
-Preparation saves `aim2_plan.rds`, `reference_shortlist.csv` and `plan_summary.csv`.
-Preview execution saves per-candidate trial audits and
-`preview_candidate_summary.csv`: early positives, Stage 2 ATE positives, total
-pi+, conservative MC bounds and enrollment summaries. All requested trials stay
-in the denominator; failures/unresolved decisions are not silently discarded.
-
-The two mutually exclusive positive paths are Stage 1 early positive and
-continuation followed by a positive Stage 2 ATE test. Calibration checks
-`U0<=.05` and `L1>=.80` for reference-scenario program decisions. The Stage 2
-nominal level `alpha_star=.05` is a separate quantity. The H1 program probability
-includes noncomparative early positives and is not comparative ATE power.
-
-## Earlier package design settings
-
-| Setting | Meaning |
-|---|---|
-| Experimental `Beta(1,1)` | Stage 1 posterior is Beta(1+x,1+n_S-x) |
-| Control `Beta(9,11)` | Reference control planning prior: mean .45, concentration 20 |
-| `theta_L=.10` | Distinguishes post-continuation futility from grid infeasibility when M=0 |
-| `kappa=.50` | First simultaneous E/CC threshold checkpoint |
-| `rho_min=.10` | Minimum CC recruitment fraction and minimum CC mixing share |
-| `xi=.50` | Median predictive ESS used as Planning ESS |
-| `M` | Stage 2 E enrollment target and control-information target; actual CC is adaptive |
-
-The working Source PS + Normal method remains primary. Priors are defined in
-`design_reference_parameters()` in `R/design/design_reference.R` and read from
-the installed package. The current runner has no prior override: editing a source
-file does not update an installed package or an already frozen plan.
-
-## Formal use of the earlier package workflow
-
-`mode="formal"` retains the original runner's full frozen grid, R=2000/5000,
-B=B_boot=1000, explicit independent seed, existing prior RNG registry, source and
-winner/readiness checks. Supply all formal inputs explicitly. The generic formal
-runner proceeds to validation only after a qualified winner.
-
-Preview outputs cannot become formal evidence by changing labels or increasing a
-reported R. Independent validation uses fresh data without reselection; only that
-stage can support the formal Table 8 classification. See the
-[file map](CORE_CODE_MAP.md) for existing core functions.
+Use `export_table8()` to report the two positive contributions, pi+ and MCSE,
+enrollment, RCT enrollment savings, unresolved proportion and joint validation
+classification. After passing validation, a positive M(42) supplies the primary
+fixed input for Aim 1.

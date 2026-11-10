@@ -10,8 +10,7 @@ Choose one entry and follow **configure → prepare → run**.
 | Aim 2: earlier installed-package trial workflow | `simulation_aim2.R` | Stage 1 rules, M grid, eta/theta_U and budgets | Candidate M(x) maps, two positive-decision contributions, pi+, MC bounds and enrollment summaries |
 
 - [Aim 1 user manual](../docs/code_usage/AIM1_USER_MANUAL_EN.md)
-- [Aim 2 calibration configuration and readiness](../docs/code_usage/AIM2_CALIBRATION_USER_MANUAL_EN.md)
-- [Aim 2 user manual](../docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md)
+- [Aim 2 user manual — Calibration and Independent validation](../docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md)
 - [Core functions and source files](../docs/code_usage/CORE_CODE_MAP.md)
 
 ## Use in RStudio
