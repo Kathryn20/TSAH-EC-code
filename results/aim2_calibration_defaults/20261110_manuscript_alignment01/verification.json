@@ -1,0 +1,24 @@
+{
+  "manuscript_commit": "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb",
+  "default_M_min": 101,
+  "default_M_max": 200,
+  "M_candidate_count": 100,
+  "eta_count": 10,
+  "theta_U_grid": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "threshold_pair_count": 40,
+  "max_shortlist": 3,
+  "local_calibration_checks_passed": 82,
+  "local_validation_compatibility_checks_passed": 130,
+  "historical_audit_files_unchanged": 496,
+  "random_trials_executed": 0,
+  "bootstrap_executions": 0,
+  "formal_calibration_trials": 0,
+  "formal_validation_trials": 0,
+  "test_scope": "configuration validation; tiny exact planning; empty-search; pre-RNG readiness; synthetic private routing only",
+  "initial_validation_test_environment_issue": "jsonlite absent from default Homebrew library; rerun passed using existing .prototype-lib; no runtime code change for this issue"
+}

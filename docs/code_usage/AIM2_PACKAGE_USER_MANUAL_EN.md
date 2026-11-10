@@ -15,7 +15,8 @@ install.packages(c("brglm2", "detectseparation", "jsonlite"))
 
 **Inputs and operation**
 
-This small example uses one fixed M grid. Each candidate is a complete mapping
+The example below explicitly overrides the manuscript defaults for a small debug
+run. Each candidate is a complete mapping
 for all continuation counts. The reference-screen thresholds are `.10/.80`;
 complete-trial MC acceptance uses `U0<=.05` and `L1>=.80`.
 
@@ -60,12 +61,17 @@ realized x, and runs the full hybrid Stage 2 procedure when M(x)>0.
 | Stage 1 | `n_S=70`, futility at `x<=20`, early positive at `x>=50` |
 | Reference scenarios | H0 E/C `.45/.45`; H1 `.60/.45`; realized x is generated per trial |
 | Planning | E `Beta(1,1)`, C `Beta(4.5,5.5)`, `theta_L=.10` |
-| Search | User-supplied fixed `M_range`, `eta_grid`, `theta_U_grid`; at most three unique shortlisted mappings |
+| Search | Defaults: `M_range=101:200`, `eta_grid=(90:99)/100`, `theta_U_grid=c(.50,.60,.70,.80)` (40 threshold pairs); at most three unique shortlisted mappings |
 | Reference screening | `reference_null_max=.10`, `reference_alternative_min=.80` |
 | Downstream design | Working six-main-effect Source PS, Normal prediction, support screening; `rho_min=.10`, `xi=.50`, `alpha_star=.05`, CC cap `M` |
 | DGP | Stable six-covariate baselines, user-supplied `n_H` and `lambda`; optional six finite `beta_X` coefficients |
 | Budget | `R_calibration` per rule per scenario; local debug supports R<=20, B<=50, B_boot<=100 |
 | Run | New output directory, prespecified seed and optional existing prior RNG registry |
+
+The default manuscript source is Overleaf commit
+`3d0b1ae7003dbf4a1f31d1f49696b991903c23bb` (Sections 7.1 and 7.3).
+Explicit custom grids remain supported. Saved plans and historical audits retain
+their original configuration and source fingerprints.
 
 Preparation also checks the registered project schedules and any schedule files
 supplied through the registry. Its saved source, runtime, inputs and prior

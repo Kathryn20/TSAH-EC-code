@@ -1,0 +1,14 @@
+\[
+\begin{aligned}
+\eta&\in\{0.90,0.91,\ldots,0.99\},\\
+\theta_U&\in\{0.50,0.60,0.70,0.80\}.
+\end{aligned}
+\]
+The formal sample-size search uses the fixed grid
+\[
+\mathcal M=\{101,102,\ldots,200\}.
+\]
+Each of these 40 threshold pairs generates one complete mapping for \(x=21,\ldots,49\) by applying the PreP rule on this grid.
+For reporting, a zero target is classified as post-continuation futility if the maximum PreP over \(\mathcal M\) is below \(\theta_L=0.10\) and as target-size infeasibility otherwise.
+
+We deduplicate the complete mappings across threshold pairs and apply the feasibility checks in Supplementary Section~\ref{supp:two_stage_oc}. The formal binomial reference screen applies \(\widetilde\pi_0^+\leq0.10\) and \(\widetilde\pi_1^+\geq0.80\) and advances at most three mappings by increasing reference expected total enrollment under \(H_1\).
