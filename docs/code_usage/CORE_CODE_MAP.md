@@ -34,6 +34,7 @@ version until a separate build/install task.
 | Local Calibration inputs / prepare / run / read | `aim2_calibration_config()`, `prepare_aim2_calibration()`, `run_aim2_calibration()`, `read_aim2_calibration()` | `R/simulation/aim2_calibration_user.R` |
 | Hybrid calibration | `prepare_hybrid_calibration()`, `run_hybrid_calibration()` | `R/calibration/calibration_production.R` |
 | Evidence / frozen winner | `adapt_calibration_evidence()`, `freeze_calibration_winner()` | `R/calibration/calibration_handoff.R` |
+| Local Validation inputs / prepare / run / read | `aim2_validation_config()`, `prepare_aim2_validation()`, `run_aim2_validation()`, `read_aim2_validation()` | `R/simulation/aim2_validation_user.R` |
 | Independent validation plan / assessment | `make_independent_validation_plan()`, `.assess_independent_validation()` | `R/validation/validation_production.R` |
 | Table 8 export | `export_table8()` | `R/reporting/table8_export.R` |
 

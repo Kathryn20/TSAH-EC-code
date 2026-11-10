@@ -1,0 +1,11 @@
+"task_id","scenario_id","status","n_ref","n_new","reduction_vs_rct"
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H0__validation_debug__00001","H0","completed",70,70,0
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H0__validation_debug__00002","H0","completed",70,70,0
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H0__validation_debug__00003","H0","completed",70,70,0
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H0__validation_debug__00004","H0","completed",394,265,129
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H0__validation_debug__00005","H0","completed",70,70,0
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H1__validation_debug__00001","H1","completed",380,279,101
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H1__validation_debug__00002","H1","completed",394,263,131
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H1__validation_debug__00003","H1","completed",380,286,94
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H1__validation_debug__00004","H1","completed",380,281,99
+"local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H1__validation_debug__00005","H1","completed",380,241,139

@@ -1,0 +1,23 @@
+{
+  "scenario_id": "H1",
+  "scenario": "H1",
+  "n_H": 300,
+  "lambda": 0.5,
+  "p0": 0.45000000000000001,
+  "p1": 0.59999999999999998,
+  "beta_X": [0.02, 0.12, -0.14999999999999999, -0.02, 0.28000000000000003, -0.080000000000000002],
+  "baseline_profile": "manuscript_stable_primary_six_covariates_v1",
+  "truth": {
+    "beta0": -0.28939775196955869,
+    "betaT": 0.6083172302588935,
+    "beta_X": [0.02, 0.12, -0.14999999999999999, -0.02, 0.28000000000000003, -0.080000000000000002],
+    "p0": 0.45000000000000001,
+    "p1": 0.59999999999999998,
+    "tau": 0.14999999999999997,
+    "achieved": [0.45000000000004803, 0.59999999999999987],
+    "calibration": "enumerate_8_binary_combinations_and_normal_integration"
+  },
+  "status": "prepared_data_generating_scenario",
+  "design_calibration_status": "not_performed",
+  "scenario_signature": "90d72b81f6b0241cf359c648ba0d74f3"
+}

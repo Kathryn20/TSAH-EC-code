@@ -1,0 +1,13 @@
+{
+  "ready": false,
+  "status": "not_ready_no_selected_rule",
+  "stage": "pre_rng_pre_data",
+  "formal_trials_planned": 0,
+  "formal_trials_executed": 0,
+  "selected_candidate_id": null,
+  "reasons": ["selected_candidate_id_is_null", "formal_calibration_has_not_produced_a_winner"],
+  "missing_handoff_fields": [],
+  "dependencies": ["production_calibration_artifact_producer", "formal_calibration_evidence_adapter"],
+  "formal_validation_status": "not_performed",
+  "interpretation": "No formal trial may start; a debug fixture is a separate explicitly labelled entry."
+}

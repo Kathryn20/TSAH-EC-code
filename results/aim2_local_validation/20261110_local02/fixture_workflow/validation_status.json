@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "mode": "fixture_debug",
+  "test_only": true,
+  "formal_ready": false,
+  "selected_candidate_id": null,
+  "frozen_design_id": "local-validation-fixture-074052f3b3bf9f68",
+  "classification": "not_performed",
+  "debug_classification": "inconclusive",
+  "formal_validation_status": "not_performed",
+  "formal_validation_trials": 0,
+  "debug_trials": 10,
+  "streams_allocated": true,
+  "patient_data_generated": true
+}

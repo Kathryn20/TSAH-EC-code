@@ -1,0 +1,4 @@
+"phase","scenario_id","profile_id","rule_id","category","n","denominator_requested"
+"validation_debug","H0","validation_debug","candidate-c38c81ddcca7dbff","continuation_M0",4,5
+"validation_debug","H0","validation_debug","candidate-c38c81ddcca7dbff","stage2_completed",1,5
+"validation_debug","H1","validation_debug","candidate-c38c81ddcca7dbff","stage2_completed",5,5

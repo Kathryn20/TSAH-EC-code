@@ -1,0 +1,9 @@
+PASS missing or debug Calibration evidence stops the primary entry before RNG/data.
+PASS explicit fixture retains original map, scenarios, B and B_boot.
+PASS independent component states avoid original Calibration reservations.
+PASS new reservoirs differ from original Calibration samples.
+PASS one-checkpoint interruption, exact resume and completed-task skip.
+PASS genuine JSON null winner and zero formal counts.
+PASS 130 primary interface checks, including synthetic private dispatch only.
+PASS 34 fixture-contract checks with no workflow allocation.
+PASS 52 pure classification checks and 80 Calibration compatibility checks.

@@ -1,0 +1,22 @@
+{
+  "manuscript_commit": "1ee44925f8d6cf410d804836fca58b1fac3d81d8",
+  "kappa": 0.5,
+  "rho_min": 0.10000000000000001,
+  "alpha_star": 0.050000000000000003,
+  "xi": 0.5,
+  "source_model": "six_main_effects",
+  "cc_cap_rule": "M",
+  "test_only": true,
+  "planning_config": {
+    "n_S": 70,
+    "r_L": 20,
+    "r_U": 50,
+    "experimental_prior": [1, 1],
+    "control_prior": [4.5, 5.5],
+    "eta": 0.91000000000000003,
+    "theta_L": 0.10000000000000001,
+    "theta_U": 0.5,
+    "candidates": [155, 156, 157, 158, 159, 160, 161, 162],
+    "M_cap": 162
+  }
+}

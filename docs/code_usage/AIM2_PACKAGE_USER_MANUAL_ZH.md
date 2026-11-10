@@ -6,5 +6,5 @@
 2. **Independent validation** 包含冻结规则输入、独立运行和 Table 8 输出。
 
 每部分均按输入、操作和输出排列。本地 Calibration 已接通显式参数、完整候选映射、
-H0/H1 完整 hybrid trial 和汇总，当前执行模式为 `local_debug`。正式校准资格
-与 Independent validation 的新版交接仍待完成。
+H0/H1 完整 hybrid trial 和汇总，当前执行模式为 `local_debug`。Independent validation 已提供独立的配置、准备、运行和读取接口。主入口在无合格规则时
+保存 readiness 并于 RNG／患者生成前停止。单独的 fixture 调试入口明确保留 test-only 标识。

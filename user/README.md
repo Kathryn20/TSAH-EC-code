@@ -6,7 +6,7 @@ Choose one entry and follow **configure → prepare → run**.
 |---|---|---|---|
 | Aim 1: fixed-input four-method comparison | `simulation_aim1.R` | x, M, n_H, scenario, lambda, R, B, B_boot | Method records, task status and complete audit |
 | Aim 2: local Calibration | `aim2_calibration.R` | Stage 1, priors, M/eta/theta_U grid, historical data, debug budget, seed and output | Complete candidate maps, H0/H1 hybrid summaries, MC bounds and local selection |
-| Aim 2: Independent validation | [Core API loader](../R/load_validation.R), local user entry pending | Qualified calibration evidence, matching frozen design, validation budget, independent seed and output | Decision probabilities, MC bounds, enrollment and validation classification |
+| Aim 2: Independent validation | `aim2_validation.R` | Qualified calibration evidence, matching frozen design, validation budget, independent seed and output | Readiness or validation summary, MC bounds, enrollment and classification |
 
 - [Aim 1 user manual](../docs/code_usage/AIM1_USER_MANUAL_EN.md)
 - [Aim 2 user manual — Calibration and Independent validation](../docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md)
@@ -21,6 +21,9 @@ directory and a prespecified seed for each new task.
 `source()` defines the user interfaces. Aim 1 uses `prepare_aim1_user()` and
 `run_aim1_user()`. Local Calibration uses `prepare_aim2_calibration()` and
 `run_aim2_calibration()`, followed by `read_aim2_calibration()` for saved results.
+Validation uses `prepare_aim2_validation()`, `run_aim2_validation()` and
+`read_aim2_validation()`. The main Validation entry checks qualification before
+allocating streams. Explicit fixture-debug calls are documented separately.
 
 ## Code responsibilities
 

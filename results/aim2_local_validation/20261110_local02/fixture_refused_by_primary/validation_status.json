@@ -1,0 +1,15 @@
+{
+  "status": "not_ready_no_selected_rule",
+  "mode": "readiness",
+  "test_only": false,
+  "formal_ready": false,
+  "selected_candidate_id": null,
+  "frozen_design_id": null,
+  "classification": "not_performed",
+  "debug_classification": null,
+  "formal_validation_status": "not_performed",
+  "formal_validation_trials": 0,
+  "debug_trials": 0,
+  "streams_allocated": false,
+  "patient_data_generated": false
+}

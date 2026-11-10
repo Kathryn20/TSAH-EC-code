@@ -1,0 +1,3 @@
+"scenario_id","rule_id","R_requested","stage1_positive_probability","stage2_positive_probability","positive_probability","positive_mcse","positive_lower","positive_upper","expected_total_enrollment","mean_reduction_vs_rct","enrollment_evaluable","unresolved_probability","joint_validation_classification"
+"H0","candidate-c38c81ddcca7dbff",5,0,0,0,0,0,0,109,25.8,5,0,"not_performed"
+"H1","candidate-c38c81ddcca7dbff",5,0,0.8,0.8,0.178885438199983,0.8,0.8,270,112.8,5,0,"not_performed"

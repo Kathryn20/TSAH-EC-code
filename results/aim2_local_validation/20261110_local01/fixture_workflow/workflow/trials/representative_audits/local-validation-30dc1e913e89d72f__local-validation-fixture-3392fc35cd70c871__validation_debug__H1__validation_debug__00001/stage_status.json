@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "target_lookup",
+    "status": "available",
+    "trial_path": "stage2_completed"
+  },
+  {
+    "stage": "ec_planning",
+    "status": "available",
+    "trial_path": "stage2_completed"
+  },
+  {
+    "stage": "stage2_implementation",
+    "status": "available",
+    "trial_path": "stage2_completed"
+  },
+  {
+    "stage": "outcomes",
+    "status": "available",
+    "trial_path": "stage2_completed"
+  },
+  {
+    "stage": "final_analysis",
+    "status": "available",
+    "trial_path": "stage2_completed"
+  }
+]

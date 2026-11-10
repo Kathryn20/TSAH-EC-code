@@ -1,0 +1,11 @@
+{
+  "requested": 10,
+  "completed": 10,
+  "failed": 0,
+  "not_started": 0,
+  "status": "completed",
+  "batch_signature": "eb25e4e209a2f5cad12166477056a16f",
+  "test_only": true,
+  "calibration_status": "not_calibrated",
+  "validation_status": "not_performed"
+}

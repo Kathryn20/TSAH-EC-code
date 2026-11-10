@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "target_lookup",
+    "status": "available",
+    "trial_path": "continuation_M0"
+  },
+  {
+    "stage": "ec_planning",
+    "status": "not_run",
+    "trial_path": "continuation_M0"
+  },
+  {
+    "stage": "stage2_implementation",
+    "status": "not_run",
+    "trial_path": "continuation_M0"
+  },
+  {
+    "stage": "outcomes",
+    "status": "not_run",
+    "trial_path": "continuation_M0"
+  },
+  {
+    "stage": "final_analysis",
+    "status": "not_run",
+    "trial_path": "continuation_M0"
+  }
+]

@@ -8,7 +8,7 @@
              "results/batch7_debug", "results/calibration", "results/validation")
   paths <- unlist(lapply(roots[dir.exists(roots)], list.files,
     pattern = "^rng_schedule\\.csv$", recursive = TRUE, full.names = TRUE), use.names = FALSE)
-  sort(unique(normalizePath(paths, winslash = "/", mustWork = TRUE)))
+  sort(unique(normalizePath(as.character(paths), winslash = "/", mustWork = TRUE)))
 }
 
 .production_prior_states <- function(paths) {

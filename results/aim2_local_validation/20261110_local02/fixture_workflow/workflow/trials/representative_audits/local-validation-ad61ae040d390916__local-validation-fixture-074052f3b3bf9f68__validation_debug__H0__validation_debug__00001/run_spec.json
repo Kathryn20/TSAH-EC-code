@@ -1,0 +1,180 @@
+{
+  "seed": 2026111031,
+  "B": 20,
+  "B_boot": 30,
+  "mode": "single_complete_trial_debug",
+  "test_only": true,
+  "not_calibrated": true,
+  "batch_phase": "validation_debug",
+  "profile_id": "validation_debug",
+  "replicate_id": 1,
+  "task_id": "local-validation-ad61ae040d390916__local-validation-fixture-074052f3b3bf9f68__validation_debug__H0__validation_debug__00001",
+  "batch_signature": "eb25e4e209a2f5cad12166477056a16f",
+  "rng_source": "explicit_component_stream_schedule",
+  "execution_source_fingerprints": [
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/development/debug/validation_controller.R",
+      "md5": "da4567292b38888d99f1d3b2b1e9f2fe"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/calibration/calibration_contract.R",
+      "md5": "766eb3424920e8cec5de634bb8c0d4ef"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/calibration/calibration_handoff.R",
+      "md5": "c5d99be53e253e2b2ff2877ad01bf17b"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/calibration/calibration_selection.R",
+      "md5": "e724c8f68e911a3c7945d6a7025c0eda"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/common/runtime_support.R",
+      "md5": "b33c26cee5177a0d0a614614f4fdfb6b"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/design_config.R",
+      "md5": "1ea38f915ff1bf86980f3a394b75259e"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/design_recruitment.R",
+      "md5": "4bbdaee3a98868e83170c3c26b7eba2d"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/design_reference.R",
+      "md5": "e1bee5092311bd3c8f656fcb37e199b9"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/design_stage1.R",
+      "md5": "1d5041be5f045d260762cd733bc94ef5"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/design_target_size.R",
+      "md5": "460e1cd2447322300ef3ddd0846481cb"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/ec_information.R",
+      "md5": "f00ffd22440e1014ce3c5b4680025e3b"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/final_analysis.R",
+      "md5": "a73a00658cf5139aef6b12ba5faea090"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/matching_planning.R",
+      "md5": "b1e4a587766a1e279b521ff1a6a8d850"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/matching_selector.R",
+      "md5": "0873f26e8c189e3a0375c212b532f459"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/planning_helpers.R",
+      "md5": "18efe2fbdf1205dae3b29d040d3b54c7"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/source_ps.R",
+      "md5": "a78f2e036aed71464b360c1b6a3de0a5"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/design/target_size_planning.R",
+      "md5": "d68cd602ec7c0476ffbe45056dd54391"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/load_design.R",
+      "md5": "1a863e7861a886e6f88019a8331a7542"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/load_trial_runtime.R",
+      "md5": "593ca13043f1ecf8352c158b10afcbca"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/load_validation.R",
+      "md5": "f4a51619d596117890dac49da70d90e3"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/aim2_validation_user.R",
+      "md5": "f661d92d73362fb637b9e7f47a7cafa3"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/data_generation.R",
+      "md5": "bd04d331a705b4408a1dea019c7c513c"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/production_runtime.R",
+      "md5": "115553e94756e7d60aa7ae2389348491"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulate_complete_trial.R",
+      "md5": "acbeaae9bb2d039d63b0ff20d8d24ea8"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_audit.R",
+      "md5": "28b7152f9550b30c17c34c45b2a60486"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_data.R",
+      "md5": "be10fdfb1efa15dddfffc3987ef72415"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_replay.R",
+      "md5": "3e2a63698bf620dd0b2fc70c98d8dd09"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_replicates.R",
+      "md5": "e35ca65d52d67ec94e65658646749deb"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_reservoir.R",
+      "md5": "982de838ee93de2dcff9a7bcbb46e596"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_runtime.R",
+      "md5": "4fe12d86f03c9e278a32e9ccf58923e7"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/simulation_summary.R",
+      "md5": "76be82bf6cb7b9cf5123229a5f8a321c"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/simulation/stage2_implementation.R",
+      "md5": "85882911d2ab637234c83df778085d32"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/source_manifest.R",
+      "md5": "35c80cc8c44cb7b1a80a86c7ea4be646"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/validation/validation_assessment.R",
+      "md5": "03e2b7a4bf789c5cf36e2222d98f32af"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/validation/validation_entry.R",
+      "md5": "f6f1cc11d7319d1f449492acf06e4530"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/validation/validation_frozen.R",
+      "md5": "27d18acb002e27cabe26f17822643923"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/validation/validation_production.R",
+      "md5": "f89b5d320fc739cac50c41f25f1fd251"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/R/validation/validation_user_fixture.R",
+      "md5": "de6771c2670a7783ad3d9c8bd0ce4658"
+    },
+    {
+      "path": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/user/aim2_validation.R",
+      "md5": "93c635c7ed3113f252c81e04f8e72b92"
+    }
+  ],
+  "execution_runtime_environment": {
+    "R_version": "4.6.1",
+    "platform": "aarch64-apple-darwin27.0.0",
+    "package_versions": ["1.1.1", "0.4.0", "2.0.0"]
+  },
+  "frozen_design_id": "local-validation-fixture-074052f3b3bf9f68",
+  "validation_id": "local-validation-ad61ae040d390916",
+  "validation_plan_signature": "8e7adfb120dd6991a664da922a107591"
+}

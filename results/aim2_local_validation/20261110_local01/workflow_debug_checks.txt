@@ -1,0 +1,10 @@
+PASS primary no-winner and fixture cases stop before RNG/patients.
+PASS explicitly chosen fixture inherits full map, scenarios, B20 and bootstrap30.
+PASS ten new complete fixture trials, H0/H1 each five, independent seed 2026111029.
+PASS all 110 states are distinct and avoid original calibration states.
+PASS all historical/trial reservoirs differ from corresponding original samples.
+PASS interrupted after one checkpoint, resumed nine, then skipped all completed tasks.
+PASS completed checkpoint bytes unchanged and all attempts equal one.
+PASS caller RNG unchanged and the frozen rule remains identical.
+PASS fixture Table 8 classification is not_performed.
+Formal Calibration and Independent Validation execution counts are zero.

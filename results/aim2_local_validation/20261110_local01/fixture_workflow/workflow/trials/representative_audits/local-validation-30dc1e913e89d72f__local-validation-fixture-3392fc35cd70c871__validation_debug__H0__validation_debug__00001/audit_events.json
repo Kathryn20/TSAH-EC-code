@@ -1,0 +1,94 @@
+[
+  {
+    "event_id": 1,
+    "stage": "complete_trial",
+    "event": "started",
+    "details": {
+      "run_type": "single_complete_trial_debug",
+      "source_commit": "1ee44925f8d6cf410d804836fca58b1fac3d81d8",
+      "rule_id": "candidate-c38c81ddcca7dbff",
+      "seed": 2026111029,
+      "test_mode": false,
+      "fixtures_supplied": false,
+      "calibration_claim": false
+    }
+  },
+  {
+    "event_id": 2,
+    "stage": "stage1_joint_generation",
+    "event": "stage_started",
+    "details": []
+  },
+  {
+    "event_id": 3,
+    "stage": "stage1_generation",
+    "event": "joint_stage1_cohort_generated",
+    "details": {
+      "n_S": 70,
+      "scenario_id": "H0",
+      "joint_baselines_and_outcomes": true,
+      "treatment": "E",
+      "coefficients_fixed_at_scenario_level": true
+    }
+  },
+  {
+    "event_id": 4,
+    "stage": "stage1_joint_generation",
+    "event": "stage_completed",
+    "details": {
+      "elapsed_sec": 0.0059999999999997833
+    }
+  },
+  {
+    "event_id": 5,
+    "stage": "stage1_gate",
+    "event": "stage_started",
+    "details": []
+  },
+  {
+    "event_id": 6,
+    "stage": "stage1_gate",
+    "event": "stage_completed",
+    "details": {
+      "elapsed_sec": 0.0050000000000003375
+    }
+  },
+  {
+    "event_id": 7,
+    "stage": "stage1",
+    "event": "gate_applied",
+    "details": {
+      "x": 34,
+      "decision": "continue",
+      "x_computed_from_actual_Y": true
+    }
+  },
+  {
+    "event_id": 8,
+    "stage": "target_lookup",
+    "event": "stage_started",
+    "details": []
+  },
+  {
+    "event_id": 9,
+    "stage": "target_lookup",
+    "event": "stage_completed",
+    "details": {
+      "elapsed_sec": 0.011999999999999567
+    }
+  },
+  {
+    "event_id": 10,
+    "stage": "complete_trial",
+    "event": "completed",
+    "details": {
+      "path": "continuation_M0",
+      "x": 34,
+      "M": 0,
+      "phi2": null,
+      "phi_pos": 0,
+      "n_new": 70,
+      "analytic_stage1_probability_added": false
+    }
+  }
+]

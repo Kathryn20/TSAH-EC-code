@@ -108,30 +108,87 @@ and results retain their recorded versions.
 
 ## 2. Independent validation
 
-**Inputs**
+**Inputs and operation**
 
-Use the selected rule's calibration evidence and matching frozen design,
-`R=5000` per H0/H1 scenario, a separate prespecified seed, prior RNG schedules,
-and a new output directory. `B=B_boot=1000` and all design/analysis settings
-are inherited from the evaluated frozen implementation.
+Supply the matching qualified calibration evidence and frozen design, each as an
+R object or an RDS path. Validation inherits the complete M(x), scenarios,
+analysis rules, B and B_boot. The user supplies R_validation, a separate seed,
+a new output directory and an optional existing RNG registry.
 
-**Operation**
+```r
+source("user/aim2_validation.R")
 
-The core API is loaded with `source("R/load_validation.R")`. It provides
-`make_independent_validation_plan()` and `run_independent_validation()` to check
-the winner, prepare a sealed plan and run fresh H0/H1 complete trials.
-The simplified local user configuration and run entry are pending. Preparation
-requires matching formal calibration evidence. The current profile awaits
-a qualified calibration winner.
+validation_input <- aim2_validation_config(
+  frozen_design = NULL,       # Replace with the qualified frozen object or RDS path.
+  calibration_evidence = NULL, # Replace with its original formal evidence.
+  R_validation = 5000L,
+  seed = 2026111027L,
+  output_dir = "~/tsahec_runs/validation01",
+  rng_registry_dir = "~/tsahec_runs/prior_rng"
+)
+
+validation_dir <- prepare_aim2_validation(validation_input)
+result <- run_aim2_validation(validation_dir)
+result$validation_summary
+result$classification
+```
+
+With no qualified winner, preparation saves `readiness.json`, a typed empty
+summary and `validation_output.rds`, then stops before any stream or patient
+generation. Read the reason with `read_aim2_validation(output_dir)`. The current
+local Calibration debug output remains ineligible for this qualified-rule entry.
+
+With matching formal evidence, preparation recomputes eligibility, validates
+R=5000 and the inherited B=B_boot=1000, and saves a user plan without generating
+data. The explicit run call creates the independent core plan and executes it.
+Current production qualification retains its frozen manuscript profile.
 
 **Outputs**
 
-Read `trial_records.csv`, `classification.json`, `validation_status.json`
-and the scenario summaries. The joint result is `passing`, `failing`,
-`inconclusive` or `incomplete_execution`. Passing requires `U0<=.05` and
-`L1>=.80` using the conservative Clopper–Pearson bounds.
+| Result field | Meaning |
+|---|---|
+| `input`, `readiness` | Supplied inputs and qualification result |
+| `validation_summary` | H0/H1 completed/requested counts, early/ATE contributions, pi+, MCSE, CP bounds, enrollment and unresolved counts |
+| `classification` | Formal passing, failing, inconclusive or incomplete_execution, or not_performed |
+| `debug_classification` | Separately labelled fixture arithmetic, when applicable |
+| `formal_validation_trials`, `debug_trials` | Separate actual execution counts |
+| `frozen_design`, `frozen_design_id` | The exact rule used, including its implementation budget |
 
-Use `export_table8()` to report the two positive contributions, pi+ and MCSE,
-enrollment, RCT enrollment savings, unresolved proportion and joint validation
-classification. After passing validation, a positive M(42) supplies the primary
-fixed input for Aim 1.
+Read `validation_output.rds`, `validation_summary.csv` and
+`validation_status.json`. The workflow directory retains all requested trial
+records, independent RNG schedules, checkpoints, timings and representative
+audits. An interrupted task resumes only against the original inputs, rule,
+budget and source version. Completed checkpoints are skipped.
+
+For a completed formal validation, use `export_table8()` with its original
+classification to report Table 8. After a passing validation, a positive M(42)
+supplies the primary fixed input for Aim 1.
+
+**Explicit fixture workflow check**
+
+This separate path freezes a caller-specified candidate from a saved local
+Calibration plan. Its original engine hashes must still match. It preserves the
+original provenance and B/B_boot, and generates new samples using a new seed.
+It remains unselected, uncalibrated and test-only.
+
+```r
+fixture <- make_aim2_validation_fixture(
+  calibration_plan = "results/aim2_local_calibration/20261110_local01/calibration_plan.rds",
+  candidate_id = "candidate-c38c81ddcca7dbff"
+)
+
+debug_input <- aim2_validation_config(
+  frozen_design = fixture,
+  R_validation = 5L,
+  seed = 2026111033L,  # Replace with a new prespecified seed.
+  output_dir = "~/tsahec_runs/validation_fixture01"
+)
+debug_dir <- prepare_aim2_validation_debug(debug_input)
+debug_result <- run_aim2_validation_debug(debug_dir)
+debug_result$validation_summary
+debug_result$debug_classification
+```
+
+Fixture debugging supports R<=20 and inherits B<=50/B_boot<=100. Its formal
+classification stays not_performed and its formal execution count stays zero.
+The main entry rejects the fixture. It does not substitute for an absent winner.

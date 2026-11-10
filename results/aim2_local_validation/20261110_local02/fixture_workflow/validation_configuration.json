@@ -1,0 +1,9 @@
+{
+  "R_validation": 5,
+  "seed": 2026111031,
+  "B": 20,
+  "B_boot": 30,
+  "frozen_design_id": "local-validation-fixture-074052f3b3bf9f68",
+  "output_dir": "/private/tmp/tsahec-aim2-github.vt5vxP/repo/results/aim2_local_validation/20261110_local02/fixture_workflow",
+  "fixture": true
+}

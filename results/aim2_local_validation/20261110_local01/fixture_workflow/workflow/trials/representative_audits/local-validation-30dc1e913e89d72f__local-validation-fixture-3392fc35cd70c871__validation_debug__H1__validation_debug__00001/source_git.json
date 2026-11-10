@@ -1,0 +1,10 @@
+{
+  "head": {
+    "available": true,
+    "output": "c1a23a2b1ef4f11ca8c43b788946e2fcab2067b5"
+  },
+  "worktree_status": {
+    "available": true,
+    "output": [" M R/simulation/production_runtime.R", " M docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md", " M docs/code_usage/AIM2_PACKAGE_USER_MANUAL_ZH.md", " M docs/code_usage/CORE_CODE_MAP.md", " M user/README.md", "?? R/simulation/aim2_validation_user.R", "?? R/validation/validation_user_fixture.R", "?? development/debug/run_aim2_local_validation_debug.R", "?? results/aim2_local_validation/", "?? tests/test_aim2_local_validation.R", "?? user/aim2_validation.R"]
+  }
+}

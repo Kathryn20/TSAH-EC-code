@@ -1,0 +1,3 @@
+"scenario_id","R_requested","R_completed","early_positive","ate_positive","early_contribution","ate_contribution","pi_plus","mcse","mc_lower","mc_upper","mean_new_enrollment","unresolved"
+"H0",5,5,0,0,0,0,0,0,0,0.521823750104981,109.4,0
+"H1",5,5,0,4,0,0.8,0.8,0.178885438199983,0.283582063881911,0.994949236620532,271.4,0
