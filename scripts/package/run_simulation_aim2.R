@@ -216,8 +216,8 @@ run_aim2 <- function(plan_dir, resume = FALSE) {
 # Reuse the package's exact beta-binomial and posterior kernels. At a given m,
 # the PoP vector depends on x and future E responses only through their sum.
 # Share it across x and eta, then pass exact PreP values to the normal builder.
-.aim2_local_candidates <- function(cfg) {
-  ns <- asNamespace("tsahec")
+.aim2_local_candidates <- function(cfg, engine = asNamespace("tsahec")) {
+  ns <- engine
   x <- seq.int(cfg$r_L + 1L, cfg$r_U - 1L)
   etas <- cfg$eta_grid
   prior_E <- cfg$experimental_prior

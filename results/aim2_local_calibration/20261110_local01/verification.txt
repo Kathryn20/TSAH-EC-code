@@ -1,0 +1,11 @@
+PASS 80 local Calibration checks in the development tree.
+PASS the same 80 checks in the staged GitHub tree.
+PASS flat configuration review and previous calibration_seed argument.
+PASS earlier Aim 2 user entry definitions/configuration/mocked dispatch.
+PASS 34 existing calibration-controller orchestration fixture checks.
+PASS optimized PreP agrees with the existing kernel on the tiny exact grid.
+PASS unknown inputs, invalid parameters and formal mode stop before execution.
+PASS empty shortlist saves complete outputs and a genuine JSON null winner.
+PASS edited outer plan, foreign workflow and new registered schedules are rejected.
+PASS ten random complete debug trials, interrupted after one checkpoint and resumed.
+Formal calibration executions 0. Formal validation executions 0.

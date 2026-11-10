@@ -1,0 +1,9 @@
+{
+  "schema": "tsah_ec_pilot_checkpoint_v1",
+  "batch_signature": "640915e5530949ce079a58631e0df84a",
+  "status": "completed",
+  "started_utc": "2026-11-10T22:33:53Z",
+  "updated_utc": "2026-11-10T22:33:59Z",
+  "attempts": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  "checkpoint_hashes": ["191c264d5a1b4de4ade3ccd71d6ad875", "40f14901a94251320fc635a41f37a598", "d141c037dc109ceefeefc6f6d5e21c6f", "90b474cf4f24fe41f926e201f8e4c3f6", "596fbd65cb8acdf218add8e67d94ddfe", "a9c74baad0c48a82a354ba89a0f33f88", "abae11b1dc48020c4796380ee7da2a92", "4b368970ebe55c6c4fed757df547af62", "3f6037b1e8515e2ab2ddb4a4141c4e1b", "e69c4b33b25ac1ab8c05631e587007c1"]
+}

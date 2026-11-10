@@ -1,0 +1,3 @@
+"phase","scenario_id","profile_id","rule_id","category","n","denominator_requested"
+"calibration_debug","H0","hybrid_debug","candidate-c38c81ddcca7dbff","completed",5,5
+"calibration_debug","H1","hybrid_debug","candidate-c38c81ddcca7dbff","completed",5,5

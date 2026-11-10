@@ -1,0 +1,12 @@
+{
+  "status": "no_admissible_design",
+  "selected_candidate_id": null,
+  "test_only": true,
+  "mode": "local_debug",
+  "calibration_status": "not_calibrated",
+  "validation_status": "not_performed",
+  "debug_trials": 10,
+  "formal_calibration_trials": 0,
+  "formal_validation_trials": 0,
+  "interpretation": "Local workflow assessment under the debug budget; no formal winner or validation handoff."
+}

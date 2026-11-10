@@ -1,0 +1,7 @@
+PASS flat inputs reached the same fixed candidate maps and H0/H1 scenarios.
+PASS 10 requested/completed random complete trials, H0/H1 each 5.
+PASS actual Stage 1 x equals the sum of generated responses in representative audits.
+PASS interrupted after one checkpoint, resumed the other nine; all attempts equal one.
+PASS completed resume made no new trial executions and preserved checkpoint bytes.
+PASS all 110 component RNG states are distinct and caller RNG is unchanged.
+PASS no winner under the unchanged MC targets; zero formal calibration/validation.

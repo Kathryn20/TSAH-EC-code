@@ -1,0 +1,12 @@
+{
+  "planning_ess": 125.97904418899095,
+  "ec_credit": 125.97904418899095,
+  "n_cc_plan": 30,
+  "status": "available",
+  "reason": {
+    "object_type": "NULL",
+    "definition": "NULL"
+  },
+  "reference_size": 155,
+  "score_radius": 0.35720253926175971
+}

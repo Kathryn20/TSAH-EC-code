@@ -1,0 +1,10 @@
+{
+  "head": {
+    "available": true,
+    "output": "79823641ef441c30babc290ca70a424d4e502994"
+  },
+  "worktree_status": {
+    "available": true,
+    "output": [" M docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md", " M scripts/package/run_simulation_aim2.R", " M tests/test_aim2_calibration_preflight.R", " M user/README.md", " M user/aim2_calibration.R", "?? R/simulation/aim2_calibration_user.R", "?? development/debug/run_aim2_local_calibration_debug.R", "?? results/aim2_local_calibration/", "?? tests/test_aim2_local_calibration.R"]
+  }
+}

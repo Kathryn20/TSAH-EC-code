@@ -1,0 +1,7 @@
+"phase","scenario_id","profile_id","rule_id","metric","denominator_known_stage2","stage2_entry_unknown","n_available","n_unavailable_among_known_stage2","n_actual_zero","availability_among_known_stage2","mean_given_available"
+"calibration_debug","H0","hybrid_debug","candidate-c38c81ddcca7dbff","ess_plan",1,0,1,0,0,1,104.505915963526
+"calibration_debug","H0","hybrid_debug","candidate-c38c81ddcca7dbff","ess_op",1,0,1,0,0,1,105.330381472313
+"calibration_debug","H0","hybrid_debug","candidate-c38c81ddcca7dbff","ess_final",1,0,1,0,0,1,126.836901458008
+"calibration_debug","H1","hybrid_debug","candidate-c38c81ddcca7dbff","ess_plan",4,0,4,0,0,1,132.242672632582
+"calibration_debug","H1","hybrid_debug","candidate-c38c81ddcca7dbff","ess_op",4,0,4,0,0,1,141.625055395497
+"calibration_debug","H1","hybrid_debug","candidate-c38c81ddcca7dbff","ess_final",4,0,4,0,0,1,154.566422941852

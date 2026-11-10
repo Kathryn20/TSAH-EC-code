@@ -31,6 +31,7 @@ version until a separate build/install task.
 | Batch / resume | `prepare_trial_batch()`, `run_trial_batch()` | `R/simulation/simulation_replicates.R` |
 | Decision / enrollment summaries | `summarize_trial_records()` | `R/simulation/simulation_summary.R` |
 | Candidate / reference screening | `prepare_calibration_candidates()` | `R/calibration/calibration_candidates.R` |
+| Local Calibration inputs / prepare / run / read | `aim2_calibration_config()`, `prepare_aim2_calibration()`, `run_aim2_calibration()`, `read_aim2_calibration()` | `R/simulation/aim2_calibration_user.R` |
 | Hybrid calibration | `prepare_hybrid_calibration()`, `run_hybrid_calibration()` | `R/calibration/calibration_production.R` |
 | Evidence / frozen winner | `adapt_calibration_evidence()`, `freeze_calibration_winner()` | `R/calibration/calibration_handoff.R` |
 | Independent validation plan / assessment | `make_independent_validation_plan()`, `.assess_independent_validation()` | `R/validation/validation_production.R` |
@@ -38,7 +39,8 @@ version until a separate build/install task.
 
 The source-side `*_user_runtime.R` files provide config/prepare/run adapters, not
 scientific kernels. They are excluded from package imports and engine scopes.
-Tests, debug fixtures and pilot controllers are not loaded by ordinary user entries.
+The local Calibration entry explicitly reuses the finite calibration debug
+controller. Tests and historical fixture builders are not executed by that entry.
 
 `prototype_config()` retains historical debug defaults for compatibility. Current
 primary settings come from `design_reference_parameters()` and explicit plans;

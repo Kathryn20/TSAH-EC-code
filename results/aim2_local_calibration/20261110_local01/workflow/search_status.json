@@ -1,0 +1,17 @@
+{
+  "search_id": "local-d8abf540b815b076",
+  "search_signature": "62af88e26bbea9e68944cf82d1d38072",
+  "execution_complete": true,
+  "requested_trials": 10,
+  "completed_trials": 10,
+  "failed_trials": 0,
+  "pending_trials": 0,
+  "threshold_pairs": 1,
+  "unique_mappings": 1,
+  "shortlisted_mappings": 1,
+  "selection_status": "no_candidate_met_debug_MC_criterion",
+  "test_only": true,
+  "calibration_status": "not_calibrated",
+  "independent_validation_run": false,
+  "budget_interpretation": "Finite workflow debugging; no formal admissibility conclusion."
+}
