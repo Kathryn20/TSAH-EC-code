@@ -1,4 +1,8 @@
-# Aim 2 calibration for the n_S=70 manuscript profile
+# Aim 2 calibration configuration and readiness
+
+Entry and function names describe their tasks. Sample sizes, priors and search
+ranges are recorded in the configuration. The examples use the reviewed
+manuscript settings.
 
 This guide reviews Sections 7.1 and 7.3 and Supplement S2 at [Overleaf](https://www.overleaf.com/project/6a31e0df97c5bf29b22afaf8) commit
 `1ee44925f8d6cf410d804836fca58b1fac3d81d8`. The available entry saves the
@@ -11,15 +15,15 @@ Open the source project root and paste the following. The review requires no
 package installation.
 
 ```r
-source("user/aim2_calibration_n70.R")
+source("user/aim2_calibration.R")
 
-cfg <- aim2_n70_calibration_config(
-  output_dir = "~/tsahec_runs/aim2_n70_review01",
+cfg <- aim2_calibration_config(
+  output_dir = "~/tsahec_runs/aim2_review01",
   calibration_seed = 202611101L,  # Example. Replace with your prespecified seed.
   rng_registry_dir = "~/tsahec_runs/prior_rng"
 )
 
-review <- review_aim2_n70_calibration(cfg)
+review <- review_aim2_calibration(cfg)
 review$readiness
 ```
 
@@ -55,7 +59,7 @@ available for previews.
 
 | Step | Implementation | Reviewed status |
 |---|---|---|
-| Exact reference search | [`run_aim2_n70_reference()`](../../user/aim2_reference_n70.R) | Runnable deterministic search. Its outputs are reference results. |
+| Exact reference search | [`run_aim2_reference()`](../../user/aim2_reference.R) | Runnable deterministic search. Its outputs are reference results. |
 | Prepare the shortlist | [`prepare_calibration_candidates()`](../../R/calibration/calibration_candidates.R) | Production contract binds one M grid to every pair of thresholds. A cross-floor formal search needs its own versioned candidate and preparation contract. |
 | Prepare and run complete hybrid calibration | [`prepare_hybrid_calibration()` and `run_hybrid_calibration()`](../../R/calibration/calibration_production.R) | The [production profile](../../R/simulation/production_runtime.R) qualifies the earlier manuscript, including `n_S=68`, `Beta(9,11)` and `n_H=230`. The [single-trial engine](../../R/simulation/simulate_complete_trial.R) already takes a full map and a scenario. |
 | Rank and freeze | [`assess_hybrid_candidates()` and `select_hybrid_rule()`](../../R/calibration/calibration_selection.R), then [`freeze_calibration_winner()`](../../R/calibration/calibration_handoff.R) | The existing evidence adapter checks the full search and records. An exploratory reference row provides no formal calibration evidence. |

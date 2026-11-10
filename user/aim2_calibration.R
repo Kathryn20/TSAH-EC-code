@@ -2,12 +2,12 @@
 # Section 7.1, Section 7.3 and Supplement S2. No trial runner is loaded.
 
 # Return the reviewed settings and the three inputs for a future deployment.
-aim2_n70_calibration_config <- function(output_dir, calibration_seed, rng_registry_dir) {
-  reference_file <- "user/aim2_reference_n70.R"
+aim2_calibration_config <- function(output_dir, calibration_seed, rng_registry_dir) {
+  reference_file <- "user/aim2_reference.R"
   if (!file.exists(reference_file)) stop("Run from the TSAH-EC project root.", call. = FALSE)
   reference <- new.env(parent = baseenv())
   sys.source(reference_file, envir = reference)
-  ref <- reference$aim2_n70_reference_config()
+  ref <- reference$aim2_reference_config()
 
   if (!is.numeric(calibration_seed) || is.complex(calibration_seed) ||
       length(calibration_seed) != 1L || !is.finite(calibration_seed) ||
@@ -51,10 +51,10 @@ aim2_n70_calibration_config <- function(output_dir, calibration_seed, rng_regist
 
 # Save a readable specification and readiness report in a new review directory.
 # This does not create a formal plan, allocate streams or start a trial.
-review_aim2_n70_calibration <- function(config) {
+review_aim2_calibration <- function(config) {
   if (!is.list(config) || !is.list(config$run) ||
-      !identical(config, do.call(aim2_n70_calibration_config, config$run))) {
-    stop("Use the unmodified settings returned by aim2_n70_calibration_config().", call. = FALSE)
+      !identical(config, do.call(aim2_calibration_config, config$run))) {
+    stop("Use the unmodified settings returned by aim2_calibration_config().", call. = FALSE)
   }
   readiness <- data.frame(
     check = c("manuscript_settings", "formal_candidate_universe", "formal_profile",

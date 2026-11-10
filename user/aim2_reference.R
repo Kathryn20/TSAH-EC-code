@@ -1,7 +1,7 @@
-# From the project root: Rscript --vanilla user/aim2_reference_n70.R NEW_OUTPUT_DIR
+# From the project root: Rscript --vanilla user/aim2_reference.R NEW_OUTPUT_DIR
 # Sourcing defines the functions. This deterministic reference check has no trial runner.
 
-aim2_n70_reference_config <- function() {
+aim2_reference_config <- function() {
   list(manuscript_commit = "3516203cb06fedae4777dd79ee3a315504ac7e10",
     n_S = 70L, r_L = 20L, r_U = 50L, p0 = .45, p1 = .60,
     experimental_prior = c(1, 1), control_prior = c(4.5, 5.5),
@@ -12,7 +12,7 @@ aim2_n70_reference_config <- function() {
     calibration_status = "not_performed", validation_status = "not_performed")
 }
 
-run_aim2_n70_reference <- function(output_dir) {
+run_aim2_reference <- function(output_dir) {
   if (!is.character(output_dir) || length(output_dir) != 1L ||
       is.na(output_dir) || !nzchar(output_dir)) stop("Supply one new output directory.")
   output_dir <- path.expand(output_dir)
@@ -24,7 +24,7 @@ run_aim2_n70_reference <- function(output_dir) {
     if (!file.exists(path)) stop("Run from the TSAH-EC project root. Missing: ", path)
     sys.source(path, envir = helpers)
   }
-  cfg <- aim2_n70_reference_config()
+  cfg <- aim2_reference_config()
   x <- seq.int(cfg$r_L + 1L, cfg$r_U - 1L)
   sizes <- cfg$M_range
   etas <- cfg$eta_grid
@@ -154,6 +154,6 @@ run_aim2_n70_reference <- function(output_dir) {
 
 if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
-  if (length(args) != 1L) stop("Use: Rscript --vanilla user/aim2_reference_n70.R NEW_OUTPUT_DIR")
-  run_aim2_n70_reference(args[[1L]])
+  if (length(args) != 1L) stop("Use: Rscript --vanilla user/aim2_reference.R NEW_OUTPUT_DIR")
+  run_aim2_reference(args[[1L]])
 }

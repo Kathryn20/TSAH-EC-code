@@ -6,25 +6,25 @@ independent validation**. A rule is a complete `M(x)` table, not one fixed M.
 Each trial generates Stage 1 data, applies the gate, and queries its own x.
 
 For the latest manuscript settings, start with the
-[n_S=70 calibration configuration and readiness review](AIM2_N70_CALIBRATION_USER_MANUAL_EN.md).
+[calibration configuration and readiness review](AIM2_CALIBRATION_USER_MANUAL_EN.md).
 The installed-package execution example below uses the earlier profile.
 
-## Current n_S=70 reference search
+## Exact reference search
 
 From the project root, run the versioned exact reference search in RStudio:
 
 ```r
-source("user/aim2_reference_n70.R")
-aim2_n70_reference_config()
-out <- path.expand("~/tsahec_runs/aim2_n70_reference01")
-run_aim2_n70_reference(out)
+source("user/aim2_reference.R")
+aim2_reference_config()
+out <- path.expand("~/tsahec_runs/aim2_reference01")
+run_aim2_reference(out)
 read.csv(file.path(out, "first_pass_by_pair.csv"))
 ```
 
 Choose a fresh output path. The equivalent terminal command is:
 
 ```bash
-Rscript --vanilla user/aim2_reference_n70.R "$HOME/tsahec_runs/aim2_n70_reference01"
+Rscript --vanilla user/aim2_reference.R "$HOME/tsahec_runs/aim2_reference01"
 ```
 
 | Setting | Value |
