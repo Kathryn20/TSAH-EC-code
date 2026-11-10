@@ -5,7 +5,50 @@ Aim 2 evaluates complete two-stage rules:
 independent validation**. A rule is a complete `M(x)` table, not one fixed M.
 Each trial generates Stage 1 data, applies the gate, and queries its own x.
 
-## Install and load
+For the latest manuscript settings, start with the
+[n_S=70 calibration configuration and readiness review](AIM2_N70_CALIBRATION_USER_MANUAL_EN.md).
+The installed-package execution example below uses the earlier profile.
+
+## Current n_S=70 reference search
+
+From the project root, run the versioned exact reference search in RStudio:
+
+```r
+source("user/aim2_reference_n70.R")
+aim2_n70_reference_config()
+out <- path.expand("~/tsahec_runs/aim2_n70_reference01")
+run_aim2_n70_reference(out)
+read.csv(file.path(out, "first_pass_by_pair.csv"))
+```
+
+Choose a fresh output path. The equivalent terminal command is:
+
+```bash
+Rscript --vanilla user/aim2_reference_n70.R "$HOME/tsahec_runs/aim2_n70_reference01"
+```
+
+| Setting | Value |
+|---|---|
+| Stage 1 | `n_S=70`, `r_L=20`, `r_U=50` |
+| Reference response rates | `p0=.45`, `p1=.60` |
+| Planning priors | Experimental `Beta(1,1)`, control `Beta(4.5,5.5)` |
+| Search | `eta=(90:99)/100`, `theta_U=c(.50,.80)`, `M=L:200` for each `L=100:200` |
+| Reference checks | One-sided Stage 2 nominal level `.05`, overall `H0<=.05` and `H1>=.80` |
+| Historical candidate pool | `n_H=300` for subsequent hybrid simulation |
+
+The entry saves the settings and manuscript commit, the PreP and Stage 2
+reference probabilities, the complete floor scan, and the first passing
+`M(x)` maps. At `L=155`, `eta=.91` and `.92` with `theta_U=.50` first pass.
+The `.91` map uses `M(36)=162` and `M(37:49)=155`, with `M=0` for `x=21:35`.
+Its H1 reference expected enrollment is 352.82. The reference calculation uses
+independent Stage 2 binomial samples. The 300 historical candidates enter
+the downstream EC, ESS, and recruitment procedures in a hybrid run.
+
+Aim 1 uses the same `n_S=70` and `n_H=300`, with the fixed response count
+`x=42`. The reference map supplies `M(42)=155` for its preview. The primary
+comparison requires a positive `M(42)` from the independently validated rule.
+
+## Install and load the earlier package workflow
 
 Install the supplied package once; select `tsahec_0.1.0.tar.gz` in the dialog:
 
@@ -83,7 +126,7 @@ continuation followed by a positive Stage 2 ATE test. Calibration checks
 nominal level `alpha_star=.05` is a separate quantity. The H1 program probability
 includes noncomparative early positives and is not comparative ATE power.
 
-## Fixed design settings
+## Earlier package design settings
 
 | Setting | Meaning |
 |---|---|
@@ -100,7 +143,7 @@ The working Source PS + Normal method remains primary. Priors are defined in
 the installed package. The current runner has no prior override: editing a source
 file does not update an installed package or an already frozen plan.
 
-## Formal use
+## Formal use of the earlier package workflow
 
 `mode="formal"` retains the original runner's full frozen grid, R=2000/5000,
 B=B_boot=1000, explicit independent seed, existing prior RNG registry, source and
