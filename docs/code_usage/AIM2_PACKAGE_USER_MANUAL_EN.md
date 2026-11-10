@@ -117,11 +117,12 @@ are inherited from the evaluated frozen implementation.
 
 **Operation**
 
-Check the winner and frozen rule, prepare an independent validation plan,
-and run fresh H0/H1 complete trials. The existing functions are
-`make_independent_validation_plan()` and `run_independent_validation()`.
-Preparation requires matching formal calibration evidence. For the current
-profile, this step awaits a qualified calibration winner.
+The core API is loaded with `source("R/load_validation.R")`. It provides
+`make_independent_validation_plan()` and `run_independent_validation()` to check
+the winner, prepare a sealed plan and run fresh H0/H1 complete trials.
+The simplified local user configuration and run entry are pending. Preparation
+requires matching formal calibration evidence. The current profile awaits
+a qualified calibration winner.
 
 **Outputs**
 
