@@ -27,8 +27,8 @@ review <- review_aim2_calibration(cfg)
 review$readiness
 ```
 
-Use a new review output directory and an existing directory for prior local and
-server RNG schedules. The review records the seed and registry path. Stream
+Use a new review output directory and an existing directory for prior RNG
+schedules. The review records the seed and registry path. Stream
 allocation and overlap checks are deferred to formal preparation.
 `configuration.csv` lists all settings, `readiness.csv` explains the blockers,
 and `review$ready_for_formal_calibration` is `FALSE` for this version.
@@ -72,8 +72,7 @@ calibration-to-validation handoff with the matched profile and source tree.
 The production preparation takes a sealed candidate shortlist, a fixed design
 specification, explicit H0 and H1 scenarios, the per-scenario `R/B/B_boot` budget,
 a calibration ID, a master seed, source fingerprints and prior RNG schedules.
-Execution takes the sealed plan and a dedicated output directory. Server worker
-counts and Slurm resources are deployment settings.
+Execution takes the sealed plan and a dedicated output directory.
 
 An empty reference shortlist ends screening. If no hybrid candidate qualifies,
 the calibration output records no admissible design. If one qualifies and is

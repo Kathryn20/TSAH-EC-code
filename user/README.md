@@ -14,13 +14,11 @@ Choose one entry and follow **configure → prepare → run**.
 - [Aim 2 user manual](../docs/code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md)
 - [Core functions and source files](../docs/code_usage/CORE_CODE_MAP.md)
 
-## Local and server use
+## Use in RStudio
 
-Use the same source tree on a local computer or server. Preserve its directory
-structure when transferring it. Do not copy individual R files into an installed
-package. Set the source root, a separate output directory and prespecified random
-streams for the execution host. Prepare a new plan there; retain the original
-fingerprints of plans created elsewhere. Keep active server deployments unchanged.
+Open the project root in RStudio and load the appropriate entry from `user/`.
+Keep the `user/`, `R/` and `scripts/` folders together. Choose a new output
+directory and a prespecified seed for each new task.
 
 `source()` defines the user interfaces only. `prepare_*_user()` checks inputs and
 saves a plan; Aim 2 also computes exact planning/reference quantities.

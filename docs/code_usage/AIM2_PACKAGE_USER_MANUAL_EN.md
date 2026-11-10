@@ -21,11 +21,7 @@ run_aim2_reference(out)
 read.csv(file.path(out, "first_pass_by_pair.csv"))
 ```
 
-Choose a fresh output path. The equivalent terminal command is:
-
-```bash
-Rscript --vanilla user/aim2_reference.R "$HOME/tsahec_runs/aim2_reference01"
-```
+Choose a fresh output path for each reference check.
 
 | Setting | Value |
 |---|---|
@@ -91,11 +87,10 @@ result <- run_aim2_user(plan_dir)
 Use a new output path and prespecified seed for each new task. Preparation computes
 exact PreP/reference quantities but no patients or bootstrap samples. If no rule
 advances through reference screening, execution reports that state without trials.
-The preview is test-only and performs no independent validation. The preview entry rejects non-NULL `rng_registry_dir` or `validation_seed` because
-the legacy preview controller would not use them. Use an externally checked new
-seed and keep its saved schedule. The formal cross-machine registry guard is
-not automatically provided by this preview. Unknown or missing configuration
-fields are rejected before dispatch.
+The preview is test-only and performs no independent validation. For a preview,
+leave `rng_registry_dir` and `validation_seed` as `NULL`. Check applicable prior
+RNG reservations before choosing the seed and retain the saved schedule. Unknown
+or missing configuration fields are rejected before dispatch.
 
 | Input | Meaning |
 |---|---|
@@ -148,16 +143,10 @@ file does not update an installed package or an already frozen plan.
 `mode="formal"` retains the original runner's full frozen grid, R=2000/5000,
 B=B_boot=1000, explicit independent seed, existing prior RNG registry, source and
 winner/readiness checks. Supply all formal inputs explicitly. The generic formal
-runner proceeds to validation only after a qualified winner; active server
-calibration-only controllers are separate unchanged deployments. Do not repoint
-them at this new user tree or replace their package during a run.
+runner proceeds to validation only after a qualified winner.
 
 Preview outputs cannot become formal evidence by changing labels or increasing a
 reported R. Independent validation uses fresh data without reselection; only that
 stage can support the formal Table 8 classification. See the
 [file map](CORE_CODE_MAP.md) for existing core functions.
 
-For a server job, place the same source/configure/prepare/run calls in your own
-job R script and invoke it with `Rscript --vanilla your_job.R` in the allocated
-compute session. Set `project` and any private library for that host; keep the
-source tree intact. This guide does not submit jobs or update an active deployment.

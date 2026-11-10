@@ -17,4 +17,4 @@
 
 旧版长说明已原样归档到
 [历史文档](../../development/history/AIM2_PACKAGE_USER_MANUAL_ZH_before_user_entries_20261106.md)，
-不再作为日常操作入口。现有 server 作业仍使用其冻结副本，本轮未更新。
+日常本地操作使用上述用户入口。
