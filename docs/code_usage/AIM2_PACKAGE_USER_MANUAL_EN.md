@@ -44,7 +44,7 @@ The constructor supplies the remaining defaults below.
 | Stage 1 | `n_S=70`; futility at `x<=20`, early positive at `x>=50`; continuation at `x=21:49` |
 | Reference scenarios | H0 E/C `.45/.45`; H1 `.60/.45`; x is generated in each complete trial |
 | Planning priors | E `Beta(1,1)`; C `Beta(4.5,5.5)` |
-| Planning thresholds | `eta_grid` defines posterior success; `theta_U_grid` is the required predictive probability; `theta_L=.10` labels zero-target paths |
+| Planning thresholds | `eta_grid` defines posterior success; `theta_U_grid` is the required predictive probability; `theta_L=.10`  |
 | Search | `M_range=101:200`, eta `.90:.99`, theta_U `.50/.60/.70/.80`: 40 pairs; complete-vector deduplication, then at most three shortlisted mappings |
 | Reference screening | `reference_null_max=.10`, `reference_alternative_min=.80` |
 | Hybrid MC acceptance | `null_max=.05`, `alternative_min=.80`; require `U0<=.05` and `L1>=.80` |
