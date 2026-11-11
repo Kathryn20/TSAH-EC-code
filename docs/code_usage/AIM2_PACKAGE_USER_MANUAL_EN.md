@@ -51,7 +51,6 @@ The constructor supplies the remaining defaults below.
 | Downstream rules | Working six-main-effect Source PS, Normal prediction, support screening; `rho_min=.10`, `xi=.50`, `alpha_star=.05`, CC cap `M` |
 | DGP | Stable trial baselines; historical pool `n_H=300`, mixture `lambda=.50`; six fixed `beta_X` coefficients |
 | Numerical budget | R per mapping per scenario; B prediction draws per trial; B_boot bootstrap resamples per analysis |
-| Run | New output directory, prespecified seed and applicable prior RNG schedules |
 
 M fixes the Stage 2 E enrollment target and control-information target. EC
 planning and recruitment determine actual CC enrollment. The manuscript source
