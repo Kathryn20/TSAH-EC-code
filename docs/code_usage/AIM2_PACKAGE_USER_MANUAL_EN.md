@@ -80,7 +80,6 @@ MC bounds use all requested trials, conservatively retaining unresolved decision
 | `candidate_mappings` | Complete maps, M=0 paths and selected PreP in `candidate_mappings.csv` |
 | `reference_summary` | Reference probabilities/enrollment in `reference_summary.csv`; pair aliases in `candidate_aliases.csv` |
 | `calibration_summary` | H0/H1 counts, early/ATE contributions, pi+, MCSE, CP bounds, enrollment and unresolved counts |
-| `candidate_assessments`, `ranking` | MC conditions and prespecified ranking |
 | `selected_candidate_id`, `selected_mapping` | Selected mapping, or NULL |
 | `status` | `no_candidate_advanced`, `no_admissible_design`, `completed_with_winner` or `incomplete_execution` |
 | `calibration_evidence`, `frozen_design` | Formal evidence and qualified frozen rule; debug outputs and absent winners do not provide a frozen design |
