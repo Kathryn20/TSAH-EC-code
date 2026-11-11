@@ -14,7 +14,7 @@ Choose one entry and follow **configure → prepare → run**.
 
 ## Use in R
 
-Open the project root in RStudio and load the appropriate entry listed above.
+Open the project root in R and load the appropriate entry listed above.
 Keep the `user/`, `R/` and `scripts/` folders together. Choose a new output
 directory and a prespecified seed for each new task.
 
