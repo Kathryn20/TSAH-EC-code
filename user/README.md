@@ -22,8 +22,7 @@ directory and a prespecified seed for each new task.
 `run_aim1_user()`. Calibration uses `prepare_aim2_calibration()` and
 `run_aim2_calibration()`, followed by `read_aim2_calibration()` for saved results.
 Validation uses `prepare_aim2_validation()`, `run_aim2_validation()` and
-`read_aim2_validation()`. The main Validation entry checks qualification before
-allocating streams. Explicit fixture-debug calls are documented separately.
+`read_aim2_validation()`. 
 
 ## Code responsibilities
 
