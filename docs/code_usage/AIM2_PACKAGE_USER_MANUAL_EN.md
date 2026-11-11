@@ -82,7 +82,6 @@ MC bounds use all requested trials, conservatively retaining unresolved decision
 | `calibration_summary` | H0/H1 counts, early/ATE contributions, pi+, MCSE, CP bounds, enrollment and unresolved counts |
 | `selected_candidate_id`, `selected_mapping` | Selected mapping, or NULL |
 | `status` | `no_candidate_advanced`, `no_admissible_design`, `completed_with_winner` or `incomplete_execution` |
-| `calibration_evidence`, `frozen_design` | Formal evidence and qualified frozen rule; debug outputs and absent winners do not provide a frozen design |
 
 Read the complete result with `read_aim2_calibration(plan_dir)`. The saved
 `calibration_output.rds` and `calibration_status.json` record qualification and
