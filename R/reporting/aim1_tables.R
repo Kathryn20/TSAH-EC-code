@@ -1,4 +1,4 @@
-# Tables 3–7, Overleaf 1111 Sections 7.1–7.2 and S5.
+# Tables 3–7 and lock-timing sensitivity, Overleaf 1111 Sections 7.1–7.2 and S5.
 # Inputs are saved method rows and the complete requested-packet status table.
 # Reporting does not load a simulator, allocate random streams, or change saved inputs.
 
@@ -11,6 +11,8 @@
   }
   value
 }
+
+.aim1_lock_timing_kappa <- c(kappa_030 = .30, kappa_070 = .70)
 
 .aim1_table_requested <- function(records, tasks) {
   identity <- c("packet_id", "task_id", "setting_id", "scenario_id", "replicate_id")
@@ -100,6 +102,15 @@
       !identical(tasks$baseline_profile, ifelse(shift, "mild_baseline_shift", "stable")) ||
       any(!is.na(tasks$sensitivity) & tasks$lambda != .50)) {
     stop("Unknown or inconsistent Aim 1 sensitivity setting.", call. = FALSE)
+  }
+  tasks$conduct_id <- if ("conduct_id" %in% names(tasks)) as.character(tasks$conduct_id) else
+    rep(NA_character_, nrow(tasks))
+  record_conduct_id <- if ("conduct_id" %in% names(records)) as.character(records$conduct_id) else
+    rep(NA_character_, nrow(records))
+  if (!identical(record_conduct_id, tasks$conduct_id[packet]) ||
+      any(!is.na(tasks$conduct_id) & (!nzchar(tasks$conduct_id) |
+        !tasks$sensitivity %in% names(.aim1_lock_timing_kappa)))) {
+    stop("Invalid or inconsistent Aim 1 shared conduct identity.", call. = FALSE)
   }
   methods <- c("support", "matching", "planning_only", "rct_only")
   expected <- lapply(seq_len(nrow(tasks)), function(i) {
@@ -237,6 +248,52 @@
   as.data.frame(c(base, metrics), stringsAsFactors = FALSE)
 }
 
+.aim1_lock_timing_pairs <- function(data) {
+  candidates <- data[!is.na(data$conduct_id), , drop = FALSE]
+  shared_fields <- c("planning_ess", "n_cc_plan", "ess_op", "n_e_final", "n_cc_final",
+    "checkpoint_index", "n_e_op", "n_cc_op", "overshoot_e", "overshoot_cc", "lock_index",
+    "n_e_lock", "n_cc_lock", "n_locked_ec", "recruitment_evaluable")
+  collapse_pair <- function(pair) {
+    if (anyDuplicated(pair$scenario_id) ||
+        any(vapply(pair[c("setting_id", "sensitivity", "replicate_id", "method")],
+          function(field) length(unique(field)) != 1L, logical(1)))) {
+      stop("Aim 1 lock-timing conduct must identify one setting and replicate.", call. = FALSE)
+    }
+    if (nrow(pair) != 2L) return(NULL)
+
+    completed <- which(pair$status == "completed")
+    if (length(completed) == 2L && any(vapply(pair[shared_fields], function(field) {
+      !isTRUE(all.equal(field[[1L]], field[[2L]], tolerance = 1e-12))
+    }, logical(1)))) {
+      stop("Aim 1 lock-timing scenarios disagree on shared conduct: ", pair$conduct_id[[1L]],
+        call. = FALSE)
+    }
+    shared <- pair[if (length(completed)) completed[[1L]] else 1L, , drop = FALSE]
+    if (!length(completed) && any(pair$status %in% c("execution_error", "failed"))) {
+      shared$status <- "execution_error"
+    }
+    shared$both_completed <- length(completed) == 2L
+    shared$final_ess_H0 <- pair$final_ec_ess[pair$scenario_id == "H0"]
+    shared$final_ess_H1 <- pair$final_ec_ess[pair$scenario_id == "H1"]
+    shared
+  }
+  do.call(rbind, lapply(split(candidates, candidates$conduct_id), collapse_pair))
+}
+
+.aim1_lock_timing_cell <- function(pairs) {
+  cell <- .aim1_table_cell(pairs)
+  cell$kappa <- unname(.aim1_lock_timing_kappa[[cell$sensitivity]])
+  cell$R_both_scenarios_completed <- sum(pairs$both_completed)
+  for (scenario in c("H0", "H1")) {
+    field <- paste0("final_ess_", scenario)
+    values <- pairs[[field]][!is.na(pairs[[field]])]
+    cell[[paste0("n_", field)]] <- length(values)
+    cell[[paste0("mean_", field)]] <- if (length(values)) mean(values) else NA_real_
+    cell[[paste0("sd_", field)]] <- stats::sd(values)
+  }
+  cell
+}
+
 # Return numerical manuscript tables with separate columns for mean, SD and
 # evaluable n. A table can be partially requested or incompletely executed.
 summarize_aim1_tables <- function(method_records, task_status) {
@@ -264,6 +321,26 @@ summarize_aim1_tables <- function(method_records, task_status) {
   displayed <- cells$method != "rct_only" | cells$lambda == .50
   table7 <- cells$lambda == .50 & cells$method %in% c("support", "planning_only") &
     (stable | cells$sensitivity %in% "mild_baseline_shift")
+  pairs <- .aim1_lock_timing_pairs(data)
+  paired_levels <- unique(pairs$sensitivity)
+  if (!is.null(pairs)) {
+    lock_cells <- do.call(rbind, lapply(split(pairs, pairs$sensitivity), .aim1_lock_timing_cell))
+    rownames(lock_cells) <- NULL
+  } else {
+    lock_cells <- cells[FALSE, , drop = FALSE]
+    for (field in c("kappa", "R_both_scenarios_completed",
+        moments(c("final_ess_H0", "final_ess_H1")))) lock_cells[[field]] <- numeric()
+  }
+  lock_fields <- c("kappa", setdiff(base, "scenario_id"), "R_both_scenarios_completed",
+    setdiff(ess, moments("final_ess")), moments(c("final_ess_H0", "final_ess_H1")),
+    recruitment, trigger)
+  sensitivity <- cells[!stable & !cells$sensitivity %in% "mild_baseline_shift",
+    c(base, ess, recruitment, trigger, inference), drop = FALSE]
+  # S5 also reports scenario-specific final CC and inference. Shared lock-timing
+  # metrics appear once in lock_timing.csv.
+  shared_sensitivity_fields <- setdiff(c(ess, recruitment, trigger),
+    moments(c("final_ess", "n_cc_final")))
+  sensitivity[sensitivity$sensitivity %in% paired_levels, shared_sensitivity_fields] <- NA_real_
   tables <- list(
     table3 = cells[stable & cells$method %in% c("support", "matching"),
       c(base, moments(c("planning_ess", "n_cc_plan", "initial_e_pct"))), drop = FALSE],
@@ -271,9 +348,9 @@ summarize_aim1_tables <- function(method_records, task_status) {
     table5 = cells[stable & displayed, c(base, recruitment, trigger), drop = FALSE],
     table6 = cells[stable & displayed, c(base, inference), drop = FALSE],
     table7 = cells[table7, c(base, "shortfall_pct", recruitment, inference), drop = FALSE],
-    sensitivity = cells[!stable & !cells$sensitivity %in% "mild_baseline_shift",
-      c(base, ess, recruitment, trigger, inference), drop = FALSE])
-  expected <- c(12L, 18L, 20L, 20L, 8L, 14L)
+    sensitivity = sensitivity,
+    lock_timing = lock_cells[order(lock_cells$kappa), lock_fields, drop = FALSE])
+  expected <- c(12L, 18L, 20L, 20L, 8L, 14L, 2L)
   status <- lapply(seq_along(tables), function(i) {
     rows <- tables[[i]]
     # Custom overlap previews remain visible but do not count as manuscript cells.
@@ -288,7 +365,15 @@ summarize_aim1_tables <- function(method_records, task_status) {
       manuscript_budget_met = filled == expected[i] && all(prespecified$R_requested == 2000L),
       stringsAsFactors = FALSE)
   })
-  c(tables, list(status = do.call(rbind, status)))
+  status <- do.call(rbind, status)
+  unpaired <- data$sensitivity %in% names(.aim1_lock_timing_kappa) &
+    !data$conduct_id %in% pairs$conduct_id
+  if (any(unpaired)) {
+    row <- status$table == "lock_timing"
+    status$request_status[row] <- if (length(paired_levels)) "partially_paired" else "unpaired_input"
+    status$manuscript_budget_met[row] <- FALSE
+  }
+  c(tables, list(status = status))
 }
 
 # Write standalone CSVs to a new directory, without rerunning any replicate.

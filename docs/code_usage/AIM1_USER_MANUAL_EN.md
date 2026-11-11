@@ -78,6 +78,10 @@ default, and the manuscript budgets.
 The other sensitivities run Support. Use a separate output directory and an
 unused seed for each plan.
 
+At each lock-timing fraction, a replicate with both H0 and H1 requested shares
+its baselines, predictive draws, and allocation. Each scenario generates its
+own outcomes and bootstrap samples.
+
 ```r
 shift <- aim1_validated_config(
   validation_dir = "~/tsahec_runs/validation01",
@@ -108,7 +112,16 @@ export_aim1_tables(
 )
 ```
 
-The CSVs retain H0 and H1 separately. The single RCT display row per scenario
+For the supplementary lock-timing table, include both lock-timing runs in the
+same export. `lock_timing.csv` summarizes shared conduct once per paired
+replicate at each fraction. A pair contributes conduct when either scenario
+has a completed record. The table reports how many pairs completed both
+scenarios and gives final ESS and its evaluable count separately for H0 and H1.
+Use `sensitivity.csv` for scenario-specific inference and final CC enrollment.
+Legacy independent records and single-scenario runs have no paired conduct
+summary.
+
+Tables 3–7 retain H0 and H1 separately. The single RCT display row per scenario
 in Tables 5–6 uses the moderate-overlap run; the enrollment reference remains
 `2*M` in every overlap setting. `status.csv` records which manuscript cells
 were requested and completed.

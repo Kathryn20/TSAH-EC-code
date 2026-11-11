@@ -187,6 +187,7 @@ aim1_method_record <- function(plan, task, method, config, method_result, elapse
   row <- list(
     plan_id = chr(plan$plan_id, "plan_id"), task_id = chr(task$task_id, "task_id"),
     packet_id = chr(task$packet_id, "packet_id"), setting_id = chr(task$setting_id, "setting_id"),
+    conduct_id = chr(task$conduct_id, "conduct_id"),
     scenario_id = chr(task$scenario_id, "scenario_id"),
     replicate_id = int(task$replicate_id, "replicate_id"), lambda = num(task$lambda, "lambda"),
     baseline_profile = baseline_profile, sensitivity = sensitivity,

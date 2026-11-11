@@ -141,13 +141,76 @@ manifest <- unique(legacy[c("task_id", "packet_id", "setting_id", "scenario_id",
 manifest$status <- "completed"
 expect_error(summarize_aim1_tables(legacy, manifest), "verified 95% Wald intervals")
 
+# The saved H0 and H1 method records can have different final-analysis branches
+# even though they refer to the same realized conduct.
+lock_tasks <- tasks[rep(1L, 8L), , drop = FALSE]
+lock_tasks$task_id <- paste0("lock-t", seq_len(nrow(lock_tasks)))
+lock_tasks$packet_id <- paste0("lock-packet-", seq_len(nrow(lock_tasks)))
+lock_tasks$replicate_id <- rep(c(1L, 2L, 3L, 1L), each = 2L)
+lock_tasks$conduct_id <- rep(paste0("conduct-", 1:4), each = 2L)
+lock_tasks$sensitivity <- lock_tasks$setting_id <- c(rep("kappa_030", 6L), rep("kappa_070", 2L))
+lock_tasks$scenario_id <- rep(c("H0", "H1"), times = 4L)
+lock_tasks$status[c(4L, 5L, 6L)] <- c("not_started", "execution_error", "not_started")
+observed_lock <- lock_tasks[lock_tasks$status == "completed", , drop = FALSE]
+lock_records <- records[rep(1L, nrow(observed_lock)), , drop = FALSE]
+lock_records[setdiff(names(observed_lock), "status")] <- observed_lock[setdiff(names(observed_lock), "status")]
+lock_records$final_ec_ess <- c(20, NA_real_, 22, 19, 23)
+lock_records$analysis_status[2L] <- "cc_only"
+lock_records$ess_op[3L] <- 14
+lock_records$n_cc_final[3L] <- 50L
+lock_records$true_ate <- ifelse(lock_records$scenario_id == "H0", 0, .15)
+lock_records$ate <- lock_records$true_ate + .01
+lock_records$ci_lower <- lock_records$ate - stats::qnorm(.975) * lock_records$se
+lock_records$ci_upper <- lock_records$ate + stats::qnorm(.975) * lock_records$se
+lock_records$phi2 <- as.integer(lock_records$ate / lock_records$se > stats::qnorm(.95))
+
+records$conduct_id <- tasks$conduct_id <- NA_character_
+combined_records <- rbind(records, lock_records)
+combined_tasks <- rbind(tasks, lock_tasks)
+combined <- summarize_aim1_tables(combined_records, combined_tasks)
+lock <- combined$lock_timing
+stopifnot(nrow(lock) == 2L, identical(lock$kappa, c(.30, .70)),
+  eq(lock$R_requested, c(3, 1)), eq(lock$R_completed, c(2, 1)),
+  eq(lock$R_both_scenarios_completed, c(1, 1)), eq(lock$R_execution_failed, c(1, 0)),
+  eq(lock$mean_delta_ess[1L], -3), eq(lock$delta_ess_mae[1L], 7),
+  eq(lock$delta_ess_rmse[1L], sqrt(58)), eq(lock$shortfall_pct[1L], 50),
+  eq(lock$mean_n_cc_final[1L], 55), eq(lock$topup_pct[1L], 50),
+  eq(lock$saving_pct[1L], 100 * 65 / 240),
+  eq(lock$mean_n_e_op[1L], 60), eq(lock$mean_n_cc_op[1L], 30),
+  eq(lock$mean_overshoot_e[1L], 0), eq(lock$mean_overshoot_cc[1L], 5),
+  eq(lock$mean_remaining_cc[1L], 25), eq(lock$mean_lock_index[1L], 90),
+  eq(lock$n_final_ess_H0, c(2, 1)), eq(lock$n_final_ess_H1, c(0, 1)),
+  eq(lock$mean_final_ess_H0, c(21, 19)), eq(lock$mean_final_ess_H1, c(NA, 23)))
+for (name in paste0("table", 3:7)) stopifnot(eq(combined[[name]], summary[[name]]))
+lock_inference <- combined$sensitivity[combined$sensitivity$sensitivity == "kappa_030", ]
+stopifnot(identical(lock_inference$scenario_id, c("H0", "H1")),
+  eq(lock_inference$R_requested, c(3, 3)), eq(lock_inference$R_completed, c(2, 1)),
+  eq(lock_inference$mean_n_cc_final, c(55, 60)), eq(lock_inference$positive_n, c(0, 1)),
+  all(is.na(lock_inference$mean_ess_op)))
+
+changed <- lock_records
+changed$ess_op[2L] <- 1
+expect_error(summarize_aim1_tables(changed, lock_tasks), "disagree on shared conduct")
+changed <- lock_records
+changed$conduct_id[2L] <- "other"
+expect_error(summarize_aim1_tables(changed, lock_tasks), "inconsistent Aim 1 shared conduct identity")
+unpaired <- summarize_aim1_tables(lock_records[lock_records$scenario_id == "H0", ],
+  lock_tasks[lock_tasks$scenario_id == "H0", ])
+stopifnot(nrow(unpaired$lock_timing) == 0L,
+  unpaired$status$request_status[unpaired$status$table == "lock_timing"] == "unpaired_input")
+legacy_lock <- summarize_aim1_tables(lock_records[setdiff(names(lock_records), "conduct_id")],
+  lock_tasks[setdiff(names(lock_tasks), "conduct_id")])
+stopifnot(nrow(legacy_lock$lock_timing) == 0L, nrow(legacy_lock$sensitivity) == 4L,
+  legacy_lock$status$request_status[legacy_lock$status$table == "lock_timing"] == "unpaired_input")
+
 scratch <- tempfile("aim1-table-test-")
 dir.create(scratch)
-utils::write.csv(records, file.path(scratch, "records.csv"), row.names = FALSE, na = "")
-utils::write.csv(tasks, file.path(scratch, "tasks.csv"), row.names = FALSE, na = "")
+utils::write.csv(combined_records, file.path(scratch, "records.csv"), row.names = FALSE, na = "")
+utils::write.csv(combined_tasks, file.path(scratch, "tasks.csv"), row.names = FALSE, na = "")
 output <- file.path(scratch, "tables")
 exported <- export_aim1_tables(file.path(scratch, "records.csv"), file.path(scratch, "tasks.csv"), output)
-stopifnot(all(file.exists(exported$paths)), eq(exported$table6$ate_bias_pp, summary$table6$ate_bias_pp))
+stopifnot(all(file.exists(exported$paths)), eq(exported$table6$ate_bias_pp, summary$table6$ate_bias_pp),
+  eq(exported$lock_timing$R_requested, lock$R_requested))
 expect_error(export_aim1_tables(records, tasks, output), "fresh output directory")
 unlink(scratch, recursive = TRUE)
-cat("PASS: Aim 1 Tables 3–7 denominators, RCT, partial execution, CI guard, sensitivity and CSV export. No simulation.\n")
+cat("PASS: Aim 1 tables, paired lock timing, scenario inference and CSV export. No simulation.\n")

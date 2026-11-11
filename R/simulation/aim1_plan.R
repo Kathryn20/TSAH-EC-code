@@ -3,6 +3,11 @@
 
 .aim1_methods <- c("support", "matching", "planning_only", "rct_only")
 
+.aim1_conduct_components <- function() {
+  c("stage1_baselines", "historical_baselines", "trial_baselines",
+    "planning_prediction", "allocation_initial", "allocation_remaining")
+}
+
 .aim1_sources <- function() {
   tsah_source_files("aim1")
 }
@@ -148,9 +153,15 @@ prepare_aim1_plan <- function(spec) {
     substr(.target_rule_md5(list(task = tasks$task_id[i], seed = spec$master_seed,
       fixed = spec[c("n_S", "x", "M", "n_H")], setting = spec$settings[[tasks$setting_id[i]]])), 1L, 16L)
   }, character(1)))
-  shared_names <- c("stage1_baselines", "historical_baselines", "trial_baselines",
-    "planning_prediction", "allocation_initial", "allocation_remaining",
-    "trial_outcomes", "historical_outcomes")
+  conduct_components <- .aim1_conduct_components()
+  paired_conduct <- isTRUE(spec[["sensitivity"]] %in% c("kappa_030", "kappa_070"))
+  conduct_owner <- seq_len(nrow(tasks))
+  if (paired_conduct) {
+    pair <- paste(tasks$setting_id, tasks$replicate_id, sep = "__")
+    conduct_owner <- match(pair, pair)
+    tasks$conduct_id <- sub("^packet-", "conduct-", tasks$packet_id[conduct_owner])
+  }
+  shared_names <- c(conduct_components, "trial_outcomes", "historical_outcomes")
   state <- make_prototype_streams(spec$master_seed)[[1L]]
   streams <- setNames(vector("list", nrow(tasks)), tasks$task_id)
   methods <- spec$methods
@@ -161,6 +172,10 @@ prepare_aim1_plan <- function(spec) {
     owners <- c(rep("shared", length(shared_names)), rep(methods, each = 2L))
     components <- c(shared_names, rep(c("bootstrap_hybrid", "bootstrap_cc"), length(methods)))
     for (j in seq_along(components)) {
+      if (conduct_owner[i] != i && components[j] %in% conduct_components) {
+        shared[[components[j]]] <- streams[[conduct_owner[i]]]$shared[[components[j]]]
+        next
+      }
       if (owners[j] == "shared") shared[[components[j]]] <- state else {
         method_streams[[owners[j]]][[components[j]]] <- state
       }
@@ -169,11 +184,12 @@ prepare_aim1_plan <- function(spec) {
         packet_id = tasks$packet_id[i], setting_id = tasks$setting_id[i],
         scenario_id = tasks$scenario_id[i], replicate_id = tasks$replicate_id[i],
         owner = owners[j], component = components[j], rng_state = paste(state, collapse = ":"))
+      if (paired_conduct) schedule[[row]]$conduct_id <- tasks$conduct_id[i]
       state <- parallel::nextRNGStream(state)
     }
     streams[[i]] <- list(shared = shared, methods = method_streams)
   }
-  schedule <- do.call(rbind, schedule)
+  schedule <- do.call(rbind, schedule[seq_len(row)])
   prior <- unique(unlist(lapply(spec$prior_rng_schedule_files, function(path) {
     z <- utils::read.csv(path, stringsAsFactors = FALSE)
     if (!"rng_state" %in% names(z) || !is.character(z$rng_state) || anyNA(z$rng_state)) {
@@ -201,6 +217,13 @@ prepare_aim1_plan <- function(spec) {
     calibration_status = if (is.null(handoff)) "not_calibrated" else "calibrated",
     validation_status = if (is.null(handoff)) "not_performed" else "passing",
     x_source = "supplied_fixed_input")
+  if (paired_conduct) {
+    payload$pairing_policy$lock_timing <- paste(
+      "Tasks with the same conduct_id share outcome-blind conduct.",
+      "The first scenario owns the conduct rows in the RNG schedule.",
+      "Each scenario has its own outcome and bootstrap states."
+    )
+  }
   if (!is.null(handoff)) payload$validation_handoff <- handoff$receipt
   payload$plan_id <- paste0(spec$plan_name, "-", substr(.target_rule_md5(payload), 1L, 16L))
   payload$signature <- .target_rule_md5(payload)

@@ -184,6 +184,79 @@ aim1_apply_outcomes <- function(implementation, bank, config) {
        analysis = analysis, audit = list(config = config, events = audit$events))
 }
 
+# Each lock-timing replicate persists one outcome-blind snapshot for both scenarios.
+.aim1_shared_conduct_path <- function(plan, task) {
+  id <- task$conduct_id
+  if (is.null(id) || is.na(id)) return(NULL)
+  if (!grepl("^[A-Za-z0-9_-]+$", id)) stop("Invalid Aim 1 conduct ID.")
+  directory <- .complete_audit_directory(
+    file.path(plan$spec$output_dir, "shared_conduct"), must_be_new = FALSE)
+  file.path(directory, paste0(id, ".rds"))
+}
+
+.aim1_shared_conduct <- function(plan, task, path, context) {
+  streams <- plan$streams[[task$task_id]]
+  conduct_streams <- streams$shared[.aim1_conduct_components()]
+  created <- !file.exists(path)
+  if (created) {
+    packet <- .aim1_build_packet(plan, task)
+    context$packet <- packet
+    baseline_signature <- .target_rule_md5(packet$data)
+    conduct <- .aim1_conduct_all(packet, plan, task)
+    context$conduct <- conduct
+    if (!identical(baseline_signature, .target_rule_md5(packet$data))) {
+      stop("A method changed the shared baseline packet.")
+    }
+    # Keep scenario-specific analysis inputs out of the persisted conduct.
+    packet$config <- NULL
+    packet$streams <- NULL
+    packet$data$truth <- NULL
+    packet$shared_audit_events <- lapply(packet$shared_audit_events, function(event) {
+      event$details$truth <- NULL
+      event$details$stage2_truth <- NULL
+      event
+    })
+    conduct$audits <- lapply(conduct$audits, function(audit) audit$events)
+    saved <- list(schema = "tsah_aim1_shared_conduct_v1", plan_signature = plan$signature,
+      conduct_id = task$conduct_id, source_task_id = task$task_id,
+      streams = conduct_streams, packet = packet, conduct = conduct)
+    saved$signature <- .target_rule_md5(saved)
+    .aim1_write_rds(saved, path)
+  } else {
+    saved <- readRDS(path)
+    owner <- match(saved$source_task_id, plan$tasks$task_id)
+    if (!identical(saved$schema, "tsah_aim1_shared_conduct_v1") ||
+        !identical(saved$plan_signature, plan$signature) ||
+        !identical(saved$conduct_id, task$conduct_id) ||
+        length(owner) != 1L || is.na(owner) ||
+        !identical(plan$tasks$conduct_id[[owner]], task$conduct_id) ||
+        !identical(saved$streams, conduct_streams) ||
+        !identical(saved$signature,
+          .target_rule_md5(saved[setdiff(names(saved), "signature")]))) {
+      stop("Shared Aim 1 conduct identity or contents changed: ", path)
+    }
+  }
+
+  config <- .aim1_config(plan, task)
+  packet <- saved$packet
+  packet$config <- config
+  packet$streams <- streams
+  packet$data$truth <- task$truth
+  conduct <- saved$conduct
+  conduct$audits <- lapply(conduct$audits, function(events) {
+    audit <- new_prototype_audit(config)
+    audit$events <- events
+    audit_event(audit, "aim1", "lock_timing_shared_conduct",
+      list(conduct_id = task$conduct_id, source_task_id = saved$source_task_id,
+        analysis_task_id = task$task_id, conduct_created = created))
+    audit
+  })
+  if (!created) conduct$timings[] <- 0
+  list(packet = packet, conduct = conduct,
+    reference = list(conduct_id = task$conduct_id, source_task_id = saved$source_task_id,
+      md5 = unname(tools::md5sum(path)), created = created))
+}
+
 # Formal batches store the full frozen plan once in the user output root.
 .aim1_replicate_plan_identity <- function(plan) {
   if (isTRUE(plan$test_only)) return(plan)
@@ -203,6 +276,16 @@ run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
   task <- .aim1_task(plan, setting_id, scenario_id, replicate_id)
   root <- file.path(plan$spec$output_dir, task$task_id)
   root <- .complete_audit_directory(root, must_be_new = TRUE)
+  conduct_path <- .aim1_shared_conduct_path(plan, task)
+  if (!is.null(conduct_path) && !file.exists(conduct_path)) {
+    dir.create(dirname(conduct_path), recursive = TRUE, showWarnings = FALSE)
+    claim <- paste0(conduct_path, ".lock")
+    if (dir.create(claim, showWarnings = FALSE)) {
+      on.exit(unlink(claim, recursive = TRUE), add = TRUE)
+    } else if (!file.exists(conduct_path)) {
+      stop("Shared Aim 1 conduct is already reserved or its directory is unavailable: ", claim)
+    }
+  }
   if (!dir.create(root, recursive = TRUE)) stop("Cannot create new Aim 1 replicate audit.")
   context <- new.env(parent = emptyenv())
   context$method_results <- list(); context$completed_methods <- character()
@@ -213,16 +296,29 @@ run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
   status_path <- file.path(root, "method_status.csv")
   utils::write.csv(method_status, status_path, row.names = FALSE)
   .aim1_write_rds(.aim1_replicate_plan_identity(plan), file.path(root, "plan.rds"))
-  utils::write.csv(plan$rng_schedule[plan$rng_schedule$task_id == task$task_id, ],
-                   file.path(root, "rng_schedule.csv"), row.names = FALSE)
+  schedule <- plan$rng_schedule
+  task_rows <- schedule$task_id == task$task_id
+  if (!is.null(conduct_path)) {
+    task_rows <- task_rows | (schedule$conduct_id %in% task$conduct_id &
+      schedule$component %in% .aim1_conduct_components())
+  }
+  utils::write.csv(schedule[task_rows, ], file.path(root, "rng_schedule.csv"), row.names = FALSE)
   tryCatch({
     stage <- "shared_packet_and_planning"
-    context$packet <- .aim1_build_packet(plan, task)
-    baseline_signature <- .target_rule_md5(context$packet$data)
-    stage <- "all_outcome_blind_conduct"
-    context$conduct <- .aim1_conduct_all(context$packet, plan, task)
-    if (!identical(baseline_signature, .target_rule_md5(context$packet$data))) {
-      stop("A method changed the shared baseline packet.")
+    if (is.null(conduct_path)) {
+      context$packet <- .aim1_build_packet(plan, task)
+      baseline_signature <- .target_rule_md5(context$packet$data)
+      stage <- "all_outcome_blind_conduct"
+      context$conduct <- .aim1_conduct_all(context$packet, plan, task)
+      if (!identical(baseline_signature, .target_rule_md5(context$packet$data))) {
+        stop("A method changed the shared baseline packet.")
+      }
+    } else {
+      stage <- "lock_timing_shared_conduct"
+      shared <- .aim1_shared_conduct(plan, task, conduct_path, context)
+      context$packet <- shared$packet
+      context$conduct <- shared$conduct
+      context$conduct_reference <- shared$reference
     }
     method_status$status <- "conduct_completed"
     utils::write.csv(method_status, status_path, row.names = FALSE)
@@ -275,17 +371,23 @@ run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
       calibration_status = plan$calibration_status, validation_status = plan$validation_status,
       audit_path = root)
     if (!plan$test_only) result$validation_handoff <- plan$validation_handoff
+    result$shared_conduct <- context$conduct_reference
     .aim1_write_rds(result, file.path(root, "replicate.rds"))
     utils::write.csv(records, file.path(root, "method_records.csv"), row.names = FALSE)
-    .aim1_json(list(status = "completed", task_id = task$task_id,
-      independent_baseline_packets = 1L, method_stage2_executions = length(methods),
-      shared_prediction_draws_generated = sum(context$packet$support_plan$draws$state != "not_generated"),
+    new_conduct <- is.null(context$conduct_reference) || context$conduct_reference$created
+    status <- list(status = "completed", task_id = task$task_id,
+      independent_baseline_packets = as.integer(new_conduct), method_stage2_executions = length(methods),
+      shared_prediction_draws_generated = if (new_conduct) {
+        sum(context$packet$support_plan$draws$state != "not_generated")
+      } else 0L,
       stage1_outcomes_generated = FALSE, complete_two_stage_trials = 0L,
       formal_simulation_executions = as.integer(!plan$test_only), formal_calibration_executions = 0L,
       formal_validation_executions = 0L, elapsed_seconds = result$elapsed_seconds,
       test_only = plan$test_only, M_source = plan$M_source, validation_status = plan$validation_status,
       validation_id = plan$validation_handoff$validation_id,
-      selected_design = plan$validation_handoff$frozen_design_id), file.path(root, "run_status.json"))
+      selected_design = plan$validation_handoff$frozen_design_id)
+    status$shared_conduct <- context$conduct_reference
+    .aim1_json(status, file.path(root, "run_status.json"))
     files <- list.files(root, recursive = TRUE, full.names = TRUE)
     utils::write.csv(data.frame(file = substring(files, nchar(root) + 2L),
       bytes = file.info(files)$size, md5 = unname(tools::md5sum(files))),

@@ -55,6 +55,7 @@ aim1_validated_config <- function(validation_dir, output_dir, master_seed,
 
 .aim1_user_status <- function(plan) {
   status <- plan$tasks
+  if (!"conduct_id" %in% names(status)) status$conduct_id <- NA_character_
   status$status <- "not_started"
   status$error <- NA_character_
   spec <- plan$spec
@@ -137,6 +138,15 @@ prepare_aim1_user <- function(config) {
       !identical(value$shared_packet$streams, plan$streams[[task$task_id]]) ||
       !identical(value$method_status$method, plan$spec$methods) ||
       !all(value$method_status$status == "completed")) stop("Completed Aim 1 task identity mismatch.")
+  if (!is.null(task$conduct_id) && !is.na(task$conduct_id)) {
+    conduct_path <- .aim1_shared_conduct_path(plan, task)
+    reference <- value$shared_conduct
+    if (!identical(reference$conduct_id, task$conduct_id) ||
+        !file.exists(conduct_path) ||
+        !identical(reference$md5, unname(tools::md5sum(conduct_path)))) {
+      stop("Completed Aim 1 shared conduct is missing or changed.")
+    }
+  }
   rows <- value$method_records
   if (!is.data.frame(rows) || nrow(rows) != length(plan$spec$methods) ||
       !all(c("method", "plan_id", "task_id", "packet_id") %in% names(rows)) ||
