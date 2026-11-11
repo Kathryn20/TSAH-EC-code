@@ -92,8 +92,7 @@ results and stop.
 
 **Inputs and operation**
 
-Use the matching evidence and frozen rule from completed formal calibration,
-either as R objects or RDS paths. Validation inherits the complete M(x), reference
+Use the matching evidence and frozen rule from completed formal calibration. Validation inherits the complete M(x), reference
 scenarios, downstream rules, B and B_boot. Supply R_validation, an independent
 seed, a new output directory and applicable prior RNG schedules.
 
