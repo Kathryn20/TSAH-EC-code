@@ -21,7 +21,7 @@
   # Every loader is evaluated in a new R process. Random allocation/draws are
   # forbidden during import; source wrappers record all actually imported files.
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
-  if (profile %in% c("user_aim1", "user_aim2")) setwd(tempdir()) else setwd(root)
+  if (profile %in% c("user_aim1", "user_aim2", "user_calibration", "user_validation")) setwd(tempdir()) else setwd(root)
   previous <- getwd()
   existed <- exists(".Random.seed", .GlobalEnv, inherits = FALSE)
   seed <- if (existed) get(".Random.seed", .GlobalEnv, inherits = FALSE) else NULL
@@ -77,7 +77,9 @@
     design = "R/load_design.R", simulation = "R/load_trial_runtime.R",
     aim1 = "R/load_aim1.R", calibration = "R/load_calibration.R",
     validation = "R/load_validation.R", user_aim1 = "user/simulation_aim1.R",
-    user_aim2 = "user/simulation_aim2.R", stop("Unknown worker profile."))
+    user_aim2 = "user/simulation_aim2.R",
+    user_calibration = "user/aim2_calibration.R", user_validation = "user/aim2_validation.R",
+    stop("Unknown worker profile."))
   error <- tryCatch({
     get("source", .GlobalEnv)(file.path(root, entry), local = FALSE)
     NULL
@@ -115,9 +117,7 @@
 
 run_source_responsibility_tests <- function(audit_dir = tempfile("source_responsibilities_")) {
   root <- normalizePath(getwd(), winslash = "/", mustWork = TRUE)
-  snapshot <- file.path(root,
-    "results/code_responsibility_refactor/20261106_design_simulation01/source_before")
-  stopifnot(dir.exists(snapshot), !file.exists(audit_dir))
+  stopifnot(!file.exists(audit_dir))
   if (!dir.create(audit_dir, recursive = TRUE)) stop("Cannot create a new source-check audit.")
   audit_dir <- normalizePath(audit_dir, winslash = "/", mustWork = TRUE)
   checks <- 0L
@@ -126,25 +126,16 @@ run_source_responsibility_tests <- function(audit_dir = tempfile("source_respons
     if (!isTRUE(value)) stop("Source responsibility check failed: ", label,
                              "\nEvidence: ", audit_dir, call. = FALSE)
   }
-  # Compare function expressions, not file names or comments. These seven source
-  # files are split/moved; none may change its statistical or RNG expressions.
-  old_paths <- c("R/design/prototype_source.R", "R/design/prototype_analysis.R",
-    "R/design/prototype_ec.R", "R/design/aim1_methods.R",
-    "R/simulation/prototype_data.R", "R/common/prototype_core.R",
-    "R/common/production_runtime.R")
-  new_paths <- sort(list.files(file.path(root, "R"), "\\.R$", full.names = FALSE,
-                               recursive = TRUE))
-  new_paths <- paste0("R/", new_paths)
-  before <- .source_responsibility_definitions(snapshot, old_paths)
+  # Current ownership/import contracts are independent of the 20261106 AST
+  # snapshot. That one-time refactor evidence stays immutable in results/.
+  new_paths <- paste0("R/", sort(list.files(file.path(root, "R"), "\\.R$",
+                                          full.names = FALSE, recursive = TRUE)))
   after <- .source_responsibility_definitions(root, new_paths)
-  check(all(names(before) %in% names(after)), "all moved functions preserved")
-  ast <- do.call(rbind, lapply(sort(names(before)), function(name) {
-    same <- identical(before[[name]]$expression, after[[name]]$expression)
-    check(same, paste("unchanged function AST", name))
-    data.frame(function_name = name, old_path = before[[name]]$path,
-               new_path = after[[name]]$path, identical_AST = same)
+  check(length(after) > 0L && !anyDuplicated(names(after)), "current function definitions have unique names")
+  locations <- do.call(rbind, lapply(sort(names(after)), function(name) {
+    data.frame(function_name = name, source_path = after[[name]]$path)
   }))
-  utils::write.csv(ast, file.path(audit_dir, "unchanged_function_ASTs.csv"), row.names = FALSE)
+  utils::write.csv(locations, file.path(audit_dir, "current_function_locations.csv"), row.names = FALSE)
   # Inventory checks evaluate manifest definitions only, never an engine loader.
   manifest <- new.env(parent = baseenv())
   base::sys.source(file.path(root, "R/source_manifest.R"), envir = manifest)
@@ -181,7 +172,7 @@ run_source_responsibility_tests <- function(audit_dir = tempfile("source_respons
     "design_initial_allocation", "design_checkpoint_index", "analyze_locked_stage2")
   simulation_functions <- c("generate_prototype_data", "draw_prototype_outcomes",
     "generate_stage1_cohort", "simulate_complete_trial", "implement_stage2")
-  for (profile in c("design", "simulation", "aim1", "calibration", "validation", "user_aim1", "user_aim2")) {
+  for (profile in c("design", "simulation", "aim1", "calibration", "validation", "user_aim1", "user_aim2", "user_calibration", "user_validation")) {
     output <- file.path(audit_dir, paste0(profile, ".rds"))
     log <- file.path(audit_dir, paste0(profile, ".log"))
     status <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
@@ -254,15 +245,27 @@ run_source_responsibility_tests <- function(audit_dir = tempfile("source_respons
             "Aim 2 user API defined")
       check(!any(simulation_functions %in% report$functions), "Aim 2 entry does not eagerly import engine")
     }
+    if (profile == "user_calibration") {
+      check(all(c("aim2_calibration_config", "prepare_aim2_calibration",
+                  "run_aim2_calibration", "read_aim2_calibration") %in% report$functions),
+            "current Calibration user API defined")
+      check(!any(simulation_functions %in% report$functions), "Calibration entry does not eagerly import engine")
+    }
+    if (profile == "user_validation") {
+      check(all(c("aim2_validation_config", "prepare_aim2_validation",
+                  "run_aim2_validation", "read_aim2_validation") %in% report$functions),
+            "current Validation user API defined")
+      check(!any(simulation_functions %in% report$functions), "Validation entry does not eagerly import engine")
+    }
   }
-  saveRDS(list(checks_passed = checks, unchanged_function_count = nrow(ast), profiles = reports,
+  saveRDS(list(checks_passed = checks, indexed_function_count = nrow(locations), profiles = reports,
     patient_generations = 0L, trial_executions = 0L, bootstrap_executions = 0L,
     candidate_searches = 0L, formal_calibration = 0L, formal_validation = 0L),
     file.path(audit_dir, "source_responsibility_results.rds"), version = 3L)
-  cat("PASS:", checks, "source-responsibility checks;", nrow(ast),
-      "moved function ASTs unchanged; zero patient/trial/bootstrap/search executions.\n")
+  cat("PASS:", checks, "source-responsibility checks;", nrow(locations),
+      "current function locations indexed; zero patient/trial/bootstrap/search executions.\n")
   cat("Audit directory:", audit_dir, "\n")
-  invisible(list(checks = checks, unchanged_function_count = nrow(ast), profiles = reports))
+  invisible(list(checks = checks, indexed_function_count = nrow(locations), profiles = reports))
 }
 
 if (sys.nframe() == 0L) {

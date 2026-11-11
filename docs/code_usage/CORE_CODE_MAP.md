@@ -1,6 +1,7 @@
 # Core function map
 
-Start at one user file, then follow the functions below. Public function names
+Start at `user/simulation_aim1.R`, `user/aim2_calibration.R` or
+`user/aim2_validation.R`, then follow the functions below. Public function names
 remain unchanged; scientific functions are implemented once. The table names
 maintained repository files. An existing installed package retains its own source
 version until a separate build/install task.
@@ -31,7 +32,7 @@ version until a separate build/install task.
 | Batch / resume | `prepare_trial_batch()`, `run_trial_batch()` | `R/simulation/simulation_replicates.R` |
 | Decision / enrollment summaries | `summarize_trial_records()` | `R/simulation/simulation_summary.R` |
 | Candidate / reference screening | `prepare_calibration_candidates()` | `R/calibration/calibration_candidates.R` |
-| Local Calibration inputs / prepare / run / read | `aim2_calibration_config()`, `prepare_aim2_calibration()`, `run_aim2_calibration()`, `read_aim2_calibration()` | `R/simulation/aim2_calibration_user.R` |
+| Calibration inputs / prepare / run / read | `aim2_calibration_config()`, `prepare_aim2_calibration()`, `run_aim2_calibration()`, `read_aim2_calibration()` | `R/simulation/aim2_calibration_user.R` |
 | Hybrid calibration | `prepare_hybrid_calibration()`, `run_hybrid_calibration()` | `R/calibration/calibration_production.R` |
 | Evidence / frozen winner | `adapt_calibration_evidence()`, `freeze_calibration_winner()` | `R/calibration/calibration_handoff.R` |
 | Local Validation inputs / prepare / run / read | `aim2_validation_config()`, `prepare_aim2_validation()`, `run_aim2_validation()`, `read_aim2_validation()` | `R/simulation/aim2_validation_user.R` |
@@ -40,8 +41,15 @@ version until a separate build/install task.
 
 The source-side `*_user_runtime.R` files provide config/prepare/run adapters, not
 scientific kernels. They are excluded from package imports and engine scopes.
-The local Calibration entry explicitly reuses the finite calibration debug
-controller. Tests and historical fixture builders are not executed by that entry.
+Calibration uses the finite debug controller in `local_debug` mode and the
+production evidence controller in explicit `formal_calibration` mode. Validation
+receives the qualified frozen output in a separate task. Loading user entries
+executes no tests or historical fixture builders.
+
+The manuscript interval is `100*(1-2*alpha_star)%`: a 90% Wald interval when
+`alpha_star=.05`. The one-sided comparative decision uses the same critical
+value. Historical audits and deployed copies retain their recorded interval
+levels.
 
 `prototype_config()` retains historical debug defaults for compatibility. Current
 primary settings come from `design_reference_parameters()` and explicit plans;

@@ -1,6 +1,7 @@
 # Core implementation
 
-Users start with the two entries in [user/](../user/README.md). Core functions
+Users start with the Aim 1, Calibration or Validation entry in
+[user/](../user/README.md). Core functions
 are maintained once and grouped by responsibility.
 
 | Directory | Responsibility |

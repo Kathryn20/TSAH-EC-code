@@ -69,8 +69,8 @@ run_aim2_local_calibration_tests <- function() {
     calls$random_execution <- calls$random_execution + 1L
     stop("Random trial execution is outside this test.", call. = FALSE)
   }
-  guarded_loader <- function() {
-    definition_loader()
+  guarded_loader <- function(debug = TRUE) {
+    definition_loader(debug = debug)
     for (name in guarded_names) assign(name, guard, envir = .GlobalEnv)
     invisible(NULL)
   }
@@ -152,10 +152,8 @@ run_aim2_local_calibration_tests <- function() {
     n_H = 4L, R_calibration = 2L, B = 2L, B_boot = 3L,
     reference_null_max = .05, reference_alternative_min = .80)
   tiny_checked <- .aim2_calibration_inputs(tiny)
-  runner <- new.env(parent = globalenv())
-  sys.source("scripts/package/run_simulation_aim2.R", envir = runner)
   original_probability <- predictive_probability
-  optimized <- runner$.aim2_local_candidates(tiny_checked$search_config, engine = globalenv())
+  optimized <- .prepare_calibration_candidates_cached(tiny_checked$search_config)
   ordinary <- prepare_calibration_candidates(tiny_checked$search_config)
   check(identical(predictive_probability, original_probability),
         "the optimized builder leaves the original predictive kernel unchanged")

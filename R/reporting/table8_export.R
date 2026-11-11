@@ -46,6 +46,28 @@
       (!identical(classification$execution_complete, TRUE) || any(records$status != "completed"))) {
     stop("A completed validation classification requires completed tasks.", call. = FALSE)
   }
+  if (!is.logical(classification$execution_complete) ||
+      length(classification$execution_complete) != 1L || is.na(classification$execution_complete)) {
+    stop("Validation classification requires an explicit execution-complete flag.", call. = FALSE)
+  }
+  # Independent report check: two-sided 95% CP endpoints are the manuscript's
+  # one-sided 97.5% bounds. Unknown decisions enter only the upper endpoint.
+  lower <- vapply(seq_len(nrow(groups)), function(i) {
+    stats::binom.test(groups$positive_count[i], groups$R_requested[i], conf.level = .95)$conf.int[1L]
+  }, numeric(1))
+  upper <- vapply(seq_len(nrow(groups)), function(i) {
+    stats::binom.test(groups$positive_count[i] + groups$decisions_unknown[i],
+      groups$R_requested[i], conf.level = .95)$conf.int[2L]
+  }, numeric(1))
+  h0 <- match("H0", groups$scenario_id); h1 <- match("H1", groups$scenario_id)
+  expected <- if (!classification$execution_complete || any(records$status != "completed")) {
+    "incomplete_execution"
+  } else if (upper[h0] <= .05 && lower[h1] >= .80) "passing" else if (
+    lower[h0] > .05 || upper[h1] < .80) "failing" else "inconclusive"
+  if (!identical(classification$classification, expected)) {
+    stop("Validation classification is inconsistent with recomputed CP bounds and execution status.",
+      call. = FALSE)
+  }
   classification$classification
 }
 

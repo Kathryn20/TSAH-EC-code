@@ -10,7 +10,7 @@ prepare_batch4_pilots <- function(master_seed = 20261026L) {
   started <- proc.time()[["elapsed"]]
   input <- build_complete_trial_debug_inputs(seed = master_seed, B = 50L,
                                              B_boot = 100L, scenario_id = "H1")
-  scenarios <- list(H0 = prepare_simulation_scenario("H0"), H1 = input$scenario_spec)
+  scenarios <- list(H0 = prepare_simulation_scenario("H0", n_H = 230L), H1 = input$scenario_spec)
   source_files <- sort(unique(c(tsah_source_files("all"),
     "examples/run_small_workflow_pilot.R", "examples/run_runtime_pilot.R",
     "scripts/run/run_batch4_pilots.R")))

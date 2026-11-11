@@ -76,7 +76,7 @@ make_complete_trial_streams <- function(seed) {
 # Output: ordinary list with explicit parameters, fixed truth and integrity ID.
 # p1 is the reference alternative target; under H0 truth$p1 is p0 instead.
 # Source: template.tex lines 993-1036, especially fixed coefficients at 1035.
-prepare_simulation_scenario <- function(scenario = "H1", n_H = 230L,
+prepare_simulation_scenario <- function(scenario = "H1", n_H = 300L,
                                         lambda = .50, p0 = .45, p1 = .60,
                                         beta_X = c(.02, .12, -.15, -.02, .28, -.08)) {
   if (!is.character(scenario) || length(scenario) != 1L || is.na(scenario) ||

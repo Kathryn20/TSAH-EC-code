@@ -1,3 +1,5 @@
+# Historical exploratory floor scan, retained for Aim 1 reference-preview compatibility.
+# Its versioned values are not the current fixed-grid Calibration defaults.
 # From the project root: Rscript --vanilla user/aim2_reference.R NEW_OUTPUT_DIR
 # Sourcing defines the functions. This deterministic reference check has no trial runner.
 

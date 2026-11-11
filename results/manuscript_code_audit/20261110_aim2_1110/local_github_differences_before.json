@@ -1,0 +1,47 @@
+[
+  {
+    "file": "R/design/final_analysis.R",
+    "local_sha256": "5095bedd05ecc5786ff3e80255f33a37b0486ad6d60467210b0232f25634a2e7",
+    "github_sha256": "384a37349f5c70031190a7d1e116f5efc7ab9c8e8d7906fdab51a4744074201f"
+  },
+  {
+    "file": "R/simulation/aim1_plan.R",
+    "local_sha256": "e6c2c3928801b73dd5829bfec4c6f5ae77ab3060ea4f505dce6311f6c4622189",
+    "github_sha256": "fbb307b26639869f7719e3101c58c59d44f1536a2ef967c28cc43ca6f8411dbc"
+  },
+  {
+    "file": "R/simulation/aim1_records.R",
+    "local_sha256": "935dd476ffd7a9c0d70da87f34f98e018c398402ec5b1ea79cb673a9d1daaee7",
+    "github_sha256": "2b2e60660fa4f3af48386c4b6ca80623fb89521ded3813913c6a37f98dfe3873"
+  },
+  {
+    "file": "R/simulation/aim1_replicate.R",
+    "local_sha256": "e4b5eb275a88f13205f773b0114afebd05903130ed7796010db6f165e81a481e",
+    "github_sha256": "490685bb05986bbe9a2665eff429600e5e279fcd70b96d8565b36c61c0ba1e26"
+  },
+  {
+    "file": "R/simulation/aim1_user_runtime.R",
+    "local_sha256": "6dab5383a86ead773e8c70b846d875a00bf72931b53abb0158dd07994e4abcbe",
+    "github_sha256": "c1a0166159966f76e2a614863e4be964bd9c2895bc065a09dff4ff14500bae9c"
+  },
+  {
+    "file": "R/simulation/simulate_complete_trial.R",
+    "local_sha256": "49f3bdba42801d8befcfd2c66f9688a1faa875f725be3f42e5ec01940db104f3",
+    "github_sha256": "4afb32f9eac682b9ed9d948b66eedb7050c12baf2d2ab1258f1bb36529da77b5"
+  },
+  {
+    "file": "R/simulation/simulation_replicates.R",
+    "local_sha256": "d1ba672280c276483114c3f8e4ecdd73c799d8f532f6e6867d908899232a49fa",
+    "github_sha256": "5a03e0eaafada4684bc209d20c26ff367985191ea6930b4ec9b08e531520d471"
+  },
+  {
+    "file": "R/simulation/simulation_summary.R",
+    "local_sha256": "5fa0e02c8cdef46e60a042d653838cfb9f0a18c83839184a5cafa778c61b4b3f",
+    "github_sha256": "11f406854bd76724a130d30372d061a2f03493a4751bac774e3adaed48e3b7c7"
+  },
+  {
+    "file": "user/simulation_aim1.R",
+    "local_sha256": "d820701b2893103d1ae1fcc9f13bd369c66284e6880523fdd446672f64850639",
+    "github_sha256": "638e988d3a883856c2caff9bd446d197bbab2d14a60877807ebe29724c37978a"
+  }
+]

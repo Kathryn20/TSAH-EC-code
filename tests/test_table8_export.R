@@ -98,6 +98,60 @@ local({
   formal_result <- export_table8(formal, file.path(root, "synthetic_formal"), classification)
   stopifnot(all(formal_result$table$joint_validation_classification == "inconclusive"),
     near(formal_result$table$mean_reduction_vs_rct, c(19.2, 85.0)))
+  for (label in c("passing", "failing")) {
+    asserted <- classification
+    asserted$classification <- asserted$formal_validation_status <- label
+    rejects(export_table8(formal, file.path(root, paste0("asserted_", label)), asserted),
+            "inconsistent with recomputed CP bounds")
+  }
+  incomplete_formal <- formal
+  incomplete_formal$status[incomplete] <- "failed"
+  incomplete_formal$phi_pos[incomplete] <- incomplete_formal$phi2[incomplete] <-
+    incomplete_formal$stage2_positive[incomplete] <- NA_integer_
+  incomplete_formal$ci_available[incomplete] <- NA
+  incomplete_class <- classification
+  incomplete_class$classification <- incomplete_class$formal_validation_status <- "incomplete_execution"
+  incomplete_class$execution_complete <- FALSE
+  incomplete_class$counts$H0$u <- 1L
+  incomplete_result <- export_table8(incomplete_formal,
+    file.path(root, "synthetic_incomplete"), incomplete_class)
+  stopifnot(all(incomplete_result$table$joint_validation_classification == "incomplete_execution"),
+    is.na(incomplete_result$table$positive_probability[1L]),
+    near(incomplete_result$table$positive_upper[1L], .2))
+  inconsistent_execution <- classification
+  inconsistent_execution$classification <- inconsistent_execution$formal_validation_status <- "incomplete_execution"
+  rejects(export_table8(formal, file.path(root, "asserted_incomplete"), inconsistent_execution),
+          "inconsistent with recomputed CP bounds")
+  ambiguous_execution <- incomplete_class
+  ambiguous_execution$execution_complete <- NA
+  rejects(export_table8(incomplete_formal, file.path(root, "missing_execution"), ambiguous_execution),
+          "explicit execution-complete flag")
+  # More constructed rows exercise both completed branches, not new trials.
+  synthetic <- formal[rep(match(c("H0", "H1"), formal$scenario_id), each = 100L), ]
+  synthetic$task_id <- paste0("synthetic_count_only_", seq_len(nrow(synthetic)))
+  synthetic$path <- "stage1_futility"
+  synthetic$stage2_started <- FALSE
+  synthetic$phi2 <- NA_integer_
+  synthetic$phi_pos <- synthetic$stage1_positive <- c(rep(0L, 100L), rep(1L, 95L), rep(0L, 5L))
+  synthetic$path[synthetic$phi_pos == 1L] <- "stage1_early_positive"
+  synthetic$stage2_positive <- 0L
+  synthetic$n_e <- synthetic$n_cc <- synthetic$n_cc_final <- 0L
+  synthetic$n_locked_ec <- 0L
+  synthetic$n_new <- synthetic$n_s
+  synthetic$M <- NA_integer_
+  synthetic$ci_available <- FALSE
+  genuine_class <- classification
+  genuine_class$classification <- genuine_class$formal_validation_status <- "passing"
+  genuine_class$counts <- list(H0 = list(r = 0L, u = 0L, R = 100L),
+                              H1 = list(r = 95L, u = 0L, R = 100L))
+  passing_result <- export_table8(synthetic, file.path(root, "synthetic_passing"), genuine_class)
+  stopifnot(all(passing_result$table$joint_validation_classification == "passing"))
+  synthetic$phi_pos[1:20] <- synthetic$stage1_positive[1:20] <- 1L
+  synthetic$path[1:20] <- "stage1_early_positive"
+  genuine_class$classification <- genuine_class$formal_validation_status <- "failing"
+  genuine_class$counts$H0$r <- 20L
+  failing_result <- export_table8(synthetic, file.path(root, "synthetic_failing"), genuine_class)
+  stopifnot(all(failing_result$table$joint_validation_classification == "failing"))
   rejects(export_table8(records, file.path(root, "bad_workflow"), classification),
           "Test-only records")
   wrong_id <- classification
@@ -114,5 +168,5 @@ local({
           "Completed enrollment does not match")
   rejects(export_table8(records, complete_dir), "fresh output directory")
 
-  cat("Table 8 checks passed for 10 historical records, incomplete enrollment, early stops, and synthetic classification.\n")
+  cat("Table 8 checks passed: 10 historical records, incomplete enrollment, early stops, independent CP classification recheck, asserted-label rejection and synthetic pass/fail/inconclusive/incomplete paths; zero new trials.\n")
 })

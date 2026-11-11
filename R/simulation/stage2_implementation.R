@@ -1,23 +1,6 @@
 # Stage 2 simulation adapters. Synthetic review assumptions belong to the DGP.
 # Uses pre-generated candidate sequences; design rules are called without changes.
 
-# Historical prototype compatibility helper only. The common D5 engine uses an
-# explicit operational record/provider and never calls this synthetic approval.
-# Purpose: apply synthetic-data provenance/harmonization review before EC credit.
-# Input: screened baseline IDs and an explicit test-only review rejection flag.
-# Output: eligibility and a recorded reason; covariate balance is descriptive.
-prototype_ec_review <- function(screened, stage, audit = NULL,
-                                reject_for_test = FALSE) {
-  passed <- nrow(screened) > 0L && !reject_for_test
-  reason <- if (!nrow(screened)) "empty_screened_pool" else if (reject_for_test) {
-    "test_injected_usability_rejection"
-  } else "synthetic_sources_harmonized_by_DGP"
-  audit_event(audit, stage, "ec_usability_review",
-              list(screened_ids = screened$id, eligible = passed, reason = reason,
-                   outcome_information_used = FALSE))
-  list(eligible = passed, reason = reason)
-}
-
 # Purpose: adapt a baseline simulation fixture to common D4-D5 design rules.
 # Inputs: pre-generated baseline candidates/history, initial plan and RNG streams.
 # Output: the legacy trajectory/lock/allocation shape. Candidate generation is

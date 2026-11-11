@@ -80,6 +80,29 @@ make_production_component_streams <- function(master_seed, R, phase,
   budget
 }
 
+.production_reference_parameters <- function(manuscript_commit) {
+  current <- design_reference_parameters()
+  if (identical(manuscript_commit, current$manuscript_commit)) return(current)
+  legacy <- design_reference_parameters("legacy_20261026")
+  if (identical(manuscript_commit, legacy$manuscript_commit)) return(legacy)
+  stop("Unsupported frozen manuscript profile; use an explicitly reviewed configuration.")
+}
+
+.production_formal_search_config <- function(cfg, budget) {
+  .production_budget(budget, TRUE, "calibration")
+  ref <- .production_reference_parameters(cfg$manuscript_commit)
+  checks <- list(n_S = ref$n_S, r_L = ref$r_L, r_U = ref$r_U,
+    experimental_prior = ref$experimental_prior, control_prior = ref$control_prior,
+    theta_L = ref$theta_L, eta_grid = ref$eta_range, theta_U_grid = ref$theta_U_range,
+    candidates = ref$candidates, p0 = .45, p1 = .60, alpha_star = .05,
+    c0 = .05, c1 = .8, reference_c0 = .10, reference_c1 = .8,
+    max_shortlist = 3L, grid_scope = "manuscript_grid",
+    manuscript_commit = ref$manuscript_commit)
+  for (name in names(checks)) if (!isTRUE(all.equal(cfg[[name]], checks[[name]],
+      tolerance = 0, check.attributes = FALSE))) stop("Formal search grid/profile disagrees: ", name)
+  invisible(TRUE)
+}
+
 .production_calibration_profile <- function(preparation, budget, mode, unit_test = FALSE) {
   validate_calibration_preparation(preparation)
   formal <- identical(mode, "formal_calibration")
@@ -88,16 +111,7 @@ make_production_component_streams <- function(master_seed, R, phase,
   .production_budget(budget, formal, "calibration")
   cfg <- preparation$config
   if (formal) {
-    ref <- design_reference_parameters()
-    checks <- list(n_S = ref$n_S, r_L = ref$r_L, r_U = ref$r_U,
-      experimental_prior = ref$experimental_prior, control_prior = ref$control_prior,
-      theta_L = ref$theta_L, eta_grid = ref$eta_range, theta_U_grid = ref$theta_U_range,
-      candidates = ref$candidates, p0 = .45, p1 = .60, alpha_star = .05,
-      c0 = .05, c1 = .8, reference_c0 = .10, reference_c1 = .8,
-      max_shortlist = 3L, grid_scope = "manuscript_grid",
-      manuscript_commit = "386214537f8dac33967dbc7576053ab533f0e262")
-    for (name in names(checks)) if (!isTRUE(all.equal(cfg[[name]], checks[[name]],
-        tolerance = 0, check.attributes = FALSE))) stop("Formal search grid/profile disagrees: ", name)
+    .production_formal_search_config(cfg, budget)
     if (preparation$threshold_pair_count != length(cfg$eta_grid) * length(cfg$theta_U_grid)) {
       stop("Formal search omitted threshold pairs.")
     }
@@ -116,14 +130,17 @@ make_production_component_streams <- function(master_seed, R, phase,
 }
 
 .production_primary_downstream_profile <- function(design_spec, scenarios) {
+  ref <- .production_reference_parameters(design_spec$manuscript_commit)
   fixed <- list(kappa=.5,rho_min=.1,alpha_star=.05,xi=.5,
                 source_model="six_main_effects",cc_cap_rule="M")
   for (name in names(fixed)) if (!isTRUE(all.equal(design_spec[[name]], fixed[[name]],
       tolerance=0,check.attributes=FALSE))) stop("Formal primary downstream rule differs: ",name)
   if (!identical(names(scenarios),c("H0","H1"))) stop("Formal reference scenarios must be exactly H0/H1.")
-  for (scenario in scenarios) {
+  for (id in names(scenarios)) {
+    scenario <- scenarios[[id]]
     validate_simulation_scenario(scenario)
-    if (scenario$n_H!=230L || scenario$lambda!=.5 ||
+    if (!identical(scenario$scenario_id,id) || scenario$p0!=.45 || scenario$p1!=.60 ||
+        scenario$n_H!=ref$n_H || scenario$lambda!=.5 ||
         !identical(as.numeric(scenario$beta_X),c(.02,.12,-.15,-.02,.28,-.08))) {
       stop("Formal calibration requires the frozen primary reference scenarios.")
     }

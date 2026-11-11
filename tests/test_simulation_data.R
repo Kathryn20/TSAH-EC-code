@@ -101,7 +101,7 @@ run_simulation_data_tests <- function() {
   bases_5 <- generate_stage2_baselines(5L, h1, streams)
   bases_7 <- generate_stage2_baselines(7L, h1, streams)
   check(identical(names(bases_5), c("historical", "trial_candidates")) &&
-        nrow(bases_5$historical) == 230L && nrow(bases_7$historical) == 230L,
+        h1$n_H == 300L && nrow(bases_5$historical) == h1$n_H && nrow(bases_7$historical) == h1$n_H,
         "historical pool size is fixed independently of M")
   check(identical(bases_5$historical, bases_7$historical), "same historical stream is independent of M")
   check(nrow(bases_5$trial_candidates) == 10L && nrow(bases_7$trial_candidates) == 14L &&
@@ -109,8 +109,8 @@ run_simulation_data_tests <- function() {
         !"Y" %in% names(bases_5$historical),
         "2M candidates are baseline capacity, not actual enrollment/outcomes")
   expected_historical <- with_prototype_rng(streams$historical_baselines, {
-    shifted <- stats::rbinom(230L, 1L, .5) == 1L
-    frame <- .prototype_draw_baselines(230L, "H", shifted)
+    shifted <- stats::rbinom(h1$n_H, 1L, .5) == 1L
+    frame <- .prototype_draw_baselines(h1$n_H, "H", shifted)
     frame$hist_component <- ifelse(shifted, "shifted", "trial_aligned")
     frame
   })

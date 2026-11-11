@@ -66,3 +66,48 @@ prepare_calibration_candidates <- function(search_config) {
   c(payload, list(preparation_signature = .target_rule_md5(payload)))
 }
 
+# Purpose: share exact PoP/PreP calculations across continuation counts and eta.
+# Input: fixed search config; output: the ordinary sealed candidate preparation.
+# This is an algebraic cache; no rule, threshold, tolerance or RNG is changed.
+.prepare_calibration_candidates_cached <- function(cfg,
+    engine = environment(prepare_calibration_candidates)) {
+  ns <- engine
+  x <- seq.int(cfg$r_L + 1L, cfg$r_U - 1L)
+  etas <- cfg$eta_grid
+  prior_E <- cfg$experimental_prior
+  prior_C <- cfg$control_prior
+  prep <- array(NA_real_, dim = c(length(x), length(cfg$candidates), length(etas)))
+  for (j in seq_along(cfg$candidates)) {
+    m <- cfg$candidates[j]
+    s <- 0:m
+    p_C <- ns$beta_binomial_mass(m, prior_C[1L], prior_C[2L])
+    pooled <- seq.int(min(x), max(x) + m)
+    conditional <- vapply(pooled, function(k) {
+      pop <- ns$posterior_superiority(prior_E[1L] + k, prior_E[2L] + cfg$n_S + m - k,
+        prior_C[1L] + s, prior_C[2L] + m - s)
+      vapply(etas, function(eta) sum(p_C[pop >= eta]), numeric(1))
+    }, numeric(length(etas)))
+    dim(conditional) <- c(length(etas), length(pooled))
+    for (i in seq_along(x)) {
+      p_E <- ns$beta_binomial_mass(m, prior_E[1L] + x[i], prior_E[2L] + cfg$n_S - x[i])
+      columns <- x[i] + s - min(x) + 1L
+      prep[i, j, ] <- vapply(seq_along(etas), function(h) {
+        min(1, sum(p_E * conditional[h, columns]))
+      }, numeric(1))
+    }
+  }
+  scope <- new.env(parent = ns)
+  scope$predictive_probability <- function(n_S, x, m, control_prior, eta, experimental_prior) {
+    stopifnot(n_S == cfg$n_S, identical(control_prior, prior_C),
+              identical(experimental_prior, prior_E))
+    value <- prep[x - cfg$r_L, match(m, cfg$candidates), match(eta, etas)]
+    stopifnot(is.finite(value))
+    value
+  }
+  scope$build_design_target_map <- ns$build_design_target_map
+  environment(scope$build_design_target_map) <- scope
+  builder <- ns$prepare_calibration_candidates
+  environment(builder) <- scope
+  builder(cfg)
+}
+

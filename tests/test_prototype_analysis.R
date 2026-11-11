@@ -51,13 +51,18 @@ run_prototype_analysis_tests <- function() {
   trial_before <- trial
   audit <- new_prototype_audit(cfg)
   hybrid <- analyze_stage2(trial, external, cfg, streams, audit)
-  critical <- qnorm(.95)
+  critical <- qnorm(1 - cfg$alpha_star)
+  supporting_critical <- qnorm(.95)
   check(hybrid$analysis_status == "hybrid", hybrid$ci_available,
         hybrid$omega_ec > 0, hybrid$omega_ec <= 1 - cfg$rho_min,
         hybrid$se > 0, nrow(hybrid$bootstrap) == cfg$B_boot,
         all(hybrid$bootstrap$valid), hybrid$ess_final_status == "used_hybrid")
   check(abs(hybrid$ci_lower - (hybrid$estimate - critical * hybrid$se)) < 1e-12,
         abs(hybrid$ci_upper - (hybrid$estimate + critical * hybrid$se)) < 1e-12,
+        hybrid$ci_level == 1 - 2 * cfg$alpha_star,
+        abs(hybrid$ci90_lower - (hybrid$estimate - supporting_critical * hybrid$se)) < 1e-12,
+        abs(hybrid$ci90_upper - (hybrid$estimate + supporting_critical * hybrid$se)) < 1e-12,
+        hybrid$ci_lower <= hybrid$ci90_lower, hybrid$ci_upper >= hybrid$ci90_upper,
         hybrid$phi2 == as.integer(hybrid$ci_lower > 0))
   check(identical(external$id, ids_before), identical(trial, trial_before),
         identical(hybrid$locked_ids, ids_before))
@@ -100,9 +105,24 @@ run_prototype_analysis_tests <- function() {
     check(z$analysis_status == "cc_only", z$omega_ec == 0,
           is.na(z$ess_final), z$ess_final_status == "not_used_cc_only",
           identical(z$estimate, direct_cc$estimate), identical(z$se, direct_cc$se),
+          identical(z$ci_lower, direct_cc$ci_lower), identical(z$ci_upper, direct_cc$ci_upper),
+          identical(z$ci90_lower, direct_cc$ci90_lower), identical(z$ci90_upper, direct_cc$ci90_upper),
           identical(z$bootstrap_indices$cc_only, direct_cc$bootstrap_indices$cc_only),
           identical(z$locked_ids, ids_before), nrow(z$weights) == 0L)
   }
+
+  # A controlled SE distinguishes the manuscript's primary 90% interval from
+  # a 95% interval while retaining the one-sided .05 decision.
+  edge_trial <- trial
+  edge_trial$Y <- c(rep(1, 12L), rep(0, 12L), rep(1, 7L), rep(0, 11L))
+  edge <- new.env(parent = globalenv())
+  sys.source("R/design/final_analysis.R", envir = edge)
+  edge$bootstrap_prototype_ate <- function(...) list(successful = TRUE, se = .06,
+    draws = direct_cc$bootstrap, indices = direct_cc$bootstrap_indices$cc_only)
+  edge_result <- edge$analyze_stage2(edge_trial, external[FALSE, , drop = FALSE], cfg, streams)
+  check(abs(edge_result$estimate - 1 / 9) < 1e-12,
+        edge_result$z > qnorm(.95), edge_result$z < qnorm(.975),
+        edge_result$phi2 == 1L, edge_result$ci_lower > 0, edge_result$ci90_lower > 0)
 
   # D6 exposes a data-only design interface. It requires both locked targets
   # and an independent final review for a nonempty, operationally eligible set.
@@ -229,12 +249,14 @@ run_prototype_analysis_tests <- function() {
         is.na(terminal$ess_final), terminal$ess_final_status == "not_used_cc_only",
         is.na(terminal$se), is.na(terminal$p_one_sided),
         is.na(terminal$ci_lower), is.na(terminal$ci_upper),
+        is.na(terminal$ci90_lower), is.na(terminal$ci90_upper), terminal$ci_level == 1 - 2 * cfg$alpha_star,
         length(terminal$bootstrap_indices$cc_only) == cfg$B_boot)
   terminal_design <- analyze_locked_stage2(deterministic, empty, character(),
     cfg$M, cfg, streams, n_cc_final = 18L)
   check(terminal_design$analysis_status == "no_valid_inference",
         terminal_design$phi2 == 0L, !terminal_design$ci_available,
-        is.na(terminal_design$ci_lower), terminal_design$estimate == 1,
+        is.na(terminal_design$ci_lower), is.na(terminal_design$ci90_lower),
+        terminal_design$estimate == 1,
         terminal_design$input_integrity$enrollment_target_verified)
   injected_terminal <- analyze_stage2(trial, external, cfg, streams,
     ec_eligible = FALSE, faults = list(cc_bootstrap = TRUE))

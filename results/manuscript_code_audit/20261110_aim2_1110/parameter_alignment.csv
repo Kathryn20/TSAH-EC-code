@@ -1,0 +1,20 @@
+parameter,current_specification,functions,manuscript_location
+n_S,70,design_reference_parameters / aim2_calibration_config,"7.1,7.3"
+r_L / r_U,20 / 50,stage1_gate,"3,7.1,7.3"
+n_H,300,prepare_simulation_scenario / aim2_calibration_config,"7.1,7.3"
+p0 / p1,.45 / .60,prepare_simulation_scenario,7.1.2
+experimental prior,"Beta(1,1)",predictive_probability,"4.1,7.3"
+control prior,"Beta(4.5,5.5)",predictive_probability,"4.1,7.3"
+M grid,101:200,prepare_aim2_calibration,"7.3,S2"
+eta grid,.90:.99 by .01,prepare_aim2_calibration,7.3
+theta_U grid,".50,.60,.70,.80",prepare_aim2_calibration,7.3
+theta_L,.10 (zero-target classification only),build_design_target_map,"4.2,7.3"
+pairs / maximum shortlist,40 / 3,prepare_calibration_candidates,"7.3,S2"
+reference screen,pi0_tilde<=.10;pi1_tilde>=.80,screen_calibration_mappings,"7.3,S2"
+hybrid calibration budget,R=2000 per scenario;B=B_boot=1000,.production_budget,"7.3,S2"
+independent validation budget,R=5000 per scenario;B=B_boot=1000,make_independent_validation_plan,"7.3,S2"
+MC acceptance,U0<=.05;L1>=.80;one-sided97.5% CP,assess_hybrid_candidates / classify_validation_counts,S2
+downstream,lambda=.50;kappa=.50;rho_min=.10;xi=.50;CC cap=M,.production_primary_downstream_profile,"5,7.1,7.3"
+primary interval,1-2*alpha_star=.90 when alpha_star=.05,analyze_locked_stage2,6.3
+final comparison,Stage2 E/CC and locked EC; exclude Stage1 Y,analyze_locked_stage2,6.1-6.3
+fixed x for Aim1,42 only after passing validation; no selected M in this review,query_target_size,"7.2,7.3"

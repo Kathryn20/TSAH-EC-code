@@ -1,4 +1,4 @@
-# Finite serial debug trials; no formal calibration or validation.
+# Shared serial execution engine; outer contexts own formal qualification.
 # Source: manuscript 3862145 Sections 7.1/7.3 and Supplement S2/S3; budgets
 # below are supplied explicitly by the caller, not chosen from trial outcomes.
 
@@ -325,7 +325,7 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
   records$status <- "not_started"
   numeric_fields <- c("seed", "x", "M", "n_s", "n_e", "n_cc", "n_cc_plan", "n_cc_final",
     "n_new", "n_locked_ec", "ess_plan", "ess_op", "ess_final", "estimate", "se", "ci_lower",
-    "ci_upper", "p_one_sided", "phi2", "phi_pos", "stage1_positive", "stage2_positive", "true_ate")
+    "ci_upper", "ci_level", "p_one_sided", "phi2", "phi_pos", "stage1_positive", "stage2_positive", "true_ate")
   for (name in numeric_fields) records[[name]] <- NA_real_
   for (name in c("stage2_started", "ec_eligible", "ci_available", "test_mode")) records[[name]] <- NA
   for (name in c("path", "analysis_status", "fallback_reason", "target_status", "stage1_generation",
@@ -429,6 +429,11 @@ prepare_trial_batch <- function(target_rule, design_spec, scenarios, phase,
 run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
                              test_runner = NULL) {
   .batch4_validate(batch)
+  # The validated batch context is immutable throughout this invocation.
+  # Hash its shared reservoir bank once, retaining the original signature value.
+  execution_context_signature <- if (is.null(batch$production_context)) NULL else {
+    .simulation_signature(batch$production_context)
+  }
   if (!is.logical(resume) || length(resume) != 1L || is.na(resume) ||
       (!is.null(progress) && !is.function(progress))) stop("Invalid resume/progress control.", call. = FALSE)
   if (!is.null(test_runner) && (!is.function(test_runner) ||
@@ -525,7 +530,7 @@ run_trial_batch <- function(batch, output_dir, resume = FALSE, progress = NULL,
       # Per-trial specs retain small provenance, not every trial's reservoir.
       run$production_execution_context <- batch$production_context[setdiff(
         names(batch$production_context), c("streams", "rng_schedule", "shared_reservoirs"))]
-      run$production_execution_context$execution_context_signature <- .simulation_signature(batch$production_context)
+      run$production_execution_context$execution_context_signature <- execution_context_signature
       run$mode <- batch$production_context$mode
       run$test_only <- batch$production_context$test_only
     }
@@ -669,6 +674,13 @@ read_trial_batch <- function(output_dir) {
 # Input: run/read result. Output: file paths; authoritative local RDS unchanged.
 write_trial_batch_tables <- function(result) {
   path <- result$output_dir
+  test_only <- result$batch$test_only
+  formal <- result$batch$phase %in% c("calibration", "validation")
+  if (!is.logical(test_only) || length(test_only) != 1L || is.na(test_only) ||
+      test_only == formal || !is.logical(result$records$test_only) ||
+      anyNA(result$records$test_only) || any(result$records$test_only != test_only)) {
+    stop("Batch and record reporting qualifications disagree.", call. = FALSE)
+  }
   .batch4_csv(result$records, file.path(path, "trial_records.csv"))
   .batch4_json(result$records, file.path(path, "trial_records.json"))
   .batch4_csv(result$timings, file.path(path, "stage_timings.csv"))
@@ -685,8 +697,11 @@ write_trial_batch_tables <- function(result) {
     failed = sum(result$records$status == "failed"),
     not_started = sum(result$records$status == "not_started"),
     status = result$manifest$status, batch_signature = result$batch$batch_signature,
-    test_only = TRUE, calibration_status = "not_calibrated",
-    validation_status = "not_performed"), file.path(path, "run_status.json"))
+    test_only = test_only, calibration_status = result$batch$calibration_status,
+    validation_status = if (!test_only && identical(result$batch$phase, "validation") &&
+        any(result$records$status %in% c("completed", "failed"))) {
+      "pending_assessment"
+    } else "not_performed"), file.path(path, "run_status.json"))
   invisible(file.path(path, c("trial_records.csv", "trial_records.json", "stage_timings.csv",
                              "rng_schedule.csv", "runtime_evidence.csv", "run_status.json")))
 }

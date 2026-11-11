@@ -411,14 +411,20 @@ analyze_stage2 <- function(trial, locked_ec, config, streams, audit = NULL,
 
   estimate <- result_mix$estimate
   if (inference_valid) {
+    # Section 6.3: the primary interval uses the frozen one-sided threshold.
+    # Keep explicit 90% aliases for existing result readers.
     critical <- stats::qnorm(1 - config$alpha_star)
+    ci_critical <- critical
+    ci90_critical <- stats::qnorm(.95)
     z <- estimate / se
-    ci_lower <- estimate - critical * se
-    ci_upper <- estimate + critical * se
+    ci_lower <- estimate - ci_critical * se
+    ci_upper <- estimate + ci_critical * se
+    ci90_lower <- estimate - ci90_critical * se
+    ci90_upper <- estimate + ci90_critical * se
     p <- stats::pnorm(z, lower.tail = FALSE)
     phi2 <- as.integer(z > critical)
   } else {
-    se <- z <- ci_lower <- ci_upper <- p <- NA_real_
+    se <- z <- ci_lower <- ci_upper <- ci90_lower <- ci90_upper <- p <- NA_real_
     phi2 <- 0L
   }
   if (!identical(locked_ids, locked_ec$id)) {
@@ -428,10 +434,12 @@ analyze_stage2 <- function(trial, locked_ec, config, streams, audit = NULL,
   audit_event(audit, "final_analysis", "completed",
               list(analysis_status = status, analysis_branch = branch,
                    estimate = estimate, se = se, ci_available = inference_valid,
-                   ci_lower = ci_lower, ci_upper = ci_upper,
+                   ci_lower = ci_lower, ci_upper = ci_upper, ci_level = 1 - 2 * config$alpha_star,
+                   ci90_lower = ci90_lower, ci90_upper = ci90_upper,
                    phi2 = phi2, fallback_reasons = unique(reasons),
                    locked_ids_unchanged = TRUE))
   list(estimate = estimate, se = se, ci_lower = ci_lower, ci_upper = ci_upper,
+       ci_level = 1 - 2 * config$alpha_star, ci90_lower = ci90_lower, ci90_upper = ci90_upper,
        p_one_sided = p, z = z, phi2 = phi2, ci_available = inference_valid,
        analysis_status = status, analysis_branch = branch,
        fallback_reason = if (length(reasons)) paste(unique(reasons), collapse = "; ") else NA_character_,

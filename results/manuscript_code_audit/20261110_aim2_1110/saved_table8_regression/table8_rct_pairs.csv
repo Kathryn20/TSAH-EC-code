@@ -1,0 +1,11 @@
+"task_id","scenario_id","status","n_ref","n_new","reduction_vs_rct"
+"workflow__H0__small_trial_B1000_boot1000__00001","H0","completed",68,68,0
+"workflow__H1__small_trial_B1000_boot1000__00001","H1","completed",348,259,89
+"workflow__H0__small_trial_B1000_boot1000__00002","H0","completed",348,252,96
+"workflow__H1__small_trial_B1000_boot1000__00002","H1","completed",348,265,83
+"workflow__H0__small_trial_B1000_boot1000__00003","H0","completed",68,68,0
+"workflow__H1__small_trial_B1000_boot1000__00003","H1","completed",348,284,64
+"workflow__H0__small_trial_B1000_boot1000__00004","H0","completed",68,68,0
+"workflow__H1__small_trial_B1000_boot1000__00004","H1","completed",348,250,98
+"workflow__H0__small_trial_B1000_boot1000__00005","H0","completed",68,68,0
+"workflow__H1__small_trial_B1000_boot1000__00005","H1","completed",348,257,91

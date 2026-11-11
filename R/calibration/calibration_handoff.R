@@ -111,8 +111,13 @@
         anyNA(g$kernel_record_signature) || any(!nzchar(g$kernel_record_signature)) ||
         any(grepl("unit_test", g$profile_id, fixed = TRUE)))
       stop("Evidence requires fresh production execution, not historical or unit fixtures.", call. = FALSE)
+    # One immutable context per candidate; its full reservoir bank need not be
+    # serialized again for every completed record.
+    context_signatures <- vapply(unique(g$candidate_id), function(id) {
+      .simulation_signature(search$batches[[id]]$production_context)
+    }, character(1))
     for (i in completed) {
-      expected <- .simulation_signature(search$batches[[records$candidate_id[i]]]$production_context)
+      expected <- context_signatures[[records$candidate_id[i]]]
       if (!identical(records$execution_context_signature[i], expected))
         stop("Completed record does not match its sealed production execution context.", call. = FALSE)
     }
@@ -127,7 +132,9 @@
   actual_complete <- execution_complete && (!nrow(records) || all(records$status == "completed"))
   formal <- identical(search$mode, "formal_calibration") && !search$unit_test && !search$test_only
   selected <- core$selection$selected_candidate_id
-  status <- if (!actual_complete) "incomplete_execution" else if (is.null(selected)) {
+  status <- if (!actual_complete) "incomplete_execution" else if (!length(search$preparation$shortlist_ids)) {
+    "no_candidate_advanced"
+  } else if (is.null(selected)) {
     "no_admissible_design"
   } else "completed_with_winner"
   selection <- core$selection
@@ -139,7 +146,7 @@
   selection$not_calibrated <- !(formal && !is.null(selected))
   selection$calibration_status <- if (!formal) "not_calibrated" else if (!actual_complete) {
     "incomplete_execution"
-  } else if (is.null(selected)) "no_admissible_design" else "calibrated"
+  } else if (is.null(selected)) status else "calibrated"
   selection$validation_status <- "not_performed"
   selection$reason <- if (!actual_complete) "requested_search_not_fully_executed" else if (is.null(selected)) {
     if (nrow(core$assessment)) "no_candidate_met_MC_and_enrollment_criteria" else "no_candidate_advanced"

@@ -1,0 +1,4 @@
+PASS: historical navigation/banners added to four docs; original bodies and numbers preserved.
+PASS: user/aim2_reference.R changed in header comments only; code and versioned values unchanged.
+PASS: new current-user/manual links exist.
+No R, trial, bootstrap or package execution performed.

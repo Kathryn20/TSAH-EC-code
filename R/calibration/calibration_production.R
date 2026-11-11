@@ -108,8 +108,8 @@ prepare_hybrid_calibration <- function(preparation, design_spec, scenarios, budg
   .batch4_atomic(file.path(path, "handoff_status.json"), function(tmp) jsonlite::write_json(
     list(calibration_id = search$calibration_id, mode = search$mode, status = evidence$status,
       selected_candidate_id = evidence$selection$selected_candidate_id, readiness = adapter$status,
-      formal_calibration_trial_executions = if (search$test_only) 0L else sum(data$records$status == "completed"),
-      debug_trial_executions = if (search$test_only) sum(data$records$status == "completed") else 0L,
+      formal_calibration_trial_executions = if (search$test_only) 0L else sum(data$records$status %in% c("completed", "failed")),
+      debug_trial_executions = if (search$test_only) sum(data$records$status %in% c("completed", "failed")) else 0L,
       formal_validation_trial_executions = 0L), tmp, pretty = TRUE, auto_unbox = TRUE,
     null = "null", na = "null", digits = 16))
   list(search = search, records = data$records, timings = data$timings,

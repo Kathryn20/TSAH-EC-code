@@ -129,6 +129,30 @@ run_simulation_summary_tests <- function() {
     "analysis_status", "fallback_reason", "ec_eligible", "rule_id"))]
   check(is.na(summarize_trial_records(minimal)$groups$bias), "optional unavailable metrics filled as NA")
 
+  check(is.na(s$ci_level), "legacy interval level remains unknown rather than being labelled 95 percent")
+  labelled <- records
+  labelled$ci_level <- ifelse(labelled$ci_available %in% TRUE, .95, NA_real_)
+  labelled_summary <- summarize_trial_records(labelled)$groups
+  check(near(labelled_summary$ci_level, .95) &&
+        identical(labelled_summary[, setdiff(names(s), "ci_level")], s[, setdiff(names(s), "ci_level")]),
+        "CI-level metadata preserves existing summary arithmetic and decisions")
+  bad <- labelled; bad$ci_level[4] <- .90
+  check(errors(summarize_trial_records(bad)), "90 and 95 percent intervals cannot be pooled")
+  bad <- labelled; bad$ci_level[4] <- NA_real_
+  check(errors(summarize_trial_records(bad)), "known and unknown interval levels cannot be pooled")
+  for (invalid in list(0, 1, Inf, "0.95")) {
+    bad <- labelled; bad$ci_level[4] <- invalid
+    check(errors(summarize_trial_records(bad)), "malformed CI level rejected")
+  }
+  batch_env <- new.env(parent = environment())
+  sys.source("R/simulation/simulation_replicates.R", envir = batch_env)
+  blank <- batch_env$.batch4_blank_records(list(tasks = data.frame(task_id = "ci-level")))
+  filled <- batch_env$.batch4_put_record(blank, 1L, list(ci_level = .95), "completed")
+  check(is.na(blank$ci_level) && near(filled$ci_level, .95),
+        "batch record schema retains the analysis CI level")
+  csv <- paste(capture.output(utils::write.csv(filled, row.names = FALSE)), collapse = "\n")
+  check(near(utils::read.csv(text = csv)$ci_level, .95), "CI level survives batch CSV round-trip")
+
   bad <- records; bad$task_id[2] <- bad$task_id[1]
   check(errors(summarize_trial_records(bad)), "duplicate task rejected")
   bad <- records; bad$status[1] <- "dropped"

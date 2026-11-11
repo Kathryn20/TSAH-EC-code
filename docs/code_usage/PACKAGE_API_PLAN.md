@@ -15,7 +15,7 @@ It does not maintain independent copies of scientific functions.
 The `package` scope consists of the production engine, the Aim 1 engine and
 Table 8 reporting. User scripts and source-side user batch helpers are excluded,
 along with tests, debug fixtures, pilots, historical audits and resource probes.
-The two user front doors stay in `user/`; their current source-tree dispatch is
+The Aim 1, Calibration and Validation user entries stay in `user/`; their source-tree dispatch is
 not silently exported as an installed-package API.
 
 ## Public functions

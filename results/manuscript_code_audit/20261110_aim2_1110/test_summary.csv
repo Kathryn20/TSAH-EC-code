@@ -1,0 +1,22 @@
+suite,status,evidence,last_line
+test_design_interfaces,passed,test_design_interfaces.log,Design loader/reference interface checks passed: 6 checks
+test_design_stage1_target,passed,test_design_stage1_target.log,D1/D2 stage1 and target-rule tests passed: 62 checks.
+test_design_recruitment,passed,test_design_recruitment.log,Design recruitment checks passed: 62
+test_simulation_data,passed,test_simulation_data.log,Simulation-data tests passed: 77 checks.
+test_aim2_local_calibration,passed,test_aim2_local_calibration.log,PASS: local Calibration checks: 82 ; tiny exact planning and empty-search execution only; zero random trials.
+test_aim2_local_validation,passed,test_aim2_local_validation.log,Local Validation entry checks passed: 130 ; zero RNG/data/controller calls and zero formal validation executions.
+test_aim2_manuscript_entry,passed,test_aim2_manuscript_entry.log,"PASS: current Aim2 user-entry checks: 15 ; no candidate search, patients, bootstrap or formal execution."
+test_manuscript_stage2_inference,passed,test_manuscript_stage2_inference.log,"PASS: manuscript Stage 2 inference checks: 12 ; zero patients, Source PS fits, bootstrap draws or trial executions."
+test_manuscript_formal_profile,passed,test_manuscript_formal_profile.log,"PASS: manuscript formal profile checks: 42 ; deterministic scenario specifications only, zero patients/trials/bootstrap/search."
+test_reporting_qualification,passed,test_reporting_qualification.log,"Reporting qualification checks passed: 26 ; synthetic records only, zero random trials or formal executions."
+test_table8_export,passed,test_table8_export.log,"Table 8 checks passed: 10 historical records, incomplete enrollment, early stops, independent CP classification recheck, asserted-label rejection and synthetic pass/fail/inconclusive/incomplete paths; zero new trials."
+test_simulation_summary,passed,test_simulation_summary.log,Simulation-summary checks passed: 53
+test_validation_assessment,passed,test_validation_assessment.log,Validation-assessment checks passed: 52 ; constructed arithmetic records only.
+test_calibration_candidates,passed,test_calibration_candidates.log,Calibration-candidate checks passed: 46
+test_calibration_grid_coverage,passed,test_calibration_grid_coverage.log,PASS: calibration Cartesian-grid checks: 12 ; tiny exact planning only; zero random trials.
+test_calibration_selection,passed,test_calibration_selection.log,"Calibration-selection checks passed: 48 ; synthetic arithmetic fixtures only, no trials run."
+test_prototype_data_source,passed,test_prototype_data_source.log,Prototype data/source tests passed: 24 checks.
+test_prototype_ec,passed,test_prototype_ec.log,EC prototype component checks passed: 34
+test_prototype_analysis,passed,test_prototype_analysis.log,Prototype final-analysis tests passed: 41 checks.
+test_context_signature_cache,passed,test_context_signature_cache.log,"Context signature cache checks passed: 11 ; private constructed fixtures only, zero patients/trials/bootstrap/formal executions."
+test_source_responsibilities,passed,test_source_responsibilities.log,Audit directory: /Users/yixinkang/Documents/ChatGPT/Dissertation aim 2/results/manuscript_code_audit/20261110_aim2_1110/loader_checks

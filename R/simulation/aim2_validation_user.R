@@ -224,7 +224,7 @@ prepare_aim2_validation <- function(config) {
     classification = if (fixture) "not_performed" else raw$classification$classification,
     debug_classification = if (fixture) raw$classification$debug_classification else NULL,
     formal_validation_status = if (fixture) "not_performed" else raw$classification$classification,
-    formal_validation_trials = if (fixture) 0L else sum(raw$records$status == "completed"),
+    formal_validation_trials = if (fixture) 0L else sum(raw$records$status %in% c("completed", "failed")),
     debug_trials = if (fixture) sum(raw$records$status == "completed") else 0L,
     streams_allocated = TRUE, patient_data_generated = TRUE)
   .aim2_validation_write(result)

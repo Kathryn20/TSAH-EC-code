@@ -1,0 +1,6 @@
+PASS: five assigned current-facing documents reviewed.
+PASS: 16 local Markdown targets exist.
+PASS: Calibration example uses n70/nH300, M101:200 and the40-pair grid.
+PASS: formal budget/mode and separate Validation handoff documented.
+PASS: archived fixture snippets and historical floor-scan links removed from the primary manual.
+PASS: no runtime, tests, server scripts or historical audits changed by this docs cleanup.

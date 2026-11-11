@@ -228,14 +228,44 @@ validate_calibration_preparation <- function(preparation) {
     stop("Invalid or changed calibration-candidate preparation.", call. = FALSE)
   }
   cfg <- .calibration_search_config(preparation$config)
+  # A full search is the declared Cartesian grid, not merely the same row count.
+  # Keep the constructor's canonical ordering and pair IDs so missing, repeated
+  # or relabelled threshold pairs cannot be resealed as a complete preparation.
+  pairs <- expand.grid(eta = cfg$eta_grid, theta_U = cfg$theta_U_grid,
+                       KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
+  pairs <- pairs[order(pairs$eta, pairs$theta_U), , drop = FALSE]
+  rownames(pairs) <- NULL
+  pairs$pair_id <- sprintf("pair-%03d", seq_len(nrow(pairs)))
+  aliases <- preparation$aliases
+  if (!is.data.frame(aliases) || anyDuplicated(names(aliases)) ||
+      !all(c("eta", "theta_U", "pair_id", "candidate_id") %in% names(aliases)) ||
+      nrow(aliases) != nrow(pairs) ||
+      !is.numeric(aliases$eta) || is.complex(aliases$eta) ||
+      !is.numeric(aliases$theta_U) || is.complex(aliases$theta_U) ||
+      !identical(as.numeric(aliases$eta), pairs$eta) ||
+      !identical(as.numeric(aliases$theta_U), pairs$theta_U) ||
+      !identical(aliases$pair_id, pairs$pair_id) ||
+      !is.character(aliases$candidate_id) || anyNA(aliases$candidate_id) ||
+      !setequal(unique(aliases$candidate_id), names(preparation$candidates))) {
+    stop("Calibration preparation must retain every declared threshold pair exactly once in canonical order.",
+         call. = FALSE)
+  }
   if (!identical(cfg, preparation$config) ||
       !identical(preparation$unique_mapping_count, length(preparation$candidates)) ||
       !identical(preparation$threshold_pair_count, nrow(preparation$aliases)) ||
       !identical(names(preparation$pair_mappings), preparation$aliases$pair_id)) {
     stop("Calibration preparation counts/configuration are inconsistent.", call. = FALSE)
   }
-  for (pair_id in names(preparation$pair_mappings)) {
-    .validate_target_map_payload(preparation$pair_mappings[[pair_id]])
+  for (i in seq_len(nrow(pairs))) {
+    pair_id <- pairs$pair_id[i]
+    checked <- .validate_target_map_payload(preparation$pair_mappings[[pair_id]])
+    expected <- .target_planning_config(c(cfg[c("n_S", "r_L", "r_U",
+      "experimental_prior", "control_prior", "theta_L", "candidates")],
+      list(eta = pairs$eta[i], theta_U = pairs$theta_U[i])))
+    if (!identical(checked$config, expected)) {
+      stop("Calibration pair trace does not match its declared threshold pair: ", pair_id,
+           call. = FALSE)
+    }
   }
   for (id in names(preparation$candidates)) {
     candidate <- preparation$candidates[[id]]

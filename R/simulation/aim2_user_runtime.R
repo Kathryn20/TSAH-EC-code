@@ -1,4 +1,5 @@
-# Aim 2 user runtime. The installed-package controller retains all design rules.
+# Historical n68 installed-package compatibility runtime, not the current user entry.
+# Current source-tree tasks use aim2_calibration.R and aim2_validation.R.
 # Loading defines interfaces only; preparation and execution are explicit calls.
 .aim2_user <- local({
   root <- .aim2_user_root

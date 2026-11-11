@@ -1,0 +1,37 @@
+{
+  "scope": "core design and complete Aim2, 1110 manuscript alignment",
+  "overleaf_commit": "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb",
+  "function_inventory_files": 43,
+  "core_and_aim2_top_level_functions": 237,
+  "loader_indexed_R_functions": 279,
+  "parseable_R_user_files": 64,
+  "current_full_40_pair_search_executed": false,
+  "new_complete_random_trials": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "component_tests_use_finite_test_data_fitting_prediction_bootstrap": true,
+  "private_mock_dispatch_not_formal_evidence": true,
+  "historical_audit_files_unchanged": 496,
+  "saved_table8_reduction_H0_H1": [
+    19.2,
+    85.0
+  ],
+  "saved_table8_classification": "not_performed",
+  "package_rebuilt": false,
+  "server_deployment_changed": false,
+  "current_qualified_winner_created": false,
+  "remaining_limits": [
+    "full current workflow acceptance still pending",
+    "package rebuild/install pending",
+    "Aim1 validatedM handoff remains a separate task",
+    "manifest cumulative IO not benchmarked"
+  ],
+  "retained_local_Aim1_only_differences": [
+    "R/simulation/aim1_plan.R",
+    "R/simulation/aim1_records.R",
+    "R/simulation/aim1_replicate.R",
+    "R/simulation/aim1_user_runtime.R",
+    "user/simulation_aim1.R"
+  ],
+  "final_passing_test_suites": 21
+}

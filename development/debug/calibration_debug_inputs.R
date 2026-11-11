@@ -17,8 +17,8 @@ build_calibration_debug_inputs <- function() {
     kappa = .50, rho_min = .10, alpha_star = .05, xi = .50,
     cc_cap_rule = "M", source_model = "six_main_effects", test_only = TRUE,
     not_calibrated = TRUE)
-  scenarios <- list(H0 = prepare_simulation_scenario("H0"),
-                    H1 = prepare_simulation_scenario("H1"))
+  scenarios <- list(H0 = prepare_simulation_scenario("H0", n_H = 230L),
+                    H1 = prepare_simulation_scenario("H1", n_H = 230L))
   source_files <- sort(unique(c(tsah_source_files("all"),
     "examples/run_hybrid_calibration_debug.R", "scripts/run/run_batch5_debug.R")))
   prepare_hybrid_calibration_debug(preparation, design, scenarios,

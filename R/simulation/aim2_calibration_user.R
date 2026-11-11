@@ -1,5 +1,5 @@
 # Local Calibration controller. Reuses planning, complete trials and MC arithmetic.
-# Sections 7.1/7.3 and Supplement S2. All executions here are finite local debug.
+# Sections 7.1/7.3 and Supplement S2. Explicit debug and formal execution modes.
 
 .aim2_calibration_at_root <- function(code) {
   previous <- getwd()
@@ -8,9 +8,9 @@
   force(code)
 }
 
-.aim2_calibration_load <- function() {
+.aim2_calibration_load <- function(debug = TRUE) {
   source("R/load_calibration.R", local = FALSE)
-  .tsah_load_sources(c("simulation_pilot.R", "calibration_controller.R"))
+  if (debug) .tsah_load_sources(c("simulation_pilot.R", "calibration_controller.R"))
 }
 
 .aim2_calibration_path <- function(path, existing = FALSE) {
@@ -52,7 +52,7 @@ aim2_calibration_config <- function(output_dir, seed = NULL, rng_registry_dir = 
 }
 
 # Strict outer schema prevents unused inputs. Lower-level contracts own the formulas.
-.aim2_calibration_inputs <- function(input) {
+.aim2_calibration_inputs <- function(input, debug = TRUE) {
   expected <- setdiff(names(formals(aim2_calibration_config)), "calibration_seed")
   if (!is.list(input) || is.null(names(input)) || anyDuplicated(names(input)) ||
       any(!names(input) %in% expected)) stop("Unknown or duplicate Calibration inputs.", call. = FALSE)
@@ -63,7 +63,7 @@ aim2_calibration_config <- function(output_dir, seed = NULL, rng_registry_dir = 
     if (!dir.exists(input$rng_registry_dir)) stop("RNG registry must be a directory.")
   }
   .aim2_calibration_at_root({
-    .aim2_calibration_load()
+    .aim2_calibration_load(debug = debug)
     for (name in c("seed", "n_H", "R_calibration", "B", "B_boot")) {
       input[[name]] <- .simulation_count(input[[name]], name,
         if (name == "n_H") 0L else if (name == "B_boot") 2L else 1L)
@@ -93,11 +93,10 @@ aim2_calibration_config <- function(output_dir, seed = NULL, rng_registry_dir = 
   })
 }
 
-.aim2_calibration_sources <- function() {
-  sort(unique(c(tsah_source_files("calibration"),
-    tsah_source_path(c("simulation_pilot.R", "calibration_controller.R")),
-    "user/aim2_calibration.R", "R/simulation/aim2_calibration_user.R",
-    "scripts/package/run_simulation_aim2.R")))
+.aim2_calibration_sources <- function(debug = TRUE) {
+  sort(unique(c(tsah_source_files(if (debug) "calibration" else "production"),
+    if (debug) tsah_source_path(c("simulation_pilot.R", "calibration_controller.R")),
+    "user/aim2_calibration.R", "R/simulation/aim2_calibration_user.R")))
 }
 
 .aim2_calibration_configuration <- function(input) {
@@ -125,7 +124,7 @@ review_aim2_calibration <- function(config) {
   checked <- .aim2_calibration_inputs(config)
   input <- checked$input
   readiness <- data.frame(check = c("inputs", "execution", "formal_calibration"),
-    status = c("valid", "local_debug_only", "not_ready_formal_profile"))
+    status = c("valid", "not_started", "requires_explicit_formal_mode_and_budget"))
   out <- input$output_dir
   if (file.exists(out) || !dir.create(out, recursive = TRUE)) stop("Use a new review directory.")
   utils::write.csv(.aim2_calibration_configuration(input), file.path(out, "configuration.csv"), row.names = FALSE)
@@ -148,10 +147,24 @@ review_aim2_calibration <- function(config) {
 
 # Prepare one fixed M grid and its complete candidate maps. This generates no patients.
 prepare_aim2_calibration <- function(config, mode = "local_debug") {
-  if (!identical(mode, "local_debug")) stop("This user entry supports local_debug only.")
-  checked <- .aim2_calibration_inputs(config)
+  if (!is.character(mode) || length(mode) != 1L || is.na(mode) ||
+      !mode %in% c("local_debug", "formal_calibration")) stop("Use local_debug or formal_calibration mode.")
+  formal <- identical(mode, "formal_calibration")
+  checked <- .aim2_calibration_inputs(config, debug = !formal)
   input <- checked$input
-  if (input$R_calibration > 20L || input$B > 50L || input$B_boot > 100L) {
+  if (formal) {
+    checked$search_config$grid_scope <- "manuscript_grid"
+    .production_formal_search_config(checked$search_config,
+      list(R = input$R_calibration, B = input$B, B_boot = input$B_boot))
+    if (!identical(input$manuscript_commit, design_reference_parameters()$manuscript_commit)) {
+      stop("The local user entry requires the current manuscript profile for a new formal run.")
+    }
+    ref <- design_reference_parameters()
+    for (name in c("n_H", "lambda", "kappa", "rho_min", "xi", "alpha_star", "beta_X")) {
+      if (!isTRUE(all.equal(input[[name]], ref[[name]], tolerance = 0,
+          check.attributes = FALSE))) stop("Formal primary input disagrees: ", name)
+    }
+  } else if (input$R_calibration > 20L || input$B > 50L || input$B_boot > 100L) {
     stop("local_debug requires R_calibration<=20, B<=50 and B_boot<=100.")
   }
   if (file.exists(input$output_dir)) stop("Use a new output directory, or resume the saved plan.")
@@ -160,26 +173,31 @@ prepare_aim2_calibration <- function(config, mode = "local_debug") {
     missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
     if (length(missing)) stop("Install the required R packages before preparation: ", paste(missing, collapse = ", "))
     prior <- .aim2_calibration_prior_files(input)
-    .calibration_prior_states(prior)
-    runner <- new.env(parent = globalenv())
-    sys.source("scripts/package/run_simulation_aim2.R", envir = runner)
-    preparation <- runner$.aim2_local_candidates(checked$search_config, engine = globalenv())
+    .production_prior_states(prior)
+    preparation <- .prepare_calibration_candidates_cached(checked$search_config)
     scenarios <- setNames(lapply(c("H0", "H1"), function(id) {
       prepare_simulation_scenario(id, n_H = input$n_H, lambda = input$lambda,
         p0 = input$p0, p1 = input$p1, beta_X = input$beta_X)
     }), c("H0", "H1"))
+    if (formal) {
+      .production_calibration_profile(preparation,
+        list(R = input$R_calibration, B = input$B, B_boot = input$B_boot), mode)
+      .production_primary_downstream_profile(list(manuscript_commit = input$manuscript_commit,
+        kappa = input$kappa, rho_min = input$rho_min, alpha_star = input$alpha_star,
+        xi = input$xi, source_model = "six_main_effects", cc_cap_rule = "M"), scenarios)
+    }
     out <- input$output_dir
     if (!dir.create(out, recursive = TRUE)) stop("Cannot create Calibration output directory.")
     out <- normalizePath(out, winslash = "/", mustWork = TRUE)
     input$output_dir <- out
-    payload <- list(schema = "tsah_local_calibration_plan_v1", input = input,
+    payload <- list(schema = "tsah_local_calibration_plan_v1", input = input, mode = mode,
       preparation = preparation, scenarios = scenarios,
       candidate_mappings = .aim2_calibration_maps(preparation),
-      source_fingerprints = trial_batch_source_fingerprints(.aim2_calibration_sources()),
+      source_fingerprints = trial_batch_source_fingerprints(.aim2_calibration_sources(debug = !formal)),
       runtime = .batch4_environment(), prior_rng_sources = if (length(prior)) {
         trial_batch_source_fingerprints(prior)
       } else data.frame(path = character(), md5 = character()),
-      test_only = TRUE, calibration_status = "not_calibrated", validation_status = "not_performed")
+      test_only = !formal, calibration_status = "not_calibrated", validation_status = "not_performed")
     payload$plan_signature <- .simulation_signature(payload)
     .batch4_rds(payload, file.path(out, "calibration_plan.rds"))
     .batch4_csv(.aim2_calibration_configuration(input), file.path(out, "configuration.csv"))
@@ -188,7 +206,7 @@ prepare_aim2_calibration <- function(config, mode = "local_debug") {
     .batch4_csv(preparation$aliases, file.path(out, "candidate_aliases.csv"))
     message("Prepared ", length(preparation$candidates), " unique maps; ",
       length(preparation$shortlist_ids), " shortlisted; ",
-      2L * input$R_calibration * length(preparation$shortlist_ids), " requested debug trials.")
+      2L * input$R_calibration * length(preparation$shortlist_ids), " requested ", mode, " trials.")
     out
   })
 }
@@ -200,16 +218,35 @@ prepare_aim2_calibration <- function(config, mode = "local_debug") {
       !identical(plan$input$output_dir, path) ||
       !identical(plan$source_fingerprints, trial_batch_source_fingerprints(plan$source_fingerprints$path)) ||
       !identical(plan$runtime, .batch4_environment())) stop("Calibration plan, sources or runtime changed.")
+  if (!plan$mode %in% c("local_debug", "formal_calibration") ||
+      !identical(plan$test_only, plan$mode != "formal_calibration")) stop("Calibration execution mode changed.")
   if (nrow(plan$prior_rng_sources) && !identical(plan$prior_rng_sources,
       trial_batch_source_fingerprints(plan$prior_rng_sources$path))) stop("Prior RNG schedules changed.")
   if (!identical(plan$prior_rng_sources$path, .aim2_calibration_prior_files(plan$input))) {
     stop("Registered RNG schedules changed after preparation; prepare a new plan.")
   }
   validate_calibration_preparation(plan$preparation)
+  if (identical(plan$mode, "formal_calibration")) .production_calibration_profile(
+    plan$preparation, list(R = plan$input$R_calibration, B = plan$input$B,
+      B_boot = plan$input$B_boot), plan$mode)
   plan
 }
 
 .aim2_calibration_output <- function(plan, raw) {
+  formal <- identical(plan$mode, "formal_calibration")
+  evidence <- if (formal) raw$evidence else NULL
+  if (formal) {
+    if (!identical(raw$search$mode, "formal_calibration") ||
+        !identical(raw$search$test_only, FALSE) || !identical(raw$search$unit_test, FALSE) ||
+        !identical(evidence$test_only, FALSE) ||
+        !identical(evidence$search_spec, raw$search)) {
+      stop("Formal user output requires its original production search and evidence.")
+    }
+    raw$assessment <- evidence$candidate_assessments
+    raw$summary <- if (nrow(raw$records)) summarize_trial_records(raw$records) else list()
+    raw$status <- list(execution_complete = isTRUE(evidence$search_complete),
+      completed_trials = sum(raw$records$status == "completed"))
+  }
   selection <- raw$selection
   assessment <- raw$assessment
   groups <- if (length(raw$summary)) raw$summary$groups else data.frame()
@@ -228,7 +265,7 @@ prepare_aim2_calibration <- function(config, mode = "local_debug") {
       mc_upper = ifelse(is_h0, assessment$U0[index], assessment$U1[index]),
       mean_new_enrollment = groups$expected_total_enrollment,
       enrollment_unknown = groups$enrollment_unknown, unresolved = groups$decisions_unknown,
-      test_only = TRUE)
+      test_only = !formal)
   }
   selected <- selection$selected_candidate_id
   status <- if (!isTRUE(raw$status$execution_complete)) "incomplete_execution" else if (
@@ -239,11 +276,18 @@ prepare_aim2_calibration <- function(config, mode = "local_debug") {
     candidate_assessments = assessment, ranking = selection$ranking,
     selected_candidate_id = selected, selected_mapping = if (is.null(selected)) NULL else {
       plan$candidate_mappings[plan$candidate_mappings$candidate_id == selected, , drop = FALSE]
-    }, frozen_design = NULL, status = status, output_dir = plan$input$output_dir,
-    test_only = TRUE, mode = "local_debug", calibration_status = "not_calibrated",
-    validation_status = "not_performed", formal_calibration_trials = 0L,
-    formal_validation_trials = 0L, debug_trials = raw$status$completed_trials,
-    interpretation = "Local workflow assessment under the debug budget; no formal winner or validation handoff.")
+    }, frozen_design = if (formal) freeze_calibration_winner(evidence) else NULL,
+    calibration_evidence = evidence, status = status, output_dir = plan$input$output_dir,
+    test_only = !formal, mode = if (formal) "formal_calibration" else "local_debug",
+    calibration_status = if (formal) evidence$calibration_status else "not_calibrated",
+    validation_status = "not_performed", formal_calibration_trials = if (formal) {
+      sum(raw$records$status %in% c("completed", "failed"))
+    } else 0L,
+    formal_validation_trials = 0L, debug_trials = if (formal) 0L else raw$status$completed_trials,
+    interpretation = if (formal) "Prespecified hybrid calibration evidence; validation is a separate fixed-rule task." else
+      "Local workflow assessment under the debug budget; no formal winner or validation handoff.")
+  if (!is.null(out$frozen_design)) .batch4_rds(out$frozen_design,
+    file.path(out$output_dir, "frozen_design.rds"))
   for (name in c("calibration_summary", "candidate_assessments", "ranking")) {
     .batch4_csv(out[[name]], file.path(out$output_dir, paste0(name, ".csv")))
   }
@@ -257,12 +301,13 @@ prepare_aim2_calibration <- function(config, mode = "local_debug") {
   out
 }
 
-# Execute/resume the prepared local search through the existing debug controller.
+# Execute/resume the frozen task through its explicitly selected controller.
 run_aim2_calibration <- function(plan_dir, resume = FALSE, progress = NULL) {
   path <- .aim2_calibration_path(plan_dir, TRUE)
   .aim2_calibration_at_root({
-    .aim2_calibration_load()
+    .aim2_calibration_load(debug = FALSE)
     plan <- .aim2_calibration_plan(path)
+    if (isTRUE(plan$test_only)) .aim2_calibration_load(debug = TRUE)
     cfg <- plan$input
     workflow <- file.path(path, "workflow")
     saved <- file.path(workflow, "search_spec.rds")
@@ -271,31 +316,44 @@ run_aim2_calibration <- function(plan_dir, resume = FALSE, progress = NULL) {
     if (file.exists(workflow) && !resume) stop("Use resume=TRUE for an existing workflow.")
     design <- list(manuscript_commit = cfg$manuscript_commit, kappa = cfg$kappa,
       rho_min = cfg$rho_min, alpha_star = cfg$alpha_star, xi = cfg$xi,
-      source_model = "six_main_effects", cc_cap_rule = "M", test_only = TRUE)
+      source_model = "six_main_effects", cc_cap_rule = "M", test_only = plan$test_only)
     if (file.exists(saved)) {
       existing <- readRDS(saved)
-      expected <- list(search_id = paste0("local-", substr(plan$plan_signature, 1L, 16L)),
-        preparation = plan$preparation, scenarios = plan$scenarios, base_design_spec = design,
+      expected <- list(preparation = plan$preparation, scenarios = plan$scenarios, base_design_spec = design,
         budget = list(R = cfg$R_calibration, B = cfg$B, B_boot = cfg$B_boot),
         master_seed = cfg$seed, source_fingerprints = plan$source_fingerprints,
         prior_rng_sources = plan$prior_rng_sources)
+      expected[[if (identical(plan$mode, "formal_calibration")) "calibration_id" else "search_id"]] <-
+        paste0("local-", substr(plan$plan_signature, 1L, 16L))
       if (!identical(existing[names(expected)], expected)) stop("Workflow belongs to a different Calibration plan.")
     }
     tryCatch({
       search <- if (file.exists(saved)) readRDS(saved) else {
-        prepare_hybrid_calibration_debug(plan$preparation, design, plan$scenarios,
+        if (identical(plan$mode, "formal_calibration")) {
+          prepare_hybrid_calibration(plan$preparation, design, plan$scenarios,
+            budget = list(R = cfg$R_calibration, B = cfg$B, B_boot = cfg$B_boot),
+            master_seed = cfg$seed,
+            calibration_id = paste0("local-", substr(plan$plan_signature, 1L, 16L)),
+            mode = "formal_calibration", source_files = plan$source_fingerprints$path,
+            prior_rng_schedule_files = plan$prior_rng_sources$path)
+        } else prepare_hybrid_calibration_debug(plan$preparation, design, plan$scenarios,
           R = cfg$R_calibration, B = cfg$B, B_boot = cfg$B_boot, master_seed = cfg$seed,
           search_id = paste0("local-", substr(plan$plan_signature, 1L, 16L)),
           source_files = plan$source_fingerprints$path,
           prior_rng_schedule_files = plan$prior_rng_sources$path)
       }
-      raw <- run_hybrid_calibration_debug(search, workflow,
-        resume = resume && file.exists(saved), progress = progress)
+      raw <- if (identical(plan$mode, "formal_calibration")) {
+        run_hybrid_calibration(search, workflow,
+          resume = resume && file.exists(saved), progress = progress)
+      } else run_hybrid_calibration_debug(search, workflow,
+          resume = resume && file.exists(saved), progress = progress)
       .aim2_calibration_output(plan, raw)
     }, error = function(error) {
       if (file.exists(saved)) {
         tryCatch({
-          partial <- .hybrid_debug_outputs(readRDS(saved), workflow, complete = FALSE)
+          partial <- if (identical(plan$mode, "formal_calibration")) {
+            .calibration_handoff_write(readRDS(saved), workflow, complete = FALSE)
+          } else .hybrid_debug_outputs(readRDS(saved), workflow, complete = FALSE)
           .aim2_calibration_output(plan, partial)
         }, error = function(partial_error) NULL)
       }

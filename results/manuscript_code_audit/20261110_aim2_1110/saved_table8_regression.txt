@@ -1,0 +1,4 @@
+Saved-record report regression only; no replay/new trial.
+ scenario_id R_requested mean_reduction_vs_rct joint_validation_classification
+          H0           5                  19.2                   not_performed
+          H1           5                  85.0                   not_performed

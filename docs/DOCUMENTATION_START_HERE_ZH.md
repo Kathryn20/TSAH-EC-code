@@ -1,4 +1,22 @@
-# TSAH-EC：两组文档与两项独立任务
+# TSAH-EC 文档导航
+
+当前使用请从以下入口开始：
+
+- [用户入口与执行顺序](../user/README.md)
+- [Aim 1 英文 user manual](code_usage/AIM1_USER_MANUAL_EN.md)
+- [Aim 2 英文 user manual：Calibration 与 Independent validation](code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md)
+- [当前核心函数与文件位置](code_usage/CORE_CODE_MAP.md)
+
+以下保留早期文档和服务器交接的历史记录；其参数、来源和当时状态不代表现行默认设置。
+
+## 历史记录：两组文档与两项独立任务
+
+**2026-11-05 服务器运行交接：**主范围与新范围对照的参数、preparation Job ID、
+服务器目录、耗时依据、结果文件和后续命令保存在
+[两组服务器校准运行交接](server_runs/20261105_PRIMARY_AND_COMPARISON_HANDOFF_ZH.md)。
+换聊天时可粘贴同目录的 `20261105_RESUME_CHAT_PROMPT_ZH.txt`。
+side chat完整决定已补入交接第10节；**2026-11-06审查从第11节开始**，先确认实际进度，不预设作业已经结束。
+下文保留早期文档交付的历史状态；当前服务器状态以新交接和最新日志核对。
 
 **2026-10-28 目录导航补充：**主实现与 debug/pilot 工具已按职责分组；请先看
 [CODE_LAYOUT_GUIDE_ZH.md](CODE_LAYOUT_GUIDE_ZH.md)确定当前文件位置和加载入口。

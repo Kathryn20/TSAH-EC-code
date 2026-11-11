@@ -14,13 +14,16 @@ check(identical(reference$status, "working_reference_not_calibrated"),
       identical(reference$calibration_status, "not_performed"),
       identical(reference$validation_status, "not_performed"),
       is.null(reference$M), is.null(reference$eta), is.null(reference$theta_U))
-# The updated paper's boundary cases, not the old n_S=49 default.
+# Current paper boundary cases; the sizing-test cutoff 39 is not an interim gate.
 gate <- function(x) stage1_gate(x, reference$n_S, reference$r_L, reference$r_U)
-check(gate(28)$decision == "futility", gate(29)$is_continuation,
-      gate(44)$is_continuation, gate(45)$decision == "early_positive")
-check(identical(reference$control_prior, c(9, 11)),
-      identical(range(reference$candidates), c(140L, 200L)),
-      length(reference$eta_range) * length(reference$theta_U_range) == 60L)
+check(gate(20)$decision == "futility", gate(21)$is_continuation,
+      gate(49)$is_continuation, gate(50)$decision == "early_positive")
+check(identical(reference$control_prior, c(4.5, 5.5)),
+      identical(range(reference$candidates), c(101L, 200L)), reference$n_H == 300L,
+      length(reference$eta_range) * length(reference$theta_U_range) == 40L)
+legacy <- design_reference_parameters("legacy_20261026")
+check(legacy$n_S == 68L, legacy$n_H == 230L,
+      identical(legacy$control_prior, c(9, 11)))
 check(identical(prototype_config()$n_S, 49L),
       identical(prototype_config()$manuscript_commit,
                 "254281e680fd6ee9fa08ff159a92abbe6124d289"))

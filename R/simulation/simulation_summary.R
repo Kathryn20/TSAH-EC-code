@@ -1,4 +1,4 @@
-# Small-pilot summaries only; these functions neither select nor calibrate rules.
+# Shared task summaries; these functions neither select nor certify rules.
 # Source: manuscript 3862145, Section 7.3 and Supplement S2/S3; every requested
 # complete trial contributes once, including Stage 1 stops and M=0 paths.
 
@@ -23,10 +23,19 @@
       stop("Grouping fields must be explicit and nonmissing: ", name, call. = FALSE)
     }
   }
+  formal <- records$phase %in% c("calibration", "validation")
+  if (!"test_only" %in% names(records)) {
+    if (any(formal)) stop("Formal-phase records require explicit test_only=FALSE.", call. = FALSE)
+    records$test_only <- TRUE
+  }
+  if (!is.logical(records$test_only) || anyNA(records$test_only) ||
+      any(records$test_only == formal)) {
+    stop("Task phase and test_only qualification disagree.", call. = FALSE)
+  }
   numeric_fields <- c("phi_pos", "phi2", "stage1_positive", "stage2_positive",
     "n_s", "n_e", "n_cc", "n_new", "n_cc_plan", "n_cc_final", "n_locked_ec",
     "M", "ess_plan", "ess_op", "ess_final", "estimate", "se", "ci_lower",
-    "ci_upper", "true_ate")
+    "ci_upper", "ci_level", "true_ate")
   logical_fields <- c("stage2_started", "ec_eligible", "ci_available")
   character_fields <- c("path", "analysis_status", "fallback_reason")
   for (name in setdiff(numeric_fields, names(records))) records[[name]] <- NA_real_
@@ -45,6 +54,10 @@
     if ((!is.numeric(x) && !(is.logical(x) && all(is.na(x)))) || is.complex(x)) {
       stop("Invalid numeric field: ", name, call. = FALSE)
     }
+  }
+  if (any(!is.na(records$ci_level) & (!is.finite(records$ci_level) |
+      records$ci_level <= 0 | records$ci_level >= 1))) {
+    stop("CI level must lie in (0,1) or remain explicitly unknown.", call. = FALSE)
   }
   counts <- c("n_s", "n_e", "n_cc", "n_new", "n_cc_plan", "n_cc_final", "n_locked_ec", "M")
   for (name in counts) {
@@ -113,7 +126,7 @@
     row.names = NULL)
 }
 
-# Purpose: summarize a finite workflow/runtime pilot with honest denominators.
+# Purpose: summarize requested tasks with honest denominators and phase labels.
 # Input: one row per requested task, including failed/pending tasks. Required:
 # task_id/status and phase/scenario_id/profile_id; rule_id groups when supplied.
 # Output: grouped decisions/enrollment/inference, path/status/fallback counts,
@@ -153,12 +166,20 @@ summarize_trial_records <- function(records,
     possible_s2 <- ns2 + entry_unknown
     est <- s2 & is.finite(g$estimate) & is.finite(g$true_ate)
     ci <- s2 & g$ci_available %in% TRUE
+    ci_levels <- g$ci_level[ci]
+    known_ci_levels <- unique(ci_levels[!is.na(ci_levels)])
+    if (length(known_ci_levels) > 1L ||
+        (length(known_ci_levels) == 1L && anyNA(ci_levels))) {
+      stop("Do not pool different or known/unknown CI levels within a summary group.", call. = FALSE)
+    }
     bias <- g$estimate[est] - g$true_ate[est]
     covered <- g$ci_lower[ci] <= g$true_ate[ci] & g$ci_upper[ci] >= g$true_ate[ci]
     topup_ok <- s2 & is.finite(g$n_cc_plan) & is.finite(g$n_cc_final)
     topup <- g$n_cc_final[topup_ok] - g$n_cc_plan[topup_ok]
     if (any(topup < 0)) stop("CC final target cannot decrease its initial commitment.", call. = FALSE)
     membership_known <- sum(s2 & !is.na(g$ec_eligible))
+    test_only <- all(g$test_only)
+    formal_validation <- !test_only && identical(as.character(identity$phase), "validation")
     row <- data.frame(
       R_requested = R, R_completed = sum(done), R_failed = sum(g$status == "failed"),
       R_not_started = sum(!g$status %in% c("completed", "failed")),
@@ -190,6 +211,7 @@ summarize_trial_records <- function(records,
       rmse = if (length(bias)) sqrt(mean(bias^2)) else NA_real_,
       N_se = sum(s2 & is.finite(g$se)), se_mean = .summary_mean(g$se[s2]),
       N_CI = sum(ci), ci_availability_among_known_stage2 = if (ns2) sum(ci) / ns2 else NA_real_,
+      ci_level = if (length(known_ci_levels)) known_ci_levels else NA_real_,
       coverage_given_available_CI = if (length(covered)) mean(covered) else NA_real_,
       ci_width_mean = .summary_mean(g$ci_upper[ci] - g$ci_lower[ci]),
       cc_plan_n = sum(s2 & is.finite(g$n_cc_plan)), cc_plan_mean = .summary_mean(g$n_cc_plan[s2]),
@@ -199,14 +221,22 @@ summarize_trial_records <- function(records,
       locked_ec_n = sum(s2 & is.finite(g$n_locked_ec)), locked_ec_mean = .summary_mean(g$n_locked_ec[s2]),
       ec_eligibility_known = membership_known,
       ec_eligible_count = sum(s2 & g$ec_eligible %in% TRUE),
-      test_only = TRUE, calibration_status = "not_calibrated", validation_status = "not_performed",
+      test_only = test_only,
+      calibration_status = if (formal_validation) "calibrated" else "not_calibrated",
+      validation_status = if (formal_validation && any(g$status %in% c("completed", "failed"))) {
+        "pending_assessment"
+      } else "not_performed",
       stringsAsFactors = FALSE)
     row$positive_probability_label <- if (identical(as.character(identity$scenario_id), "H0")) {
       "pi0_plus_reference_null"
     } else if (identical(as.character(identity$scenario_id), "H1")) {
       "pi1_plus_reference_alternative"
     } else "positive_program_decision_probability"
-    row$interpretation <- "Finite implementation/runtime pilot; no design selection, calibration or independent validation."
+    row$interpretation <- if (test_only) {
+      "Finite implementation/runtime pilot; no design selection, calibration or independent validation."
+    } else {
+      "Descriptive formal-task summary; qualification and classification belong to the original evidence and assessment controller."
+    }
     ess <- lapply(c("ess_plan", "ess_op", "ess_final"), function(field) {
       measured <- s2 & is.finite(g[[field]])
       cbind(identity, data.frame(metric = field, denominator_known_stage2 = ns2,

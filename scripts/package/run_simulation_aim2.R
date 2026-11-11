@@ -1,4 +1,5 @@
-# Source this file to define the installed-package Aim 2 entry points.
+# Historical n68 installed-package compatibility controller.
+# Current source-tree users start in user/aim2_calibration.R / aim2_validation.R.
 # Preparing a plan does not generate patients or run any trials.
 
 prepare_aim2 <- function(config, preparation_file = NULL,
@@ -9,7 +10,9 @@ prepare_aim2 <- function(config, preparation_file = NULL,
     return(.prepare_aim2_local(config))
   }
   ns <- asNamespace("tsahec")
-  reference <- ns$design_reference_parameters()
+  reference <- if ("profile" %in% names(formals(ns$design_reference_parameters))) {
+    ns$design_reference_parameters("legacy_20261026")
+  } else ns$design_reference_parameters()
   commit <- "386214537f8dac33967dbc7576053ab533f0e262"
   supplied <- list(
     n_S = config$stage1$n_S, r_L = config$stage1$r_L, r_U = config$stage1$r_U,
@@ -143,8 +146,8 @@ run_aim2 <- function(plan_dir, resume = FALSE) {
     design <- list(manuscript_commit = cfg$manuscript_commit, kappa = .50,
       rho_min = .10, alpha_star = .05, xi = .50, source_model = "six_main_effects",
       cc_cap_rule = "M", test_only = FALSE)
-    scenarios <- list(H0 = tsahec::prepare_simulation_scenario("H0", p0 = cfg$p0, p1 = cfg$p1),
-                      H1 = tsahec::prepare_simulation_scenario("H1", p0 = cfg$p0, p1 = cfg$p1))
+    scenarios <- list(H0 = tsahec::prepare_simulation_scenario("H0", n_H = 230L, p0 = cfg$p0, p1 = cfg$p1),
+                      H1 = tsahec::prepare_simulation_scenario("H1", n_H = 230L, p0 = cfg$p0, p1 = cfg$p1))
     search <- tsahec::prepare_hybrid_calibration(plan$preparation, design, scenarios,
       budget = plan$calibration_budget, master_seed = plan$calibration_seed,
       calibration_id = paste0("aim2-cal-", substr(plan$signature, 1L, 16L)),
@@ -265,7 +268,9 @@ run_aim2 <- function(plan_dir, resume = FALSE) {
     B = config$budget$B, B_boot = config$budget$B_boot))
   ns$.simulation_count(budget$R, "local preview R_calibration", 1L, 200L)
   seed <- ns$.simulation_count(config$run$calibration_seed, "preview seed", 1L)
-  reference <- ns$design_reference_parameters()
+  reference <- if ("profile" %in% names(formals(ns$design_reference_parameters))) {
+    ns$design_reference_parameters("legacy_20261026")
+  } else ns$design_reference_parameters()
   cfg <- ns$.calibration_search_config(list(
     n_S = config$stage1$n_S, r_L = config$stage1$r_L, r_U = config$stage1$r_U,
     p0 = config$reference$p0, p1 = config$reference$p1, candidates = config$search$M_range,
@@ -308,8 +313,8 @@ run_aim2 <- function(plan_dir, resume = FALSE) {
     return(invisible(NULL))
   }
   cfg <- plan$preparation$config
-  scenarios <- list(H0 = tsahec::prepare_simulation_scenario("H0", p0 = cfg$p0, p1 = cfg$p1),
-                    H1 = tsahec::prepare_simulation_scenario("H1", p0 = cfg$p0, p1 = cfg$p1))
+  scenarios <- list(H0 = tsahec::prepare_simulation_scenario("H0", n_H = 230L, p0 = cfg$p0, p1 = cfg$p1),
+                    H1 = tsahec::prepare_simulation_scenario("H1", n_H = 230L, p0 = cfg$p0, p1 = cfg$p1))
   dirs <- file.path(plan$output, "preview", ids)
   if (!resume && any(dir.exists(dirs))) stop("Use resume = TRUE for an existing preview.")
   result <- lapply(seq_along(ids), function(i) {

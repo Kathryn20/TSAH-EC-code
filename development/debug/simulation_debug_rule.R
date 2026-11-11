@@ -43,7 +43,7 @@ build_complete_trial_debug_inputs <- function(seed = 20261026L, B = 50L,
     source_model = "six_main_effects", test_only = TRUE,
     not_calibrated = TRUE,
     debug_rule_scope = "one_candidate_m140_from_formal_140_to_200_grid")
-  scenario_spec <- prepare_simulation_scenario(scenario_id)
+  scenario_spec <- prepare_simulation_scenario(scenario_id, n_H = 230L)
   run_spec <- list(seed = seed, B = B, B_boot = B_boot,
     mode = "single_complete_trial_debug", test_only = TRUE,
     not_calibrated = TRUE)

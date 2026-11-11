@@ -1,0 +1,8 @@
+"file","function_name","line","call"
+"R/simulation/aim2_calibration_user.R","run_aim2_calibration",305,".hybrid_debug_outputs"
+"R/simulation/aim2_calibration_user.R","run_aim2_calibration",305,"prepare_hybrid_calibration_debug"
+"R/simulation/aim2_calibration_user.R","run_aim2_calibration",305,"run_hybrid_calibration_debug"
+"R/simulation/aim2_validation_user.R","make_aim2_validation_fixture",248,".make_local_validation_fixture"
+"R/simulation/aim2_validation_user.R","prepare_aim2_validation_debug",258,"validate_local_validation_fixture"
+"R/simulation/aim2_validation_user.R","run_aim2_validation_debug",286,"validate_local_validation_fixture"
+"R/simulation/aim2_validation_user.R",".aim2_validation_run",296,".validation_debug_outputs"

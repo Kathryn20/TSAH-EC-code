@@ -1,0 +1,2 @@
+Command: /opt/homebrew/bin/Rscript --vanilla tests/test_manuscript_stage2_inference.R
+Observed result: PASS: manuscript Stage 2 inference checks: 12 ; zero patients, Source PS fits, bootstrap draws or trial executions.

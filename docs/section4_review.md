@@ -1,5 +1,7 @@
 # Section 4 implementation for review
 
+> **Historical implementation review.** Parameters and status below belong to the recorded manuscript versions. Use the [current user guide](../user/README.md) and [Aim 2 manual](code_usage/AIM2_PACKAGE_USER_MANUAL_EN.md) for the maintained workflow.
+
 The latest batch-2 review is based on remote Overleaf commit `df9e585`.
 See [DESIGN_BATCH2_REVIEW_ZH.md](DESIGN_BATCH2_REVIEW_ZH.md) for the current
 working settings and strict no-expansion planning-map interfaces.

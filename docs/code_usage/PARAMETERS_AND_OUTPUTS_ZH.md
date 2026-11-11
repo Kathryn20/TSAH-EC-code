@@ -1,5 +1,7 @@
 # 参数、对象与输出速查
 
+> **历史参数说明。** 以下内容对应早期批次及其来源版本，保留原数值。现行参数与输出请查 [用户入口](../../user/README.md)和 [Aim 2 英文 user manual](AIM2_PACKAGE_USER_MANUAL_EN.md)。
+
 本册配合 `RUN_GUIDE_ZH.md` 使用。内容为当前代码的静态说明；不执行任何 R。
 
 ## 1. 参数放在哪一层
