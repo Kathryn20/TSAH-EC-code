@@ -2,12 +2,6 @@
 
 Aim 2 has two steps: **Calibration selects and freezes one complete M(x)
 rule. Independent validation evaluates that rule using fresh trials.**
-Open the project root in R and keep the source folders together. Install the
-three dependencies once if needed:
-
-```r
-install.packages(c("brglm2", "detectseparation", "jsonlite"))
-```
 
 ## 1. Calibration
 
