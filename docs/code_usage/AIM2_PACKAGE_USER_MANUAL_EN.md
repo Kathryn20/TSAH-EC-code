@@ -37,8 +37,7 @@ calibration$selected_mapping
 calibration$status
 ```
 
-The constructor supplies the remaining defaults below. A raw named list with
-the same fields is also accepted. Unknown fields are rejected.
+The constructor supplies the remaining defaults below.
 
 | Parameter group | Meaning and current settings |
 |---|---|
