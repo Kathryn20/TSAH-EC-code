@@ -85,11 +85,7 @@ MC bounds use all requested trials, conservatively retaining unresolved decision
 
 Read the complete result with `read_aim2_calibration(plan_dir)`. The saved
 `calibration_output.rds` and `calibration_status.json` record qualification and
-execution counts. In formal mode, `workflow/calibration_evidence.rds` preserves
-the recomputable evidence; `frozen_design.rds` is written only for a winner.
-The workflow retains requested records, streams, checkpoints, timings and audits.
-For an existing task, `resume=TRUE` requires the original configuration, runtime
-and source version and skips completed checkpoints. Software errors save partial
+execution counts. The workflow retains requested records, streams, checkpoints, timings and audits.For an existing task, `resume=TRUE` requires the original configuration, runtime and source version and skips completed checkpoints. Software errors save partial
 results and stop.
 
 ## 2. Independent validation
