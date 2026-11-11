@@ -2,8 +2,7 @@
 
 Start at `user/simulation_aim1.R`, `user/aim2_calibration.R` or
 `user/aim2_validation.R`, then follow the functions below. Public function names
-remain unchanged; scientific functions are implemented once. The table names
-maintained repository files. An existing installed package retains its own source
+remain unchanged; scientific functions are implemented once. An existing installed package retains its own source
 version until a separate build/install task.
 
 | Task | Main functions | File |
