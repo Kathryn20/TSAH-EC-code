@@ -81,10 +81,10 @@ make_production_component_streams <- function(master_seed, R, phase,
 }
 
 .production_reference_parameters <- function(manuscript_commit) {
-  current <- design_reference_parameters()
-  if (identical(manuscript_commit, current$manuscript_commit)) return(current)
-  legacy <- design_reference_parameters("legacy_20261026")
-  if (identical(manuscript_commit, legacy$manuscript_commit)) return(legacy)
+  for (profile in c("current", "manuscript_1110", "legacy_20261026")) {
+    ref <- design_reference_parameters(profile)
+    if (identical(manuscript_commit, ref$manuscript_commit)) return(ref)
+  }
   stop("Unsupported frozen manuscript profile; use an explicitly reviewed configuration.")
 }
 

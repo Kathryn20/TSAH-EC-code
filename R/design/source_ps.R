@@ -56,7 +56,8 @@ fit_prototype_source <- function(trial, historical, config, stage,
       stop(paste("Missing prototype dependency:", package), call. = FALSE)
     }
   }
-  covariates <- config$covariates
+  covariates <- config[["source_covariates"]]
+  if (is.null(covariates)) covariates <- config$covariates
   baseline <- rbind(trial[covariates], historical[covariates])
   values <- as.matrix(baseline)
   center <- colMeans(values)
@@ -155,7 +156,7 @@ prototype_source_scores <- function(fit, newdata) {
   list(logit = logit, prob = prob)
 }
 
-# Purpose: compute source-odds weights, fixed winsorization and Kish ESS.
+# Purpose: compute source-odds weights, apply the specified truncation and compute Kish ESS.
 # Inputs: stage-specific source fit, selected EC rows and quantile convention.
 # Output: row-aligned scores/raw and truncated weights, bounds and ESS.
 # Repeated bootstrap rows are intentionally NOT deduplicated here.
@@ -170,8 +171,13 @@ source_odds_weights <- function(fit, historical, config, stage,
   scores <- prototype_source_scores(fit, historical)
   raw <- scores$prob / (1 - scores$prob)
   if (any(!is.finite(raw)) || any(raw <= 0)) stop_prototype_numerical(stage, "invalid_source_odds")
-  bounds <- stats::quantile(raw, c(.01, .99), names = FALSE, type = config$quantile_type)
-  weights <- pmin(bounds[2L], pmax(bounds[1L], raw))
+  if (identical(config[["weight_truncation"]], FALSE)) {
+    bounds <- c(NA_real_, NA_real_)
+    weights <- raw
+  } else {
+    bounds <- stats::quantile(raw, c(.01, .99), names = FALSE, type = config$quantile_type)
+    weights <- pmin(bounds[2L], pmax(bounds[1L], raw))
+  }
   scaled <- weights / max(weights)
   if (any(!is.finite(weights)) || any(weights <= 0) || any(scaled <= 0)) {
     stop_prototype_numerical(stage, "invalid_truncated_weights")

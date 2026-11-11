@@ -4,7 +4,7 @@ Two simulation workflows share one design engine:
 
 | Workflow | User entry | What it evaluates |
 |---|---|---|
-| Aim 1 | [`user/simulation_aim1.R`](user/simulation_aim1.R) | Four Stage 2 methods at supplied fixed `x` and `M` |
+| Aim 1 | [`user/simulation_aim1.R`](user/simulation_aim1.R) | Four Stage 2 methods at fixed `x=42` and the validated Aim 2 target `M(42)` |
 | Aim 2: Calibration | [`user/aim2_calibration.R`](user/aim2_calibration.R) | Candidate `M(x)` maps, complete hybrid evaluation and rule selection |
 | Aim 2: Independent validation | [`user/aim2_validation.R`](user/aim2_validation.R) | Fresh trials under the selected frozen rule |
 
@@ -13,7 +13,8 @@ Start with the [short user guide](user/README.md). The entries follow
 The same source directory works locally and on a server; use separate output
 paths and registered random streams. Existing server deployments are unchanged.
 
-For Aim 1 batch execution, see the [six Slurm entry files and server guide](scripts/server_aim1/README.md).
+The [Aim 1 manual](docs/code_usage/AIM1_USER_MANUAL_EN.md) covers the validated
+rule handoff, prespecified sensitivities and Tables 3–7.
 
 ## Code map
 

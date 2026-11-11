@@ -4,9 +4,12 @@
 .tsah_source_inventory <- function() {
   c(
     "aim1_four_method_debug.R" = "development/debug/aim1_four_method_debug.R",
+    "aim1_handoff.R" = "R/simulation/aim1_handoff.R",
     "aim1_plan.R" = "R/simulation/aim1_plan.R",
     "aim1_records.R" = "R/simulation/aim1_records.R",
     "aim1_replicate.R" = "R/simulation/aim1_replicate.R",
+    "aim1_sensitivity.R" = "R/simulation/aim1_sensitivity.R",
+    "aim1_tables.R" = "R/reporting/aim1_tables.R",
     "aim1_user_runtime.R" = "R/simulation/aim1_user_runtime.R",
     "aim2_user_runtime.R" = "R/simulation/aim2_user_runtime.R",
     "calibration_candidates.R" = "R/calibration/calibration_candidates.R",
@@ -136,7 +139,8 @@ tsah_source_files <- function(scope = c("simulation", "design", "calibration", "
   validation <- "validation_production.R"
   aim1 <- c("load_design.R", "load_aim1.R", design, "data_generation.R",
     "stage2_implementation.R", "stage2_comparators.R", "simulation_audit.R",
-    "aim1_plan.R", "aim1_records.R", "aim1_replicate.R")
+    "aim1_sensitivity.R", "aim1_handoff.R", "aim1_plan.R", "aim1_records.R", "aim1_replicate.R",
+    "aim1_tables.R")
   production <- c("load_design.R", "load_trial_runtime.R", "load_calibration.R",
     "load_validation.R", design, simulation, shared, calibration, validation)
   files <- switch(scope,

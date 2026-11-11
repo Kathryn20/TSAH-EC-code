@@ -23,9 +23,12 @@ version until a separate build/install task.
 | Stage 1 joint X/Y / Stage 2 baseline interface | `generate_stage1_cohort()`, `make_stage2_compat_config()` | `R/simulation/simulation_data.R` |
 | Support Stage 2 simulation adapter | `implement_stage2()` | `R/simulation/stage2_implementation.R` |
 | Matching / planning-only simulation adapters | `aim1_implement_matching()`, `aim1_implement_planning_only()` | `R/simulation/stage2_comparators.R` |
+| Aim 1 validated inputs | `aim1_validated_config()` | `R/simulation/aim1_user_runtime.R`, `R/simulation/aim1_handoff.R` |
+| Aim 1 sensitivity settings | `aim1_sensitivity_settings()` | `R/simulation/aim1_sensitivity.R` |
 | Aim 1 frozen plan | `prepare_aim1_plan()` | `R/simulation/aim1_plan.R` |
 | Aim 1 shared packet / outcome pairing / execution | `run_aim1_replicate()` | `R/simulation/aim1_replicate.R` |
 | Aim 1 scalar records | `aim1_method_record()` | `R/simulation/aim1_records.R` |
+| Aim 1 Tables 3–7 | `summarize_aim1_tables()`, `export_aim1_tables()` | `R/reporting/aim1_tables.R` |
 | Complete two-stage trial | `simulate_complete_trial()` | `R/simulation/simulate_complete_trial.R` |
 | Qualified production simulation adapter | `simulate_production_trial()` | `R/simulation/production_runtime.R` |
 | Batch / resume | `prepare_trial_batch()`, `run_trial_batch()` | `R/simulation/simulation_replicates.R` |

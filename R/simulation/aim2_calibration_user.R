@@ -32,7 +32,7 @@ aim2_calibration_config <- function(output_dir, seed = NULL, rng_registry_dir = 
     null_max = .05, alternative_min = .80,
     theta_L = .10, rho_min = .10, xi = .50, alpha_star = .05,
     reference_null_max = .10, reference_alternative_min = .80,
-    manuscript_commit = "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb",
+    manuscript_commit = "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf",
     beta_X = c(.02, .12, -.15, -.02, .28, -.08), calibration_seed = NULL) {
   if (!is.null(calibration_seed)) {
     if (!is.null(seed)) stop("Supply seed once.", call. = FALSE)

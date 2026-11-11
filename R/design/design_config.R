@@ -73,6 +73,16 @@ validate_prototype_config <- function(config) {
       any(!is.finite(config$beta_X))) {
     stop("This prototype retains all six manuscript covariates.", call. = FALSE)
   }
+  source_covariates <- config[["source_covariates"]]
+  if (!is.null(source_covariates) && !identical(source_covariates, config$covariates) &&
+      !identical(source_covariates, setdiff(config$covariates, "X5"))) {
+    stop("Source PS must use all covariates or the prespecified X5 omission.", call. = FALSE)
+  }
+  weight_truncation <- config[["weight_truncation"]]
+  if (!is.null(weight_truncation) && (!is.logical(weight_truncation) ||
+      length(weight_truncation) != 1L || is.na(weight_truncation))) {
+    stop("Invalid source-weight truncation setting.", call. = FALSE)
+  }
   prototype_count(config$n_cc_cap, "n_cc_cap", 1L)
   prototype_count(config$quantile_type, "quantile_type", 1L)
   if (config$n_cc_cap != config$M || config$quantile_type != 7L) {

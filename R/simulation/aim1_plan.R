@@ -1,5 +1,5 @@
 # Fixed-input Aim 1 contracts. Sections 7.1/7.2 and Tables 3--7.
-# This first implementation is debug-only and supports stable primary baselines.
+# Historical debug inputs and formal validation handoff use separate contracts.
 
 .aim1_methods <- c("support", "matching", "planning_only", "rct_only")
 
@@ -21,11 +21,37 @@
              md5 = unname(tools::md5sum(paths)), stringsAsFactors = FALSE)
 }
 
+.aim1_validated_spec <- function(input, receipt) {
+  required <- c("validation_dir", "output_dir", "master_seed", "R", "scenario_ids",
+    "prior_rng_schedule_files", "M_source")
+  if (!is.list(input) || anyDuplicated(names(input)) ||
+      !all(required %in% names(input)) || any(!names(input) %in% c(required, "sensitivity"))) {
+    stop("Supply inputs from aim1_validated_config() and the original Validation directory.", call. = FALSE)
+  }
+  ref <- design_reference_parameters()
+  sensitivity <- input[["sensitivity"]]
+  profile <- .aim1_sensitivity_profile(sensitivity)
+  settings <- if (is.null(sensitivity)) {
+    lapply(c(high = .80, moderate = .50, low = .20), function(lambda) {
+      list(lambda = lambda, baseline_profile = "stable")
+    })
+  } else setNames(list(list(lambda = .50, baseline_profile = profile$baseline_profile)), sensitivity)
+  spec <- c(ref[c("n_S", "n_H", "kappa", "rho_min", "xi", "alpha_star", "p0", "p1")],
+    input[setdiff(required, "validation_dir")],
+    list(x = receipt$x, M = receipt$M, B = receipt$B, B_boot = receipt$B_boot,
+      manuscript_commit = receipt$manuscript_commit, validation_dir = receipt$workflow_dir,
+      settings = settings, methods = profile$methods, plan_name = "aim1_validated"))
+  if (!is.null(sensitivity)) spec$sensitivity <- sensitivity
+  spec
+}
+
 .aim1_spec <- function(spec) {
   required <- c("n_S", "x", "M", "n_H", "scenario_ids", "settings", "methods",
     "R", "B", "B_boot", "master_seed", "manuscript_commit", "output_dir", "M_source",
     "kappa", "rho_min", "xi", "alpha_star", "p0", "p1")
   optional <- c("prior_rng_schedule_files", "plan_name")
+  validated <- is.list(spec) && identical(spec[["M_source"]], "validated_aim2")
+  if (validated) optional <- c(optional, "validation_dir", "sensitivity")
   if (!is.list(spec) || is.null(names(spec)) || anyDuplicated(names(spec)) ||
       !all(required %in% names(spec)) || any(!names(spec) %in% c(required, optional))) {
     stop("Supply the documented explicit Aim 1 specification.", call. = FALSE)
@@ -34,21 +60,29 @@
     prototype_count(spec[[name]], name, if (name %in% c("n_H", "x")) 0L else 1L)
     spec[[name]] <- as.integer(spec[[name]])
   }
-  if (spec$n_S != 68L || spec$x <= 28L || spec$x >= 45L || spec$B_boot < 2L) {
+  if (validated) {
+    ref <- design_reference_parameters()
+    if (!identical(spec$n_S, ref$n_S) || !identical(spec$x, ref$x_for_aim1) ||
+        !identical(spec$n_H, ref$n_H) || !identical(spec$manuscript_commit, ref$manuscript_commit) ||
+        !spec$M %in% ref$candidates || spec$R != 2000L || spec$B != 1000L || spec$B_boot != 1000L ||
+        is.null(spec[["validation_dir"]])) {
+      stop("Validated Aim 1 requires the current fixed inputs and R=2000, B=B_boot=1000.", call. = FALSE)
+    }
+  } else if (spec$n_S != 68L || spec$x <= 28L || spec$x >= 45L || spec$B_boot < 2L) {
     stop("This fixed-input interface requires n_S=68, continuation x in 29:44, positive M and B_boot>=2.", call. = FALSE)
   }
-  if (!identical(spec$M_source, "supplied_debug")) {
-    stop("Only supplied_debug M is supported; formal Aim 2 handoff is not implemented here.", call. = FALSE)
+  if (!validated && !identical(spec$M_source, "supplied_debug")) {
+    stop("Use supplied_debug M or a passing formal Aim 2 Validation handoff.", call. = FALSE)
   }
   if (!is.character(spec$scenario_ids) || !length(spec$scenario_ids) ||
       anyNA(spec$scenario_ids) || anyDuplicated(spec$scenario_ids) ||
       any(!spec$scenario_ids %in% c("H0", "H1"))) stop("Declare H0/H1 scenario IDs.")
   spec$scenario_ids <- c("H0", "H1")[c("H0", "H1") %in% spec$scenario_ids]
-  if (!is.character(spec$methods) || length(spec$methods) != 4L ||
-      anyDuplicated(spec$methods) || !setequal(spec$methods, .aim1_methods)) {
-    stop("Declare exactly the four Aim 1 methods.", call. = FALSE)
+  methods <- .aim1_sensitivity_profile(spec[["sensitivity"]])$methods
+  if (!is.character(spec$methods) || anyDuplicated(spec$methods) || !setequal(spec$methods, methods)) {
+    stop("Declare exactly the applicable Aim 1 methods.", call. = FALSE)
   }
-  spec$methods <- .aim1_methods
+  spec$methods <- methods
   fixed <- c(kappa = .50, rho_min = .10, xi = .50, alpha_star = .05, p0 = .45, p1 = .60)
   for (name in names(fixed)) {
     value <- spec[[name]]
@@ -63,12 +97,13 @@
   for (id in names(spec$settings)) {
     z <- spec$settings[[id]]
     if (!is.list(z) || !setequal(names(z), c("lambda", "baseline_profile")) ||
-        anyDuplicated(names(z)) || !identical(z$baseline_profile, "stable") ||
+        anyDuplicated(names(z)) ||
+        !identical(z$baseline_profile, .aim1_sensitivity_profile(spec[["sensitivity"]])$baseline_profile) ||
         !is.numeric(z$lambda) || length(z$lambda) != 1L || !is.finite(z$lambda) ||
         z$lambda < 0 || z$lambda > 1) {
-      stop("Only an explicit stable baseline profile is implemented; shift is not silently substituted.", call. = FALSE)
+      stop("Supply the baseline profile and overlap specified for this Aim 1 setting.", call. = FALSE)
     }
-    spec$settings[[id]] <- list(lambda = as.numeric(z$lambda), baseline_profile = "stable")
+    spec$settings[[id]] <- list(lambda = as.numeric(z$lambda), baseline_profile = z$baseline_profile)
   }
   spec$manuscript_commit <- .target_rule_commit(spec$manuscript_commit)
   spec$output_dir <- .complete_audit_directory(spec$output_dir, must_be_new = FALSE)
@@ -83,18 +118,26 @@
   if (is.null(spec$plan_name)) spec$plan_name <- "aim1_fixed_input_debug"
   if (!is.character(spec$plan_name) || length(spec$plan_name) != 1L ||
       is.na(spec$plan_name) || !grepl("^[A-Za-z0-9_-]+$", spec$plan_name)) stop("Invalid plan_name.")
-  spec[c(required, optional)]
+  spec[c(required, intersect(optional, names(spec)))]
 }
 
 # Purpose: freeze inputs, prospective pairing, task IDs and component states.
-# Input: explicit debug specification. Output: signed Aim1Plan, no patient data.
+# Input: explicit debug specification or validated configuration. Output: signed Aim1Plan.
 # Truth integration and RNG-state allocation are deterministic preparatory work.
 prepare_aim1_plan <- function(spec) {
   require_prototype_dependencies()
+  handoff <- if (is.list(spec) && identical(spec[["M_source"]], "validated_aim2")) {
+    .aim1_read_validated_handoff(spec[["validation_dir"]])
+  } else NULL
+  if (!is.null(handoff)) spec <- .aim1_validated_spec(spec, handoff$receipt)
   spec <- .aim1_spec(spec)
+  if (!is.null(handoff) && spec$master_seed %in% handoff$reserved_seeds) {
+    stop("Aim 1 requires a seed distinct from formal Calibration and Validation.", call. = FALSE)
+  }
   truths <- setNames(lapply(spec$scenario_ids, function(id) {
-    calibrate_prototype_truth(list(scenario = id, p0 = spec$p0, p1 = spec$p1,
-      beta_X = c(.02, .12, -.15, -.02, .28, -.08)))
+    .aim1_apply_sensitivity_truth(calibrate_prototype_truth(list(scenario = id,
+      p0 = spec$p0, p1 = spec$p1, beta_X = c(.02, .12, -.15, -.02, .28, -.08))),
+      spec[["sensitivity"]])
   }), spec$scenario_ids)
   tasks <- expand.grid(replicate_id = seq_len(spec$R), scenario_id = spec$scenario_ids,
                        setting_id = names(spec$settings), KEEP.OUT.ATTRS = FALSE,
@@ -110,22 +153,25 @@ prepare_aim1_plan <- function(spec) {
     "trial_outcomes", "historical_outcomes")
   state <- make_prototype_streams(spec$master_seed)[[1L]]
   streams <- setNames(vector("list", nrow(tasks)), tasks$task_id)
-  schedule <- list()
+  methods <- spec$methods
+  schedule <- vector("list", nrow(tasks) * (length(shared_names) + 2L * length(methods)))
+  row <- 0L
   for (i in seq_len(nrow(tasks))) {
-    shared <- list(); methods <- setNames(vector("list", 4L), .aim1_methods)
-    owners <- c(rep("shared", length(shared_names)), rep(.aim1_methods, each = 2L))
-    components <- c(shared_names, rep(c("bootstrap_hybrid", "bootstrap_cc"), 4L))
+    shared <- list(); method_streams <- setNames(vector("list", length(methods)), methods)
+    owners <- c(rep("shared", length(shared_names)), rep(methods, each = 2L))
+    components <- c(shared_names, rep(c("bootstrap_hybrid", "bootstrap_cc"), length(methods)))
     for (j in seq_along(components)) {
       if (owners[j] == "shared") shared[[components[j]]] <- state else {
-        methods[[owners[j]]][[components[j]]] <- state
+        method_streams[[owners[j]]][[components[j]]] <- state
       }
-      schedule[[length(schedule) + 1L]] <- data.frame(task_id = tasks$task_id[i],
+      row <- row + 1L
+      schedule[[row]] <- data.frame(task_id = tasks$task_id[i],
         packet_id = tasks$packet_id[i], setting_id = tasks$setting_id[i],
         scenario_id = tasks$scenario_id[i], replicate_id = tasks$replicate_id[i],
         owner = owners[j], component = components[j], rng_state = paste(state, collapse = ":"))
       state <- parallel::nextRNGStream(state)
     }
-    streams[[i]] <- list(shared = shared, methods = methods)
+    streams[[i]] <- list(shared = shared, methods = method_streams)
   }
   schedule <- do.call(rbind, schedule)
   prior <- unique(unlist(lapply(spec$prior_rng_schedule_files, function(path) {
@@ -135,13 +181,14 @@ prepare_aim1_plan <- function(spec) {
     }
     z$rng_state
   }), use.names = FALSE))
-  if (anyDuplicated(schedule$rng_state) || any(schedule$rng_state %in% prior)) {
+  if (anyDuplicated(schedule$rng_state) || any(schedule$rng_state %in% c(prior, handoff$prior_states))) {
     stop("Aim 1 component states overlap a declared prior schedule.", call. = FALSE)
   }
   source <- list(manuscript_commit = spec$manuscript_commit,
     fingerprints = .aim1_fingerprints(.aim1_sources()),
     prior_rng_fingerprints = .aim1_fingerprints(spec$prior_rng_schedule_files),
-    prior_rng_coverage = "Only the explicitly supplied schedules were checked.")
+    prior_rng_coverage = if (is.null(handoff)) "Only the explicitly supplied schedules were checked." else
+      "The formal Calibration and Validation schedules and supplied schedules were checked.")
   payload <- list(schema = "tsah_aim1_plan_v1", spec = spec, tasks = tasks,
     truths = truths, streams = streams, rng_schedule = schedule, source = source,
     runtime = .aim1_runtime(),
@@ -150,8 +197,11 @@ prepare_aim1_plan <- function(spec) {
       support_plan_only = "identical_forecast_and_initial_allocation",
       outcomes = "independent_uniform_per_ID_and_arm_shared_across_methods_after_all_locks",
       bootstrap = "method_specific_component_states"),
-    test_only = TRUE, M_source = "supplied_debug", calibration_status = "not_calibrated",
-    validation_status = "not_performed", x_source = "supplied_fixed_input")
+    test_only = is.null(handoff), M_source = spec$M_source,
+    calibration_status = if (is.null(handoff)) "not_calibrated" else "calibrated",
+    validation_status = if (is.null(handoff)) "not_performed" else "passing",
+    x_source = "supplied_fixed_input")
+  if (!is.null(handoff)) payload$validation_handoff <- handoff$receipt
   payload$plan_id <- paste0(spec$plan_name, "-", substr(.target_rule_md5(payload), 1L, 16L))
   payload$signature <- .target_rule_md5(payload)
   structure(payload, class = "tsah_aim1_plan")
@@ -160,17 +210,32 @@ prepare_aim1_plan <- function(spec) {
 validate_aim1_plan <- function(plan) {
   if (!inherits(plan, "tsah_aim1_plan") || !is.list(plan) ||
       !identical(plan$schema, "tsah_aim1_plan_v1") ||
-      !identical(plan$test_only, TRUE) || !identical(plan$M_source, "supplied_debug") ||
-      !identical(plan$calibration_status, "not_calibrated") ||
-      !identical(plan$validation_status, "not_performed") ||
       !identical(plan$signature, .target_rule_md5(unclass(plan)[setdiff(names(plan), "signature")]))) {
     stop("Aim 1 plan changed or has unsupported scientific qualification.", call. = FALSE)
   }
   if (!identical(plan$spec, .aim1_spec(plan$spec)) ||
+      !identical(plan$source$fingerprints$path, normalizePath(.aim1_sources(), mustWork = TRUE)) ||
       !identical(plan$source$fingerprints, .aim1_fingerprints(plan$source$fingerprints$path)) ||
       !identical(plan$source$prior_rng_fingerprints, .aim1_fingerprints(plan$source$prior_rng_fingerprints$path)) ||
       !identical(plan$runtime, .aim1_runtime())) {
     stop("Aim 1 configuration, source, prior registry or runtime drift.", call. = FALSE)
+  }
+  if (identical(plan$spec$M_source, "validated_aim2")) {
+    handoff <- .aim1_read_validated_handoff(plan$spec$validation_dir)
+    input <- plan$spec[c("validation_dir", "output_dir", "master_seed", "R", "scenario_ids",
+      "prior_rng_schedule_files", "M_source", intersect("sensitivity", names(plan$spec)))]
+    if (!identical(plan$validation_handoff, handoff$receipt) ||
+        !identical(plan$spec, .aim1_spec(.aim1_validated_spec(input, handoff$receipt))) ||
+        plan$spec$master_seed %in% handoff$reserved_seeds ||
+        any(plan$rng_schedule$rng_state %in% handoff$prior_states) ||
+        !identical(plan$M_source, "validated_aim2") || !identical(plan$test_only, FALSE) ||
+        !identical(plan$calibration_status, "calibrated") || !identical(plan$validation_status, "passing")) {
+      stop("The Aim 1 plan disagrees with its qualified Validation handoff.", call. = FALSE)
+    }
+  } else if (!identical(plan$M_source, "supplied_debug") || !identical(plan$test_only, TRUE) ||
+      !identical(plan$calibration_status, "not_calibrated") ||
+      !identical(plan$validation_status, "not_performed") || !is.null(plan$validation_handoff)) {
+    stop("Aim 1 debug plan has unsupported scientific qualification.", call. = FALSE)
   }
   invisible(TRUE)
 }
@@ -191,12 +256,23 @@ validate_aim1_plan <- function(plan) {
   config <- prototype_config(scenario = task$scenario_id, n_S = s$n_S, x = s$x,
     M = s$M, n_H = s$n_H, lambda = task$lambda, kappa = s$kappa,
     rho_min = s$rho_min, xi = s$xi, B = s$B, B_boot = s$B_boot, seed = s$master_seed)
-  config$r_L <- 28L; config$r_U <- 45L
+  if (isTRUE(plan$test_only)) {
+    config$r_L <- 28L; config$r_U <- 45L
+  } else {
+    ref <- design_reference_parameters()
+    config$r_L <- ref$r_L; config$r_U <- ref$r_U
+    config$manuscript_project <- ref$manuscript_project
+    config$target_status <- "validated_aim2_lookup"
+    config$budget_interpretation <- "Prespecified Aim 1 analysis budget."
+  }
   config$p0 <- s$p0; config$p1 <- s$p1; config$alpha_star <- s$alpha_star
   config$manuscript_commit <- s$manuscript_commit
-  config$run_type <- "aim1_fixed_input_debug"
-  config$test_only <- TRUE
-  config$input_interpretation <- "Supplied fixed x/M; unconditional Stage 1 baselines, no Stage 1 Y or gate."
+  config$run_type <- if (isTRUE(plan$test_only)) "aim1_fixed_input_debug" else "aim1_validated_fixed_input"
+  config$test_only <- plan$test_only
+  config$input_interpretation <- if (isTRUE(plan$test_only)) {
+    "Supplied fixed x/M; unconditional Stage 1 baselines, no Stage 1 Y or gate."
+  } else "Fixed x=42 and validated M(42); unconditional Stage 1 baselines."
+  config <- .aim1_apply_sensitivity_config(config, s[["sensitivity"]])
   validate_prototype_config(config)
   config
 }

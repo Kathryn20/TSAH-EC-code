@@ -1,4 +1,4 @@
-# Aim 1 user entry: fixed-input, stable-baseline four-method debug runs.
+# Aim 1 user entry: fixed-input comparisons after Validation, or historical debug runs.
 # Sourcing this file only defines functions. No patients, RNG or runs are created.
 # Use the maintained source tree on either a local computer or a server; no package rebuild.
 #
@@ -11,6 +11,8 @@
 # plan_dir <- prepare_aim1_user(cfg)  # freezes inputs; no patient generation
 # result <- run_aim1_user(plan_dir)  # explicit execution
 # result <- run_aim1_user(plan_dir, resume = TRUE) # verifies/skips completed tasks
+# For the manuscript comparison, use aim1_validated_config(validation_dir, output_dir,
+#   master_seed) and the same prepare/run calls. The passing rule supplies M(42).
 
 .aim1_user_root <- local({
   entry <- NULL
@@ -31,3 +33,5 @@
 })
 sys.source(file.path(.aim1_user_root, "R/simulation/aim1_user_runtime.R"),
            envir = environment())
+sys.source(file.path(.aim1_user_root, "R/simulation/aim1_sensitivity.R"), envir = environment())
+sys.source(file.path(.aim1_user_root, "R/reporting/aim1_tables.R"), envir = environment())

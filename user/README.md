@@ -4,7 +4,7 @@ Choose one entry and follow **configure → prepare → run**.
 
 | Workflow | Entry file | Inputs | Main outputs |
 |---|---|---|---|
-| Aim 1: fixed-input four-method comparison | `simulation_aim1.R` | x, M, n_H, scenario, lambda, R, B, B_boot | Method records, task status and complete audit |
+| Aim 1: fixed-input four-method comparison | `simulation_aim1.R` | Passing Aim 2 validation directory, seed, output; optional sensitivity | Method records, task status, audit and Tables 3–7 export |
 | Aim 2: Calibration | `aim2_calibration.R` | Stage 1, priors, M/eta/theta_U grid, historical data, budget, seed and output | Complete candidate maps, H0/H1 hybrid summaries, MC bounds and selection; formal evidence and frozen rule when qualified |
 | Aim 2: Independent validation | `aim2_validation.R` | Qualified calibration evidence, matching frozen design, validation budget, independent seed and output | Readiness or validation summary, MC bounds, enrollment and classification |
 
@@ -18,8 +18,8 @@ Open the project root in R and load the appropriate entry listed above.
 Keep the `user/`, `R/` and `scripts/` folders together. Choose a new output
 directory and a prespecified seed for each new task.
 
-`source()` defines the user interfaces. Aim 1 uses `prepare_aim1_user()` and
-`run_aim1_user()`. Calibration uses `prepare_aim2_calibration()` and
+`source()` defines the user interfaces. Aim 1 uses `aim1_validated_config()`,
+`prepare_aim1_user()`, `run_aim1_user()` and `export_aim1_tables()`. Calibration uses `prepare_aim2_calibration()` and
 `run_aim2_calibration()`, followed by `read_aim2_calibration()` for saved results.
 Validation uses `prepare_aim2_validation()`, `run_aim2_validation()` and
 `read_aim2_validation()`. 

@@ -27,7 +27,7 @@ run_calibration_grid_coverage_tests <- function() {
     experimental_prior = c(1, 1), control_prior = c(4.5, 5.5),
     theta_L = .10, eta_grid = c(.90, 1), theta_U_grid = c(.999, 1),
     candidates = 1L, p0 = .45, p1 = .60, alpha_star = .05,
-    manuscript_commit = "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb",
+    manuscript_commit = "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf",
     grid_scope = "debug_subgrid")
   preparation <- prepare_calibration_candidates(config)
   check(isTRUE(validate_calibration_preparation(preparation)),

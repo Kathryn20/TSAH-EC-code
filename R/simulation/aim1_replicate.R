@@ -1,4 +1,4 @@
-# One fixed-input four-method replicate. No outer simulation/calibration loop.
+# One fixed-input primary or sensitivity replicate. No outer simulation/calibration loop.
 # All method conduct is baseline-only; the common outcome layer is opened only
 # after all four conduct/lock decisions have completed.
 
@@ -36,7 +36,11 @@ aim1_make_outcome_bank <- function(data, truth, config, streams) {
   trial$u_E <- uniforms[, 1L]; trial$u_CC <- uniforms[, 2L]
   trial$Y_E <- as.integer(trial$u_E < trial$p_E)
   trial$Y_CC <- as.integer(trial$u_CC < trial$p_CC)
-  historical$p <- stats::plogis(truth$beta0 + linear(historical))
+  historical_logit <- truth$beta0 + linear(historical)
+  if (!is.null(config[["historical_logit_shift"]])) {
+    historical_logit <- historical_logit + config$historical_logit_shift
+  }
+  historical$p <- stats::plogis(historical_logit)
   historical$u <- with_prototype_rng(streams$historical_outcomes, stats::runif(nrow(historical)))
   historical$Y <- as.integer(historical$u < historical$p)
   payload <- list(trial = trial, historical = historical,
@@ -89,13 +93,26 @@ aim1_apply_outcomes <- function(implementation, bank, config) {
   context <- new.env(parent = emptyenv())
   tryCatch({
     context$data <- generate_prototype_data(config, streams$shared, audit)
+    sensitivity <- config[["aim1_sensitivity"]]
+    if (identical(sensitivity, "mild_baseline_shift")) {
+      context$data$trial_candidates$X5 <- context$data$trial_candidates$X5 + config$stage2_x5_mean
+      context$data$truth <- .aim1_apply_sensitivity_truth(context$data$truth, sensitivity)
+    }
     if (!isTRUE(all.equal(context$data$truth, task$truth, tolerance = 1e-12))) {
       stop("Generated scenario truth differs from frozen Aim 1 truth.")
     }
+    if (!is.null(sensitivity)) {
+      audit_event(audit, "data", "aim1_sensitivity_applied",
+        list(sensitivity = sensitivity, controls = .aim1_sensitivity_profile(sensitivity),
+          stage2_truth = context$data$truth))
+    }
+    run_matching <- "matching" %in% plan$spec$methods
     context$support_plan <- plan_ec_information(context$data$stage1, context$data$historical,
-      config, streams$shared$planning_prediction, audit, capture_bank = TRUE)
-    context$matching_plan <- aim1_matching_plan(context$support_plan$planning_bank,
-      context$data$historical, config, audit)
+      config, streams$shared$planning_prediction, audit, capture_bank = run_matching)
+    if (run_matching) {
+      context$matching_plan <- aim1_matching_plan(context$support_plan$planning_bank,
+        context$data$historical, config, audit)
+    }
     context$initial_labels <- design_initial_allocation(config$M,
       context$support_plan$n_cc_plan, streams$shared$allocation_initial)
     c(list(config = config, streams = streams, shared_audit_events = audit$events), as.list(context))
@@ -107,9 +124,10 @@ aim1_apply_outcomes <- function(implementation, bank, config) {
 
 .aim1_conduct_all <- function(packet, plan, task) {
   config <- packet$config
-  implementations <- audits <- setNames(vector("list", 4L), .aim1_methods)
-  timings <- setNames(numeric(4L), .aim1_methods)
-  for (method in plan$spec$methods) {
+  methods <- plan$spec$methods
+  implementations <- audits <- setNames(vector("list", length(methods)), methods)
+  timings <- setNames(numeric(length(methods)), methods)
+  for (method in methods) {
     audit <- new_prototype_audit(config)
     audit_event(audit, "aim1", "shared_baselines_and_forecast_bound",
       list(packet_id = task$packet_id, method = method, outcomes_available = FALSE,
@@ -166,12 +184,22 @@ aim1_apply_outcomes <- function(implementation, bank, config) {
        analysis = analysis, audit = list(config = config, events = audit$events))
 }
 
-# Purpose: one scenario/setting/replicate, four method records and complete audit.
-# Inputs: frozen plan and declared task identity; no per-call scientific override.
-# Output: one shared packet plus four results/records. Existing output is refused;
-# outer-loop/resume controllers and final Table 3--7 exports are not added here.
+# Formal batches store the full frozen plan once in the user output root.
+.aim1_replicate_plan_identity <- function(plan) {
+  if (isTRUE(plan$test_only)) return(plan)
+  list(schema = "tsah_aim1_replicate_plan_reference_v1",
+       plan_id = plan$plan_id, signature = plan$signature)
+}
+
+# Purpose: one scenario/setting/replicate, configured method records and audit.
+# Inputs: frozen plan and declared task identity.
+# Output: one shared packet and its paired method results. Existing output is refused.
 run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
   validate_aim1_plan(plan)
+  .aim1_run_replicate(plan, setting_id, scenario_id, replicate_id)
+}
+
+.aim1_run_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
   task <- .aim1_task(plan, setting_id, scenario_id, replicate_id)
   root <- file.path(plan$spec$output_dir, task$task_id)
   root <- .complete_audit_directory(root, must_be_new = TRUE)
@@ -180,10 +208,11 @@ run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
   context$method_results <- list(); context$completed_methods <- character()
   stage <- "initialization"; current_method <- NA_character_
   started <- proc.time()[["elapsed"]]
-  method_status <- data.frame(method = .aim1_methods, status = "not_started", stringsAsFactors = FALSE)
+  methods <- plan$spec$methods
+  method_status <- data.frame(method = methods, status = "not_started", stringsAsFactors = FALSE)
   status_path <- file.path(root, "method_status.csv")
   utils::write.csv(method_status, status_path, row.names = FALSE)
-  .aim1_write_rds(plan, file.path(root, "plan.rds"))
+  .aim1_write_rds(.aim1_replicate_plan_identity(plan), file.path(root, "plan.rds"))
   utils::write.csv(plan$rng_schedule[plan$rng_schedule$task_id == task$task_id, ],
                    file.path(root, "rng_schedule.csv"), row.names = FALSE)
   tryCatch({
@@ -205,9 +234,12 @@ run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
     utils::write.csv(context$packet$data$historical, file.path(root, "historical_baselines.csv"), row.names = FALSE)
     utils::write.csv(context$packet$data$trial_candidates, file.path(root, "trial_candidate_baselines.csv"), row.names = FALSE)
     utils::write.csv(context$packet$support_plan$draws, file.path(root, "support_planning_draws.csv"), row.names = FALSE)
-    utils::write.csv(context$packet$matching_plan$draws, file.path(root, "matching_planning_draws.csv"), row.names = FALSE)
+    if ("matching" %in% methods) {
+      utils::write.csv(context$packet$matching_plan$draws,
+        file.path(root, "matching_planning_draws.csv"), row.names = FALSE)
+    }
     rows <- list()
-    for (method in plan$spec$methods) {
+    for (method in methods) {
       stage <- "final_analysis"; current_method <- method
       method_status$status[method_status$method == method] <- "analysis_started"
       utils::write.csv(method_status, status_path, row.names = FALSE)
@@ -239,17 +271,21 @@ run_aim1_replicate <- function(plan, setting_id, scenario_id, replicate_id) {
       task = task, method_records = records, shared_packet = context$packet,
       method_results = context$method_results, method_status = method_status,
       source = plan$source, runtime = plan$runtime,
-      elapsed_seconds = proc.time()[["elapsed"]] - started, test_only = TRUE,
-      calibration_status = "not_calibrated", validation_status = "not_performed", audit_path = root)
+      elapsed_seconds = proc.time()[["elapsed"]] - started, test_only = plan$test_only,
+      calibration_status = plan$calibration_status, validation_status = plan$validation_status,
+      audit_path = root)
+    if (!plan$test_only) result$validation_handoff <- plan$validation_handoff
     .aim1_write_rds(result, file.path(root, "replicate.rds"))
     utils::write.csv(records, file.path(root, "method_records.csv"), row.names = FALSE)
     .aim1_json(list(status = "completed", task_id = task$task_id,
-      independent_baseline_packets = 1L, method_stage2_executions = 4L,
+      independent_baseline_packets = 1L, method_stage2_executions = length(methods),
       shared_prediction_draws_generated = sum(context$packet$support_plan$draws$state != "not_generated"),
       stage1_outcomes_generated = FALSE, complete_two_stage_trials = 0L,
-      formal_simulation_executions = 0L, formal_calibration_executions = 0L,
+      formal_simulation_executions = as.integer(!plan$test_only), formal_calibration_executions = 0L,
       formal_validation_executions = 0L, elapsed_seconds = result$elapsed_seconds,
-      test_only = TRUE, selected_design = NULL), file.path(root, "run_status.json"))
+      test_only = plan$test_only, M_source = plan$M_source, validation_status = plan$validation_status,
+      validation_id = plan$validation_handoff$validation_id,
+      selected_design = plan$validation_handoff$frozen_design_id), file.path(root, "run_status.json"))
     files <- list.files(root, recursive = TRUE, full.names = TRUE)
     utils::write.csv(data.frame(file = substring(files, nchar(root) + 2L),
       bytes = file.info(files)$size, md5 = unname(tools::md5sum(files))),

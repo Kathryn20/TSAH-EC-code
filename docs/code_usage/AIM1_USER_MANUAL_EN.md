@@ -1,6 +1,9 @@
 # Simulation Aim 1
 
-Aim 1 fixes `x` and `M` and compares four Stage 2 methods. 
+Aim 1 compares four Stage 2 methods at a fixed Stage 1 response count and a
+common Stage 2 target. The 1111 manuscript uses `n_S=70`, `x=42`, and
+`n_H=300`. The Stage 2 target comes from the Aim 2 rule that passes independent
+validation.
 
 | Method | Planning | Recruitment and EC lock |
 |---|---|---|
@@ -12,131 +15,109 @@ Aim 1 fixes `x` and `M` and compares four Stage 2 methods.
 Within a replicate, methods share historical data and the candidate baseline
 sequence. All four methods complete baseline-only recruitment and any applicable
 EC lock before the common outcome bank is opened. Outcomes are paired by ID **and arm**; changed assignments
-need not yield the same Y.  EC usability
+need not yield the same Y. EC usability
 reviews use the simulation's DGP harmonization assumption.
 
 ## Load
-Install dependencies once if needed:
+
+Install the dependencies once with
+`install.packages(c("brglm2", "detectseparation", "jsonlite"))`.
+Keep the full source checkout together. In RStudio, select its
+`user/simulation_aim1.R` file.
 
 ```r
-install.packages(c("brglm2", "detectseparation", "jsonlite"))
-```
-
-Change `project` to the checkout's location; add any private library first:
-
-```r
-# Select user/simulation_aim1.R from the complete source project.
 entry <- file.choose()
 stopifnot(basename(entry) == "simulation_aim1.R")
-
-project <- dirname(dirname(normalizePath(entry)))
 source(entry)
 ```
 
-Loading defines interfaces only; it generates no patients and runs no tests or
-pilots. Aim 1 uses repository sources. 
+## Prepare the primary comparison
 
-## Configure → prepare → run
-
-Choose a new output directory and a prespecified seed not reserved by another
-task. Collect applicable local/server schedule CSVs; only supplied files are
-checked, and each must contain `rng_state`. For example, after copying schedules
-into a registry directory:
-
-```r
-registry <- path.expand("~/tsahec_runs/prior_rng")
-prior_csv <- list.files(
-  registry, pattern = "^(rng_schedule|rng_streams)[.]csv$",
-  recursive = TRUE, full.names = TRUE
-)
-# Confirm this list includes the applicable local and server reservations.
-prior_csv
-```
-
-An empty list checks no previous schedules; it is appropriate only when there
-are no applicable reservations. The seed below is an example. 
+Supply the directory of a completed, passing **formal** Aim 2 validation and an
+unused seed. Keep the original validation workflow, source files and R runtime
+accessible. The handoff checks the validation records and bounds, resolves the frozen rule,
+and looks up `M(42)`. The plan uses `R=2000` packets per overlap and scenario,
+with `B=B_boot=1000` and all four methods paired in each packet. Use a fresh output
+directory and supply any additional RNG schedules applicable to the new task.
 
 ```r
-cfg <- aim1_config(
-  output_dir = "~/tsahec_runs/aim1/example01",
-  master_seed = 2026110607L,
-  manuscript_commit = "f7494c47be9e8f1caee6365d8affeedfb35d93d6",
-  x = 41L, M = 140L, n_H = 230L,
-  scenario_ids = "H1", R = 1L, lambda = .50,
-  B = 100L, B_boot = 100L,
-  prior_rng_schedule_files = prior_csv
+cfg <- aim1_validated_config(
+  validation_dir = "~/tsahec_runs/validation01",
+  output_dir = "~/tsahec_runs/aim1_primary01",
+  master_seed = 2026111111L,
+  prior_rng_schedule_files = character() # Add any applicable prior schedule CSVs.
 )
 plan_dir <- prepare_aim1_user(cfg)
 ```
 
-Preparation checks inputs and saves the plan, task list, truth and named RNG
-states. 
-The following call starts execution:
+Preparation freezes inputs and schedules. The next call starts the simulations.
 
 ```r
-result <- run_aim1_user(plan_dir)
+primary <- run_aim1_user(plan_dir)
 ```
 
-| Input | Meaning |
+For an engineering example, use `aim1_config()` with a supplied `M` and small
+budgets. That historical interface uses `n_S=68`, has test-only records, and
+can be used before a formal Aim 2 validation is available.
+
+## Prespecified sensitivities
+
+Choose one setting from `names(aim1_sensitivity_settings())`. Each sensitivity
+uses the same validated target, moderate overlap, both response scenarios by
+default, and the manuscript budgets.
+
+| Setting | Change |
 |---|---|
-| `x`, `M` | Supplied Stage 1 response count and positive Stage 2 E/control-information target; M is not total Stage 2 enrollment |
-| `n_H`, `lambda` | Historical candidate count and aligned-mixture fraction; primary n_H=230, while 280 remains exploratory |
-| `scenario_ids` | Stable primary H0: p_E=p_C=.45, ATE=0; H1: p_E=.60, p_C=.45, ATE=.15. Use `c("H0", "H1")` for both |
-| `R` | Packets per scenario; each packet runs all four methods. R=10 with both scenarios gives 20 packets / 80 method analyses |
-| `B`, `B_boot` | Predictive cohorts in the shared planning bank; requested bootstrap draws per analysis branch |
-| `master_seed`, prior schedules | Prespecified root seed and component-state reuse checks against supplied CSVs |
-| `manuscript_commit` | Manuscript reference matching the run's scientific specification, retained in the plan |
+| `mild_baseline_shift` | Shift the Stage 2 mean of `X5` to 0.10. Recompute Stage 2 risks and ATE from the fixed outcome coefficients. Compare Support and Planning-only for Table 7. |
+| `kappa_030`, `kappa_070` | Use an operational checkpoint fraction of 0.30 or 0.70. |
+| `no_truncation` | Use untruncated source-odds weights. |
+| `omit_x5` | Omit `X5` from planning, operational and final Source PS fits, including bootstrap refits. |
+| `historical_minus_020`, `historical_plus_020` | Add −0.20 or +0.20 to the historical outcome logit. |
+| `rho_min_025` | Raise the minimum concurrent-control fraction to 0.25. |
 
-
-## Read the output
+The other sensitivities run Support. Use a separate output directory and an
+unused seed for each plan.
 
 ```r
-result$task_status
-result$method_records[, c(
-  "method", "planning_ess", "n_cc_plan", "n_e_final", "n_cc_final",
-  "ess_op", "ess_lock", "final_ec_ess", "N2", "ate", "se",
-  "ci_lower", "ci_upper", "ci_available", "phi2", "analysis_status"
-)]
+shift <- aim1_validated_config(
+  validation_dir = "~/tsahec_runs/validation01",
+  output_dir = "~/tsahec_runs/aim1_shift01",
+  master_seed = 2026111112L,
+  sensitivity = "mild_baseline_shift",
+  prior_rng_schedule_files = file.path(plan_dir, "rng_schedule.csv")
+)
+shift_dir <- prepare_aim1_user(shift)
+# Run when ready: shifted <- run_aim1_user(shift_dir)
 ```
 
-| Location under `plan_dir` | Contents |
-|---|---|
-| `user_plan.rds`, `user_context.rds`, `rng_schedule.csv` | Frozen inputs/tasks, entry identity and RNG schedule |
-| `task_status.csv` | Status of every requested packet |
-| `method_records.csv` | Combined method rows, written only after all packets complete |
+## Read and export results
 
+`task_status.csv` tracks every requested packet. `method_records.csv` contains
+the completed method rows, with recruitment, planning/operational/final ESS,
+ATE, bootstrap SE, both CI levels, decision, and fallback status. The run
+directory also retains the plan and RNG schedule.
 
-Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
-`final_weights.csv`, `bootstrap_draws.csv` and `outcome_pairing.csv`. 
-| Fields | Interpretation |
-|---|---|
-| `planning_ess`, `n_cc_plan` | Forecast EC information and initial CC target |
-| `ess_op`, `ess_lock`, `final_ec_ess` | Checkpoint, membership-lock and final-analysis EC information |
-| `delta_ess`, `ess_below_plan` | Operational minus planning ESS, and whether that paired difference is negative; only applicable to Support/Matching |
-| `N2`, `saved_n_vs_rct`, `saving_pct_vs_rct` | Stage 2 enrollment n_E+n_CC; savings 2M−N2 and 100(1−N2/(2M)). Stage 1 and historical patients are excluded |
-| `ate`, `se` | Risk-difference estimate and bootstrap SE |
-| `ci_lower`, `ci_upper`, `ci_level`, `ci_covers_truth` | Primary two-sided **95% Wald CI**, its recorded level and truth coverage |
-| `ci90_lower`, `ci90_upper`, `ci90_covers_truth` | Supporting two-sided **90% Wald CI** and its truth coverage |
-| `p_one_sided`, `phi2` | One-sided p-value and comparative decision; phi2=1 indicates rejection |
-| `analysis_status`, `ci_available`, `fallback_reason` | Analysis/inference status, interval availability and reason for EC non-use or fallback |
+Use both saved files for Tables 3–7 so denominators come from the requested
+tasks. Include the mild-shift files with the primary files to populate Table 7.
 
-EC methods retain whole-analysis CC-only fallback: a hybrid numerical/inference
-failure causes recomputation of the CC-only point estimate and complete bootstrap.
-Failed hybrid draws are retained. 
-If CC-only inference is also unavailable, `analysis_status="no_valid_inference"`,
-phi2=0 and SE/CI/p are missing; this is distinct from valid non-rejection.
+```r
+export_aim1_tables(
+  method_records = rbind(primary$method_records, shifted$method_records),
+  task_status = rbind(primary$task_status, shifted$task_status),
+  output_dir = "~/tsahec_runs/aim1_tables01"
+)
+```
 
-One row represents one method in one packet. Summaries retain requested task counts and
-disclose evaluable counts. Primary coverage uses valid 95% Wald intervals, and CI
-availability uses requested packets per method/scenario. The Stage 2 test uses
-the prespecified one-sided level `alpha_star=.05`. The four paired methods are not four
-independent replicates.
+The CSVs retain H0 and H1 separately. The single RCT display row per scenario
+in Tables 5–6 uses the moderate-overlap run; the enrollment reference remains
+`2*M` in every overlap setting. `status.csv` records which manuscript cells
+were requested and completed.
 
-## Current scope
+Primary coverage uses valid 95% Wald intervals, including CC-only results.
+Availability and Stage 2 rejection use the requested denominator. Bias is
+estimated ATE minus the scenario truth, in percentage points. Recruitment
+savings use `2*M - (n_E+n_CC)`. ESS forecast error uses the paired operational
+minus planning ESS when both are available. The auxiliary 90% interval aligns
+with the one-sided 0.05 Stage 2 decision.
 
-Runs are stable-baseline `supplied_debug` evaluations. Qualified Aim 2 M handoff,
-the shifted-baseline scenario. Fixed-input Stage 2 rejection performance does not certify complete-design calibration. 
-
-Core path: `prepare_aim1_plan()` → `run_aim1_replicate()` → shared packet →
-four outcome-blind conduct paths → ID/arm outcomes → `analyze_locked_stage2()` →
-`aim1_method_record()`. See the [function/file map](CORE_CODE_MAP.md).
+See the [core function map](CORE_CODE_MAP.md) for implementation locations.

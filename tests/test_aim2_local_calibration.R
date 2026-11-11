@@ -46,7 +46,7 @@ run_aim2_local_calibration_tests <- function() {
         "the explicit M grid, threshold grid and two screening targets are retained")
   check(length(full$M_range) == 100L &&
           length(full$eta_grid) * length(full$theta_U_grid) == 40L &&
-          identical(full$manuscript_commit, "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb"),
+          identical(full$manuscript_commit, "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf"),
         "the 40-pair default search records the current Overleaf source")
   check(!file.exists(default_path) && identical(.Random.seed, original_rng),
         "constructing a configuration creates no output and consumes no RNG")

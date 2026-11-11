@@ -132,12 +132,21 @@ aim1_method_record <- function(plan, task, method, config, method_result, elapse
   se <- num(a$se, "se")
   lower <- num(a$ci_lower, "ci_lower")
   upper <- num(a$ci_upper, "ci_upper")
+  # Historical analysis objects stored the decision-aligned interval without a level.
+  ci_level <- num(first(a$ci_level, 1 - 2 * config$alpha_star), "ci_level")
+  if (is.na(ci_level) || ci_level <= 0 || ci_level >= 1 ||
+      (identical(plan$test_only, FALSE) && ci_level != .95)) {
+    stop("Invalid primary CI level for the Aim 1 record.", call. = FALSE)
+  }
+  half_width_90 <- if (ci_available) stats::qnorm(.95) * se else NA_real_
+  lower_90 <- num(first(a$ci90_lower, estimate - half_width_90), "ci90_lower")
+  upper_90 <- num(first(a$ci90_upper, estimate + half_width_90), "ci90_upper")
   p_one_sided <- num(a$p_one_sided, "p_one_sided")
-  if (ci_available && (anyNA(c(estimate, se, lower, upper, p_one_sided)) ||
-      se <= 0 || lower > upper || p_one_sided < 0 || p_one_sided > 1)) {
+  if (ci_available && (anyNA(c(estimate, se, lower, upper, lower_90, upper_90, p_one_sided)) ||
+      se <= 0 || lower > upper || lower_90 > upper_90 || p_one_sided < 0 || p_one_sided > 1)) {
     stop("Valid-CI analysis is missing valid inference values.", call. = FALSE)
   }
-  if (!ci_available && any(!is.na(c(se, lower, upper, p_one_sided)))) {
+  if (!ci_available && any(!is.na(c(se, lower, upper, lower_90, upper_90, p_one_sided)))) {
     stop("No-valid-inference result must not expose partial inference values.", call. = FALSE)
   }
   final_ess <- if (is_rct || branch == "cc_only") NA_real_ else num(a$ess_final, "final_ec_ess")
@@ -171,20 +180,30 @@ aim1_method_record <- function(plan, task, method, config, method_result, elapse
   if (is.na(runtime) || runtime < 0) stop("Runtime must be observed and nonnegative.", call. = FALSE)
   screened <- first(im$screened_ids, op$screened_ids)
   eligible <- if (is_rct) NA else flag(first(im$ec_eligible, op$ec_eligible), "ec_eligible")
+  handoff <- plan$validation_handoff
+  sensitivity <- chr(plan$spec$sensitivity, "sensitivity")
+  baseline_profile <- plan$spec$settings[[task$setting_id]]$baseline_profile
+  if (is.null(baseline_profile)) baseline_profile <- "stable"
   row <- list(
     plan_id = chr(plan$plan_id, "plan_id"), task_id = chr(task$task_id, "task_id"),
     packet_id = chr(task$packet_id, "packet_id"), setting_id = chr(task$setting_id, "setting_id"),
     scenario_id = chr(task$scenario_id, "scenario_id"),
     replicate_id = int(task$replicate_id, "replicate_id"), lambda = num(task$lambda, "lambda"),
+    baseline_profile = baseline_profile, sensitivity = sensitivity,
     method = method, manuscript_commit = chr(first(plan$source$manuscript_commit,
       config$manuscript_commit), "manuscript_commit"),
     n_S = int(config$n_S, "n_S"), x = int(config$x, "x"), M = M,
     n_H = int(config$n_H, "n_H"), B = int(config$B, "B"), B_boot = int(config$B_boot, "B_boot"),
     alpha_star = num(config$alpha_star, "alpha_star"),
-    run_type = "aim1_fixed_input_debug", test_only = TRUE,
+    run_type = chr(first(config$run_type, "aim1_fixed_input_debug"), "run_type"),
+    test_only = flag(first(plan$test_only, TRUE), "test_only"),
     M_source = chr(first(plan$M_source, plan$spec$M_source, "supplied_debug"), "M_source"),
     calibration_status = chr(first(plan$calibration_status, "not_calibrated"), "calibration_status"),
     validation_status = chr(first(plan$validation_status, "not_performed"), "validation_status"),
+    validation_id = chr(handoff$validation_id, "validation_id"),
+    frozen_design_id = chr(handoff$frozen_design_id, "frozen_design_id"),
+    calibration_id = chr(handoff$calibration_id, "calibration_id"),
+    rule_id = chr(handoff$rule_id, "rule_id"),
     execution_status = "completed",
     runtime_seconds = runtime, audit_path = chr(audit_path, "audit_path"),
     audit_hash = chr(audit_hash, "audit_hash"),
@@ -225,8 +244,10 @@ aim1_method_record <- function(plan, task, method, config, method_result, elapse
     estimation_error = if (!is.na(estimate) && !is.na(true_ate)) estimate - true_ate else NA_real_,
     se = se, se_available = !is.na(se) && se > 0,
     ci_lower = lower, ci_upper = upper,
-    ci_level = 1 - 2 * config$alpha_star, ci_available = ci_available,
+    ci_level = ci_level, ci_available = ci_available,
     ci_covers_truth = if (ci_available && !is.na(true_ate)) lower <= true_ate && upper >= true_ate else NA,
+    ci90_lower = lower_90, ci90_upper = upper_90,
+    ci90_covers_truth = if (ci_available && !is.na(true_ate)) lower_90 <= true_ate && upper_90 >= true_ate else NA,
     p_one_sided = p_one_sided, phi2 = phi2, decision_known = TRUE,
     decision_state = if (!ci_available) "known_no_valid_inference" else if (phi2 == 1L) "known_positive" else "known_non_rejection",
     analysis_branch = branch, analysis_status = status,

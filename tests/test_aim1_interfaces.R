@@ -186,7 +186,9 @@ run_aim1_interface_tests <- function() {
   critical <- stats::qnorm(1 - config$alpha_star)
   fake_analysis <- list(analysis_branch = "hybrid", analysis_status = "hybrid",
     ci_available = TRUE, phi2 = 1L, estimate = .1234, se = .03,
-    ci_lower = .1234 - critical * .03, ci_upper = .1234 + critical * .03,
+    ci_lower = .1234 - stats::qnorm(.975) * .03,
+    ci_upper = .1234 + stats::qnorm(.975) * .03, ci_level = .95,
+    ci90_lower = .1234 - critical * .03, ci90_upper = .1234 + critical * .03,
     p_one_sided = stats::pnorm(.1234 / .03, lower.tail = FALSE),
     ess_final = 110, locked_ids = locked$id, fallback_reason = NA_character_,
     bootstrap = data.frame(branch = rep("hybrid", 100L), valid = TRUE))
@@ -214,12 +216,22 @@ run_aim1_interface_tests <- function() {
     !row$unresolved && row$ci_available && row$decision_state == "known_positive",
     "a completed debug method retains its evidence and decision labels")
 
+  check(row$ci_level == .95 && row$ci_lower == fake_analysis$ci_lower &&
+    row$ci_upper == fake_analysis$ci_upper && row$ci90_lower == fake_analysis$ci90_lower &&
+    row$ci90_upper == fake_analysis$ci90_upper && row$ci_covers_truth &&
+    row$ci90_covers_truth, "primary and supporting intervals retain their own endpoints and labels")
+  between_intervals <- task
+  between_intervals$truth$stage2_ate <- mean(c(row$ci90_upper, row$ci_upper))
+  coverage_row <- aim1_method_record(plan, between_intervals, "support", config, fake_result, .25)
+  check(coverage_row$ci_covers_truth && !coverage_row$ci90_covers_truth,
+    "the two coverage flags are evaluated against their respective endpoints")
+
   no_ci <- fake_result
   no_ci$analysis$analysis_branch <- "cc_only"
   no_ci$analysis$analysis_status <- "no_valid_inference"
   no_ci$analysis$ci_available <- FALSE
   no_ci$analysis$phi2 <- 0L
-  for (name in c("se", "ci_lower", "ci_upper", "p_one_sided", "ess_final"))
+  for (name in c("se", "ci_lower", "ci_upper", "ci90_lower", "ci90_upper", "p_one_sided", "ess_final"))
     no_ci$analysis[[name]] <- NA_real_
   no_ci$analysis$fallback_reason <- "deterministic_unit_no_valid_bootstrap"
   no_ci$analysis$bootstrap <- data.frame(branch = "cc_only", valid = FALSE)
@@ -227,7 +239,7 @@ run_aim1_interface_tests <- function() {
   check(!no_ci_row$ci_available && no_ci_row$phi2 == 0L &&
     no_ci_row$decision_state == "known_no_valid_inference" &&
     is.na(no_ci_row$final_ec_ess) && no_ci_row$final_fallback_used &&
-    is.na(no_ci_row$ci_covers_truth),
+    is.na(no_ci_row$ci_covers_truth) && is.na(no_ci_row$ci90_covers_truth),
     "terminal statistical inference failure stays explicit with undefined CI/ESS")
   unresolved <- no_ci
   unresolved$analysis$phi2 <- NA_integer_

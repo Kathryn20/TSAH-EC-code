@@ -3,6 +3,9 @@
 Aim 2 has two steps: **Calibration selects and freezes one complete M(x)
 rule. Independent validation evaluates that rule using fresh trials.**
 
+The formal profile follows Overleaf 1111 (commit `a64f4ae`). Open R in the
+root of the complete source checkout for the relative paths below.
+
 ## 1. Calibration
 
 **Inputs and operation**
@@ -85,7 +88,7 @@ MC bounds use all requested trials, conservatively retaining unresolved decision
 
 Read the complete result with `read_aim2_calibration(plan_dir)`. The saved
 `calibration_output.rds` and `calibration_status.json` record qualification and
-execution counts. The workflow retains requested records, streams, checkpoints, timings and audits.For an existing task, `resume=TRUE` requires the original configuration, runtime and source version and skips completed checkpoints. Software errors save partial
+execution counts. The workflow retains requested records, streams, checkpoints, timings and audits. For an existing task, `resume=TRUE` requires the original configuration, runtime and source version and skips completed checkpoints. Software errors save partial
 results and stop.
 
 ## 2. Independent validation
@@ -136,8 +139,10 @@ Read `validation_output.rds`, `validation_summary.csv` and
 timings and audits remain in the workflow directory. Validation evaluates the
 frozen rule without searching or selecting again. 
 
-Use `export_table8()` with the original formal validation classification to report
-Table 8. After passing validation, a positive M(42) supplies the primary fixed
-input for Aim 1. Engineering fixture checks are isolated under
+Use `export_table8()` with the matching formal validation files
+`workflow/trial_records.csv` and `workflow/classification.json` to report
+Table 8. For the fixed-input comparison, pass the saved validation directory to
+`aim1_validated_config()`. The handoff requires passing validation and a
+positive M(42). See the [Aim 1 manual](AIM1_USER_MANUAL_EN.md). Engineering fixture checks are isolated under
 [`development/debug/`](../../development/debug/); they retain test-only labels
 and do not substitute for formal calibration or independent validation.

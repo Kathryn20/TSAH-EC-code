@@ -28,15 +28,15 @@ run_manuscript_formal_profile_tests <- function() {
 
   current <- design_reference_parameters()
   legacy <- design_reference_parameters("legacy_20261026")
-  check(identical(current$manuscript_commit, "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb") &&
+  check(identical(current$manuscript_commit, "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf") &&
           current$n_S == 70L && current$r_L == 20L && current$r_U == 50L && current$n_H == 300L,
-        "the current source and Stage 1/history settings match manuscript1110")
+        "the current source and Stage 1/history settings match manuscript 1111")
   check(identical(current$candidates, 101:200) &&
           identical(current$eta_range, (90:99)/100) &&
           identical(current$theta_U_range, c(.50,.60,.70,.80)) &&
           identical(current$experimental_prior, c(1,1)) &&
           identical(current$control_prior, c(4.5,5.5)),
-        "the current complete search grid and priors match manuscript1110")
+        "the current complete search grid and priors match manuscript 1111")
   check(length(current$eta_range)*length(current$theta_U_range) == 40L &&
           current$x_for_aim1 == 42L && is.null(current$eta) &&
           is.null(current$theta_U) && is.null(current$M) &&
@@ -51,6 +51,12 @@ run_manuscript_formal_profile_tests <- function() {
   check(identical(.production_reference_parameters(current$manuscript_commit), current) &&
           identical(.production_reference_parameters(legacy$manuscript_commit), legacy),
         "production resolves the current and historical sources separately")
+  historical_1110 <- design_reference_parameters("manuscript_1110")
+  check(identical(historical_1110$manuscript_commit, "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb") &&
+          identical(.production_reference_parameters(historical_1110$manuscript_commit), historical_1110) &&
+          identical(historical_1110[names(historical_1110) != "manuscript_commit"],
+                    current[names(current) != "manuscript_commit"]),
+        "the 1110 profile is still recognized under its own revision")
   rejects(design_reference_parameters("unknown"), "unknown reference profiles stop")
   rejects(.production_reference_parameters("unknown"), "unknown manuscript sources stop")
   rejects(.production_reference_parameters(NULL), "a missing manuscript source stops")
