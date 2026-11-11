@@ -32,9 +32,3 @@ implementation. Public function names and loader entry paths are retained;
 implementation files are now grouped by responsibility. See the
 [migration table](docs/code_usage/CODE_MIGRATION_20261106.md).
 
-The [package API plan](docs/code_usage/PACKAGE_API_PLAN.md) describes the future
-build inventory. Source updates do not rebuild/install the package or update
-an active server deployment.
-
-The [1110 manuscript/code audit](docs/code_review/MANUSCRIPT_CODE_AUDIT_1110_ZH.md)
-records current parameter/method checks, fixes and execution limits.
