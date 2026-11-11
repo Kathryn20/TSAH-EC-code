@@ -52,15 +52,6 @@ The constructor supplies the remaining defaults below.
 | DGP | Stable trial baselines; historical pool `n_H=300`, mixture `lambda=.50`; six fixed `beta_X` coefficients |
 | Numerical budget | R per mapping per scenario; B prediction draws per trial; B_boot bootstrap resamples per analysis |
 
-M fixes the Stage 2 E enrollment target and control-information target. EC
-planning and recruitment determine actual CC enrollment. The manuscript source
-is Overleaf commit `3d0b1ae7003dbf4a1f31d1f49696b991903c23bb`.
-
-`local_debug` supports R<=20, B<=50 and B_boot<=100. Its outputs remain
-`test_only=TRUE`, `calibration_status="not_calibrated"` and
-`validation_status="not_performed"`. A small workflow result cannot supply a
-qualified validation rule.
-
 For formal calibration, retain the complete manuscript profile and explicitly
 set its budget and mode. The following run call starts formal execution when
 invoked; preparation alone generates no patients:
