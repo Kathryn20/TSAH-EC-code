@@ -114,7 +114,9 @@ Each method directory also has `trial_completed.csv`, `locked_ec_ids.csv`,
 | `ess_op`, `ess_lock`, `final_ec_ess` | Checkpoint, membership-lock and final-analysis EC information |
 | `delta_ess`, `ess_below_plan` | Operational minus planning ESS, and whether that paired difference is negative; only applicable to Support/Matching |
 | `N2`, `saved_n_vs_rct`, `saving_pct_vs_rct` | Stage 2 enrollment n_E+n_CC; savings 2M−N2 and 100(1−N2/(2M)). Stage 1 and historical patients are excluded |
-| `ate`, `se`, `ci_lower`, `ci_upper` | Risk-difference estimate, bootstrap SE and two-sided **90% Wald CI** at alpha_star=.05; `ci_level` records the level |
+| `ate`, `se` | Risk-difference estimate and bootstrap SE |
+| `ci_lower`, `ci_upper`, `ci_level`, `ci_covers_truth` | Primary two-sided **95% Wald CI**, its recorded level and truth coverage |
+| `ci90_lower`, `ci90_upper`, `ci90_covers_truth` | Supporting two-sided **90% Wald CI** and its truth coverage |
 | `p_one_sided`, `phi2` | One-sided p-value and comparative decision; phi2=1 indicates rejection |
 | `analysis_status`, `ci_available`, `fallback_reason` | Analysis/inference status, interval availability and reason for EC non-use or fallback |
 
@@ -125,8 +127,9 @@ If CC-only inference is also unavailable, `analysis_status="no_valid_inference"`
 phi2=0 and SE/CI/p are missing; this is distinct from valid non-rejection.
 
 One row represents one method in one packet. Summaries retain requested task counts and
-disclose evaluable counts; CI coverage uses valid intervals, while CI availability
-uses requested packets per method/scenario. The four paired methods are not four
+disclose evaluable counts. Primary coverage uses valid 95% Wald intervals, and CI
+availability uses requested packets per method/scenario. The Stage 2 test uses
+the prespecified one-sided level `alpha_star=.05`. The four paired methods are not four
 independent replicates.
 
 ## Current scope

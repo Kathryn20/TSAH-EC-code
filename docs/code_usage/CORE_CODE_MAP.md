@@ -45,10 +45,11 @@ production evidence controller in explicit `formal_calibration` mode. Validation
 receives the qualified frozen output in a separate task. Loading user entries
 executes no tests or historical fixture builders.
 
-The manuscript interval is `100*(1-2*alpha_star)%`: a 90% Wald interval when
-`alpha_star=.05`. The one-sided comparative decision uses the same critical
-value. Historical audits and deployed copies retain their recorded interval
-levels.
+Section 6.3 reports a two-sided 95% Wald interval using `qnorm(.975)`.
+The one-sided comparative decision uses `qnorm(1-alpha_star)`. The supporting
+90% Wald interval uses `qnorm(.95)`, which is the decision threshold when
+`alpha_star=.05`. Historical audits and deployed copies retain their recorded
+interval levels.
 
 `prototype_config()` retains historical debug defaults for compatibility. Current
 primary settings come from `design_reference_parameters()` and explicit plans;

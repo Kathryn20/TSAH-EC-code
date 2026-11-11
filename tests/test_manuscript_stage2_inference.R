@@ -32,23 +32,25 @@ run_manuscript_stage2_inference_tests <- function() {
   for (alpha in c(.05, .10)) {
     config$alpha_star <- alpha
     result <- analyze(trial, external, config, streams, ec_eligible = FALSE)
-    expected <- .125 + c(-1, 1) * stats::qnorm(1 - alpha) * .07
+    expected <- .125 + c(-1, 1) * stats::qnorm(.975) * .07
     check(identical(result$estimate, .125) && identical(result$se, .07),
           "the handwritten point estimate and fixed SE are retained")
     check(isTRUE(all.equal(c(result$ci_lower, result$ci_upper), expected,
                            tolerance = 1e-14)),
-          "the primary interval uses z_(1-alpha_star)")
-    check(identical(result$ci_level, 1 - 2 * alpha),
-          "reported confidence level is 1-2*alpha_star")
-    check(identical(result$phi2, as.integer(result$ci_lower > 0)) &&
+          "the primary interval uses z_0.975 at both decision thresholds")
+    check(identical(result$ci_level, .95),
+          "reported confidence level is 95 percent")
+    check(result$ci_lower < 0 && result$ci_upper > 0 &&
+            identical(result$phi2, 1L) &&
+            identical(result$phi2, as.integer(result$z > stats::qnorm(1 - alpha))) &&
             abs(result$p_one_sided - stats::pnorm(.125/.07, lower.tail = FALSE)) < 1e-14,
-          "positive lower bound and one-sided decision agree")
+          "the one-sided test can reject when the 95 percent interval contains zero")
     check(isTRUE(all.equal(c(result$ci90_lower, result$ci90_upper),
             .125 + c(-1, 1) * stats::qnorm(.95) * .07, tolerance = 1e-14)),
-          "existing explicit 90 percent aliases remain compatible")
+          "supporting 90 percent intervals retain their endpoints")
   }
   check(.125 - stats::qnorm(.95) * .07 > 0 && .125 - stats::qnorm(.975) * .07 < 0,
-        "the fixture distinguishes the manuscript interval from the old 95 percent interval")
+        "the fixture distinguishes the supporting 90 percent and primary 95 percent intervals")
   check(calls == 2L && identical(RNGkind(), kind_before) &&
           identical(exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE), had_seed) &&
           (!had_seed || identical(get(".Random.seed", envir = .GlobalEnv), seed_before)),
