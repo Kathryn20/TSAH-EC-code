@@ -78,9 +78,9 @@ default, and the manuscript budgets.
 The other sensitivities run Support. Use a separate output directory and an
 unused seed for each plan.
 
-At each lock-timing fraction, a replicate with both H0 and H1 requested shares
-its baselines, predictive draws, and allocation. Each scenario generates its
-own outcomes and bootstrap samples.
+For `kappa_030` and `kappa_070`, H0 and H1 within the same replicate share
+baseline data, predictive draws, allocation, recruitment, and the EC lock.
+Each scenario generates its own outcomes and bootstrap samples.
 
 ```r
 shift <- aim1_validated_config(
@@ -113,13 +113,16 @@ export_aim1_tables(
 ```
 
 For the supplementary lock-timing table, include both lock-timing runs in the
-same export. `lock_timing.csv` summarizes shared conduct once per paired
-replicate at each fraction. A pair contributes conduct when either scenario
-has a completed record. The table reports how many pairs completed both
-scenarios and gives final ESS and its evaluable count separately for H0 and H1.
-Use `sensitivity.csv` for scenario-specific inference and final CC enrollment.
-Legacy independent records and single-scenario runs have no paired conduct
-summary.
+same export. `lock_timing.csv` has one row per fraction. It counts each pair
+once for operational ESS, discrepancies relative to planning ESS, recruitment
+(including top-up and savings), checkpoint and EC lock. A pair contributes
+when either scenario has a completed record. The CSV also reports how many
+pairs completed both scenarios.
+
+Final ESS is reported separately for H0 and H1, with its mean, SD, and
+evaluable count based on available values. Use `sensitivity.csv` for Stage 2
+inference and final CC enrollment by scenario. Legacy independent records and
+single-scenario runs have no paired summary.
 
 Tables 3–7 retain H0 and H1 separately. The single RCT display row per scenario
 in Tables 5–6 uses the moderate-overlap run; the enrollment reference remains
