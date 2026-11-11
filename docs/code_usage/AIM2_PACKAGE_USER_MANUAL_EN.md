@@ -134,8 +134,7 @@ cannot replace the required rule. Read a stopped result with
 Read `validation_output.rds`, `validation_summary.csv` and
 `validation_status.json`. Requested records, independent streams, checkpoints,
 timings and audits remain in the workflow directory. Validation evaluates the
-frozen rule without searching or selecting again. An original interrupted task
-can resume; changes to rules, budget, sources or seed require a new task.
+frozen rule without searching or selecting again. 
 
 Use `export_table8()` with the original formal validation classification to report
 Table 8. After passing validation, a positive M(42) supplies the primary fixed
