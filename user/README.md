@@ -29,7 +29,3 @@ Validation uses `prepare_aim2_validation()`, `run_aim2_validation()` and
 `R/design/` contains trial rules and analysis methods, including predictive draws,
 randomization and bootstrap. `R/simulation/` contains virtual-patient generation,
 Stage 2 and complete-trial execution, and user controllers.
-
-These entries load interface definitions without automatically running tests
-or pilots. Follow the function map when reviewing the implementation; routine
-users do not need the development files, tests or historical audits.
