@@ -54,7 +54,7 @@ The constructor supplies the remaining defaults below.
 
 For formal calibration, retain the complete manuscript profile and explicitly
 set its budget and mode. The following run call starts formal execution when
-invoked; preparation alone generates no patients:
+invoked:
 
 ```r
 formal_input <- calibration_input
