@@ -68,15 +68,11 @@ formal_dir <- prepare_aim2_calibration(formal_input, mode = "formal_calibration"
 calibration <- run_aim2_calibration(formal_dir)
 ```
 
-Each complete trial jointly generates Stage 1 X/Y, applies the gate and looks up
+Each complete trial jointly generates Stage 1 data, applies the gate and looks up
 M at its realized x. For M>0 it executes EC planning, recruitment, reassessment,
 EC lock, CC top-up and the final Stage 2 ATE test. Overall pi+ combines the early
 benchmark-positive and Stage 2 comparative-positive paths, each counted once.
 MC bounds use all requested trials, conservatively retaining unresolved decisions.
-Qualifying mappings are ranked by H1 mean new enrollment, then higher pi1+,
-smaller maximum M, smaller mean M including zeros, and ascending eta/theta_U.
-
-**Outputs**
 
 | Result field | Saved file or meaning |
 |---|---|
