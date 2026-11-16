@@ -28,15 +28,15 @@ run_manuscript_formal_profile_tests <- function() {
 
   current <- design_reference_parameters()
   legacy <- design_reference_parameters("legacy_20261026")
-  check(identical(current$manuscript_commit, "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf") &&
+  check(identical(current$manuscript_commit, "477eec39a34b0099c05dc3c0a0e1c1dd83cebe76") &&
           current$n_S == 70L && current$r_L == 20L && current$r_U == 50L && current$n_H == 300L,
-        "the current source and Stage 1/history settings match manuscript 1111")
-  check(identical(current$candidates, 101:200) &&
+        "the current source and Stage 1/history settings match the revised manuscript")
+  check(identical(current$candidates, 155:200) &&
           identical(current$eta_range, (90:99)/100) &&
           identical(current$theta_U_range, c(.50,.60,.70,.80)) &&
           identical(current$experimental_prior, c(1,1)) &&
           identical(current$control_prior, c(4.5,5.5)),
-        "the current complete search grid and priors match manuscript 1111")
+        "the current complete search grid and priors match the revised manuscript")
   check(length(current$eta_range)*length(current$theta_U_range) == 40L &&
           current$x_for_aim1 == 42L && is.null(current$eta) &&
           is.null(current$theta_U) && is.null(current$M) &&
@@ -52,11 +52,17 @@ run_manuscript_formal_profile_tests <- function() {
           identical(.production_reference_parameters(legacy$manuscript_commit), legacy),
         "production resolves the current and historical sources separately")
   historical_1110 <- design_reference_parameters("manuscript_1110")
+  historical_1111 <- design_reference_parameters("manuscript_1111")
+  shared_fields <- setdiff(names(current), c("manuscript_commit", "candidates"))
   check(identical(historical_1110$manuscript_commit, "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb") &&
           identical(.production_reference_parameters(historical_1110$manuscript_commit), historical_1110) &&
-          identical(historical_1110[names(historical_1110) != "manuscript_commit"],
-                    current[names(current) != "manuscript_commit"]),
-        "the 1110 profile is still recognized under its own revision")
+          identical(historical_1111$manuscript_commit, "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf") &&
+          identical(.production_reference_parameters(historical_1111$manuscript_commit), historical_1111) &&
+          identical(historical_1110$candidates, 101:200) &&
+          identical(historical_1111$candidates, 101:200) &&
+          identical(historical_1110[shared_fields], current[shared_fields]) &&
+          identical(historical_1111[shared_fields], current[shared_fields]),
+        "historical 1110 and 1111 profiles retain their original grids and provenance")
   rejects(design_reference_parameters("unknown"), "unknown reference profiles stop")
   rejects(.production_reference_parameters("unknown"), "unknown manuscript sources stop")
   rejects(.production_reference_parameters(NULL), "a missing manuscript source stops")
@@ -85,7 +91,9 @@ run_manuscript_formal_profile_tests <- function() {
         "the complete current search specification passes its pure formal guard")
   check(isTRUE(.production_formal_search_config(legacy_search,formal_budget)),
         "the explicit historical search specification retains formal compatibility")
-  grid_changes <- list(candidates=100:200, theta_U_grid=c(.50,.80),
+  check(isTRUE(.production_formal_search_config(search_config(historical_1111), formal_budget)),
+        "the old 1111 search is accepted with its original provenance")
+  grid_changes <- list(candidates=101:200, theta_U_grid=c(.50,.80),
     eta_grid=(90:98)/100, control_prior=c(9,11), grid_scope="debug_subgrid",
     c0=.10, c1=.75, reference_c0=.05, max_shortlist=2L)
   for (name in names(grid_changes)) {
@@ -96,6 +104,9 @@ run_manuscript_formal_profile_tests <- function() {
   mixed_search <- current_search; mixed_search$manuscript_commit <- legacy$manuscript_commit
   rejects(.production_formal_search_config(mixed_search,formal_budget),
           "current numerical fields cannot be relabelled with historical provenance")
+  mixed_search$manuscript_commit <- historical_1111$manuscript_commit
+  rejects(.production_formal_search_config(mixed_search,formal_budget),
+          "the new grid cannot be relabelled with the old 1111 provenance")
   for (name in names(formal_budget)) {
     altered <- formal_budget; altered[[name]] <- 100L
     rejects(.production_formal_search_config(current_search,altered),

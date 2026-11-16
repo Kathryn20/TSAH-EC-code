@@ -39,14 +39,14 @@ run_aim2_local_calibration_tests <- function() {
           identical(full$experimental_prior, c(1, 1)) &&
           identical(full$control_prior, c(4.5, 5.5)) && identical(full$n_H, 300L),
         "the flat defaults contain the current Stage 1, prior and historical inputs")
-  check(identical(full$M_range, 101:200) && identical(full$eta_grid, (90:99) / 100) &&
+  check(identical(full$M_range, 155:200) && identical(full$eta_grid, (90:99) / 100) &&
           identical(full$theta_U_grid, c(.50, .60, .70, .80)) && full$max_shortlist == 3L &&
           full$null_max == .05 && full$alternative_min == .80 &&
           full$reference_null_max == .10 && full$reference_alternative_min == .80,
         "the explicit M grid, threshold grid and two screening targets are retained")
-  check(length(full$M_range) == 100L &&
+  check(length(full$M_range) == 46L &&
           length(full$eta_grid) * length(full$theta_U_grid) == 40L &&
-          identical(full$manuscript_commit, "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf"),
+          identical(full$manuscript_commit, "477eec39a34b0099c05dc3c0a0e1c1dd83cebe76"),
         "the 40-pair default search records the current Overleaf source")
   check(!file.exists(default_path) && identical(.Random.seed, original_rng),
         "constructing a configuration creates no output and consumes no RNG")
@@ -83,7 +83,7 @@ run_aim2_local_calibration_tests <- function() {
 
   raw <- list(n_S = 70L, r_L = 20L, r_U = 50L, p0 = .45, p1 = .60,
     experimental_prior = c(1, 1), control_prior = c(4.5, 5.5),
-    M_range = 101:200, eta_grid = (90:99) / 100, theta_U_grid = c(.50, .60, .70, .80),
+    M_range = 155:200, eta_grid = (90:99) / 100, theta_U_grid = c(.50, .60, .70, .80),
     max_shortlist = 3L, n_H = 300L, lambda = .50, kappa = .50,
     R_calibration = 5L, B = 50L, B_boot = 100L,
     null_max = .05, alternative_min = .80,
@@ -92,7 +92,7 @@ run_aim2_local_calibration_tests <- function() {
   checked_raw <- .aim2_calibration_inputs(raw)
   check(identical(checked_raw, checked_full),
         "a flat raw list and the public constructor resolve to identical inputs")
-  check(identical(checked_full$search_config$candidates, 101:200) &&
+  check(identical(checked_full$search_config$candidates, 155:200) &&
           identical(checked_full$search_config$theta_U_grid, c(.50, .60, .70, .80)),
         "the downstream search contract receives the full manuscript grids")
   check(!file.exists(default_path) && identical(.Random.seed, original_rng),

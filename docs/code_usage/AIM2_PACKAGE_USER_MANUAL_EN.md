@@ -3,7 +3,7 @@
 Aim 2 has two steps: **Calibration selects and freezes one complete M(x)
 rule. Independent validation evaluates that rule using fresh trials.**
 
-The formal profile follows Overleaf 1111 (commit `a64f4ae`). Open R in the
+The formal profile follows Overleaf commit `477eec3`. Open R in the
 root of the complete source checkout for the relative paths below.
 
 ## 1. Calibration
@@ -23,7 +23,7 @@ calibration_input <- aim2_calibration_config(
   p0 = .45, p1 = .60,
   experimental_prior = c(1, 1),
   control_prior = c(4.5, 5.5),
-  M_range = 101:200,
+  M_range = 155:200,
   eta_grid = (90:99) / 100,
   theta_U_grid = c(.50, .60, .70, .80),
   n_H = 300L, lambda = .50, kappa = .50,
@@ -48,7 +48,7 @@ The constructor supplies the remaining defaults below.
 | Reference scenarios | H0 E/C `.45/.45`; H1 `.60/.45`; x is generated in each complete trial |
 | Planning priors | E `Beta(1,1)`; C `Beta(4.5,5.5)` |
 | Planning thresholds | `eta_grid` defines posterior success; `theta_U_grid` is the required predictive probability; `theta_L=.10`  |
-| Search | `M_range=101:200`, eta `.90:.99`, theta_U `.50/.60/.70/.80`: 40 pairs; complete-vector deduplication, then at most three shortlisted mappings |
+| Search | `M_range=155:200`, eta `.90:.99`, theta_U `.50/.60/.70/.80`: 40 pairs with complete-vector deduplication and at most three shortlisted mappings |
 | Reference screening | `reference_null_max=.10`, `reference_alternative_min=.80` |
 | Hybrid MC acceptance | `null_max=.05`, `alternative_min=.80`; require `U0<=.05` and `L1>=.80` |
 | Downstream rules | Working six-main-effect Source PS, Normal prediction, support screening; `rho_min=.10`, `xi=.50`, `alpha_star=.05`, CC cap `M` |

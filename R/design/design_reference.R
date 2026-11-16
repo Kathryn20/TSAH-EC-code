@@ -1,20 +1,24 @@
 # Purpose: expose versioned manuscript design/search parameters.
 # Input: current profile, or explicit historical compatibility profile.
 # Output: a list with no chosen eta, theta_U, mapping, or calibrated M.
-# Source: 1111 manuscript, Overleaf a64f4ae, Sections 7.1/7.3 and S2.
+# Source: Overleaf 477eec3, Sections 7.1/7.3 and S2.
 # This deliberately does not replace the historical prototype_config(), and
 # does not implement the three config classes or a simulation scenario/DGP.
-design_reference_parameters <- function(profile = c("current", "legacy_20261026", "manuscript_1110")) {
+design_reference_parameters <- function(profile = c("current", "legacy_20261026",
+                                                     "manuscript_1110", "manuscript_1111")) {
   profile <- match.arg(profile)
   if (profile != "legacy_20261026") return(list(
     manuscript_project = "6a31e0df97c5bf29b22afaf8",
-    manuscript_commit = if (profile == "current") "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf" else
-      "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb",
+    manuscript_commit = switch(profile,
+      current = "477eec39a34b0099c05dc3c0a0e1c1dd83cebe76",
+      manuscript_1111 = "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf",
+      manuscript_1110 = "3d0b1ae7003dbf4a1f31d1f49696b991903c23bb"),
     status = "working_reference_not_calibrated",
     n_S = 70L, r_L = 20L, r_U = 50L, n_H = 300L,
     p0 = .45, p1 = .60,
     experimental_prior = c(1, 1), control_prior = c(4.5, 5.5),
-    candidates = 101:200, eta_range = (90:99) / 100,
+    candidates = if (profile == "current") 155:200 else 101:200,
+    eta_range = (90:99) / 100,
     theta_U_range = c(.50, .60, .70, .80), theta_L = .10,
     eta = NULL, theta_U = NULL, M = NULL,
     alpha_star = .05, kappa = .50, rho_min = .10, xi = .50,

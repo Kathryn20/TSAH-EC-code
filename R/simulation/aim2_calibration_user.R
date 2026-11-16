@@ -26,13 +26,13 @@
 aim2_calibration_config <- function(output_dir, seed = NULL, rng_registry_dir = NULL,
     n_S = 70L, r_L = 20L, r_U = 50L, p0 = .45, p1 = .60,
     experimental_prior = c(1, 1), control_prior = c(4.5, 5.5),
-    M_range = 101:200, eta_grid = (90:99) / 100, theta_U_grid = c(.50, .60, .70, .80),
+    M_range = 155:200, eta_grid = (90:99) / 100, theta_U_grid = c(.50, .60, .70, .80),
     max_shortlist = 3L, n_H = 300L, lambda = .50, kappa = .50,
     R_calibration = 5L, B = 50L, B_boot = 100L,
     null_max = .05, alternative_min = .80,
     theta_L = .10, rho_min = .10, xi = .50, alpha_star = .05,
     reference_null_max = .10, reference_alternative_min = .80,
-    manuscript_commit = "a64f4ae8c67f56280ae5b2b19fe07ad02ec7d5bf",
+    manuscript_commit = "477eec39a34b0099c05dc3c0a0e1c1dd83cebe76",
     beta_X = c(.02, .12, -.15, -.02, .28, -.08), calibration_seed = NULL) {
   if (!is.null(calibration_seed)) {
     if (!is.null(seed)) stop("Supply seed once.", call. = FALSE)

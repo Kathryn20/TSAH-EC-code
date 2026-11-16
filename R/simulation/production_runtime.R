@@ -81,7 +81,7 @@ make_production_component_streams <- function(master_seed, R, phase,
 }
 
 .production_reference_parameters <- function(manuscript_commit) {
-  for (profile in c("current", "manuscript_1110", "legacy_20261026")) {
+  for (profile in c("current", "manuscript_1111", "manuscript_1110", "legacy_20261026")) {
     ref <- design_reference_parameters(profile)
     if (identical(manuscript_commit, ref$manuscript_commit)) return(ref)
   }
