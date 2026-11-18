@@ -1,0 +1,31 @@
+{
+  "status": "prepared_locally_not_uploaded_not_submitted",
+  "deliverables": [
+    "prepare_aim1.sbatch",
+    "README_EN.md",
+    "EXTRA_PRIOR_SCHEDULES.txt",
+    "prior_rng/PROVENANCE.csv",
+    "two_existing_rng_schedule_copies",
+    "SHA256SUMS"
+  ],
+  "archive_sha256": "7adf844b39b3561cb4885c6047428365880810313de6ab465689ec84a4db697d",
+  "archive_bytes": 7129,
+  "payload_files": 7,
+  "existing_rng_reservations_copied": 64,
+  "new_RNG_states_allocated": 0,
+  "new_trials_or_bootstrap": 0,
+  "formal_Aim1_prepares": 0,
+  "R_processes": 0,
+  "RCC_accessed": false,
+  "Slurm_jobs_submitted": 0,
+  "old_deployment_archive_unchanged": true,
+  "published_files_unchanged": 50,
+  "shell_syntax_blocks_checked": 4,
+  "remaining_inputs": [
+    "genuine completed passing R4000validation",
+    "prespecified formal Aim1seed",
+    "exact original Validation R_LIBS_USER",
+    "other newer applicable schedules, if any"
+  ],
+  "supplement_and_main_checksums_checked_by_prepare_template": true
+}
