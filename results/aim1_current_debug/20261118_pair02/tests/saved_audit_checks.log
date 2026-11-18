@@ -1,0 +1,2 @@
+PASS: saved debug plan, two packet audits and all invariant checks.
+No patient generation, model fitting, bootstrap, trial or RNG calls performed by this verifier.

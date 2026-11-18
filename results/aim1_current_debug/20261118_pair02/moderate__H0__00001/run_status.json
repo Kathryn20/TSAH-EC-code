@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "task_id": "moderate__H0__00001",
+  "independent_baseline_packets": 1,
+  "method_stage2_executions": 4,
+  "shared_prediction_draws_generated": 1000,
+  "stage1_outcomes_generated": false,
+  "complete_two_stage_trials": 0,
+  "formal_simulation_executions": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "elapsed_seconds": 47.601000000000006,
+  "test_only": true,
+  "M_source": "supplied_debug",
+  "validation_status": "not_performed",
+  "validation_id": null,
+  "selected_design": null
+}

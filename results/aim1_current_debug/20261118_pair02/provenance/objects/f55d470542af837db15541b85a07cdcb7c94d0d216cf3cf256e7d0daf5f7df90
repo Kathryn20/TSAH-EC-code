@@ -1,0 +1,7 @@
+"task_id","kind","packet_id","provider","prediction","numeric_stream","B_max","x_task_id","relative_path","phase","root_substream_offset","rng_state"
+"packet01__x__1","x_bank","packet01",,"true_x",1,250,"packet01__x__1","x_banks/packet01__x__1.rds","true_x_planning_pilot",10,"10407:-1760183451:-1299631697:1538875506:1092396373:-835065024:2135041958"
+"packet02__x__1","x_bank","packet02",,"true_x",1,250,"packet02__x__1","x_banks/packet02__x__1.rds","true_x_planning_pilot",10,"10407:-529437866:649808855:-716631158:-613860878:-1780849407:44616797"
+"packet01__x__2","x_bank","packet01",,"true_x",2,250,"packet01__x__2","x_banks/packet01__x__2.rds","true_x_planning_pilot",10,"10407:-1628565473:274415117:-33154668:1439072119:-762715304:1202037917"
+"packet02__x__2","x_bank","packet02",,"true_x",2,250,"packet02__x__2","x_banks/packet02__x__2.rds","true_x_planning_pilot",10,"10407:-815292572:-1877136742:-545320630:-152750116:272834003:-2081219086"
+"packet01__x__3","x_bank","packet01",,"true_x",3,250,"packet01__x__3","x_banks/packet01__x__3.rds","true_x_planning_pilot",10,"10407:283954697:-221418385:787918294:392298045:-13550388:757302555"
+"packet02__x__3","x_bank","packet02",,"true_x",3,250,"packet02__x__3","x_banks/packet02__x__3.rds","true_x_planning_pilot",10,"10407:-212347307:-1330860166:-1038301445:-404071467:-148150957:1175937641"

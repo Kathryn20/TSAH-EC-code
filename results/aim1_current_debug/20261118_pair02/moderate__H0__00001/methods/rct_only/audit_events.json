@@ -1,0 +1,80 @@
+[
+  {
+    "event_id": 1,
+    "stage": "aim1",
+    "event": "shared_baselines_and_forecast_bound",
+    "details": {
+      "packet_id": "packet-2940a1faea7444ce",
+      "method": "rct_only",
+      "outcomes_available": false,
+      "stage1_outcomes_generated": false
+    }
+  },
+  {
+    "event_id": 2,
+    "stage": "final_analysis",
+    "event": "locked_final_inputs_verified",
+    "details": {
+      "M": 155,
+      "n_e": 155,
+      "n_cc": 155,
+      "n_cc_final": 155,
+      "final_cc_target_supplied": true,
+      "locked_ids": [],
+      "input_row_order_preserved": true,
+      "lock_membership_verified": true,
+      "enrollment_target_verified": true
+    }
+  },
+  {
+    "event_id": 3,
+    "stage": "final_analysis",
+    "event": "final_ec_usability_review",
+    "details": {
+      "eligible": false,
+      "reason": "synthetic_primary_sources_harmonized_by_DGP",
+      "provenance": "Aim1_DGP_assumption_not_clinical_review",
+      "reviewed_ids": [],
+      "review_stage": "final",
+      "outcome_blind": true,
+      "record_supplied": true,
+      "status": "explicit_rejected",
+      "clinical_review_verified": false,
+      "evidence_class": null,
+      "evidence_gaps": null,
+      "effective_eligible": false,
+      "clinical_criteria_evaluation": "external_record_only_not_implemented_here"
+    }
+  },
+  {
+    "event_id": 4,
+    "stage": "final_analysis",
+    "event": "started",
+    "details": {
+      "n_e": 155,
+      "n_cc": 155,
+      "n_locked_ec": 0,
+      "ec_eligible": false
+    }
+  },
+  {
+    "event_id": 5,
+    "stage": "final_analysis",
+    "event": "completed",
+    "details": {
+      "analysis_status": "cc_only",
+      "analysis_branch": "cc_only",
+      "estimate": 0.01290322580645159,
+      "se": 0.054305029190716392,
+      "ci_available": true,
+      "ci_lower": -0.093532675586748826,
+      "ci_upper": 0.11933912719965201,
+      "ci_level": 0.94999999999999996,
+      "ci90_lower": -0.076420598419603802,
+      "ci90_upper": 0.10222705003250698,
+      "phi2": 0,
+      "fallback_reasons": "no_locked_ec",
+      "locked_ids_unchanged": true
+    }
+  }
+]

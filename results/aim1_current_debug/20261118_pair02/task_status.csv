@@ -1,0 +1,3 @@
+"replicate_id","scenario_id","setting_id","task_id","packet_id","status","test_only"
+1,"H0","moderate","moderate__H0__00001","packet-2940a1faea7444ce","completed",TRUE
+1,"H1","moderate","moderate__H1__00001","packet-6b945ba83d8137c7","completed",TRUE

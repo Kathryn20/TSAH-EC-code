@@ -1,0 +1,20 @@
+{
+  "status": "completed_checked",
+  "packets": 2,
+  "method_stage2_executions": 8,
+  "B": 1000,
+  "B_boot": 1000,
+  "stage1_outcomes_generated": false,
+  "formal_simulation_executions": 0,
+  "formal_calibration_executions": 0,
+  "formal_validation_executions": 0,
+  "test_only": true,
+  "M_source": "supplied_debug",
+  "validation_status": "not_performed",
+  "elapsed_seconds": 101.65200000000002,
+  "runtime": {
+    "R": "R version 4.6.1 (2026-06-24)",
+    "platform": "aarch64-apple-darwin27.0.0",
+    "packages": ["1.1.1", "0.4.0", "2.0.0"]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "all_original_fingerprints_and_preserved_hashes_match",
+  "plan_source_rows": 28,
+  "prior_rng_rows": 451,
+  "installed_source_rows": 42,
+  "original_package_archives": 1,
+  "mapping_rows": 522,
+  "unique_original_paths": 498,
+  "unique_content_objects": 212,
+  "preserved_bytes": 34381315,
+  "trials_generated": 0,
+  "rng_or_resampling_calls": 0,
+  "original_plan_modified": false,
+  "note": "Content-addressed snapshot; original saved path fingerprints and scientific qualification are unchanged. This archive supports audit inspection, not silent resumption from relocated source paths."
+}

@@ -1,0 +1,6 @@
+{
+  "local_schedule_files": 448,
+  "known_RCC_states_reconstructed": 220000,
+  "remaining_RCC_registry_sources_checked": false,
+  "coverage": "Explicit local CSVs plus the three known RCC scheduler reservations. The remaining remote registry files were not available on this computer."
+}
