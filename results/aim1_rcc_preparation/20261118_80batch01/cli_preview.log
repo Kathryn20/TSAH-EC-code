@@ -1,0 +1,243 @@
+ batch_id plan_key          setting_id scenario_id lambda replicate_start
+        1  primary                high          H0    0.8               1
+        2  primary                high          H0    0.8             201
+        3  primary                high          H0    0.8             401
+        4  primary                high          H0    0.8             601
+        5  primary                high          H0    0.8             801
+        6  primary                high          H0    0.8            1001
+        7  primary                high          H0    0.8            1201
+        8  primary                high          H0    0.8            1401
+        9  primary                high          H0    0.8            1601
+       10  primary                high          H0    0.8            1801
+       11  primary                high          H1    0.8               1
+       12  primary                high          H1    0.8             201
+       13  primary                high          H1    0.8             401
+       14  primary                high          H1    0.8             601
+       15  primary                high          H1    0.8             801
+       16  primary                high          H1    0.8            1001
+       17  primary                high          H1    0.8            1201
+       18  primary                high          H1    0.8            1401
+       19  primary                high          H1    0.8            1601
+       20  primary                high          H1    0.8            1801
+       21  primary            moderate          H0    0.5               1
+       22  primary            moderate          H0    0.5             201
+       23  primary            moderate          H0    0.5             401
+       24  primary            moderate          H0    0.5             601
+       25  primary            moderate          H0    0.5             801
+       26  primary            moderate          H0    0.5            1001
+       27  primary            moderate          H0    0.5            1201
+       28  primary            moderate          H0    0.5            1401
+       29  primary            moderate          H0    0.5            1601
+       30  primary            moderate          H0    0.5            1801
+       31  primary            moderate          H1    0.5               1
+       32  primary            moderate          H1    0.5             201
+       33  primary            moderate          H1    0.5             401
+       34  primary            moderate          H1    0.5             601
+       35  primary            moderate          H1    0.5             801
+       36  primary            moderate          H1    0.5            1001
+       37  primary            moderate          H1    0.5            1201
+       38  primary            moderate          H1    0.5            1401
+       39  primary            moderate          H1    0.5            1601
+       40  primary            moderate          H1    0.5            1801
+       41  primary                 low          H0    0.2               1
+       42  primary                 low          H0    0.2             201
+       43  primary                 low          H0    0.2             401
+       44  primary                 low          H0    0.2             601
+       45  primary                 low          H0    0.2             801
+       46  primary                 low          H0    0.2            1001
+       47  primary                 low          H0    0.2            1201
+       48  primary                 low          H0    0.2            1401
+       49  primary                 low          H0    0.2            1601
+       50  primary                 low          H0    0.2            1801
+       51  primary                 low          H1    0.2               1
+       52  primary                 low          H1    0.2             201
+       53  primary                 low          H1    0.2             401
+       54  primary                 low          H1    0.2             601
+       55  primary                 low          H1    0.2             801
+       56  primary                 low          H1    0.2            1001
+       57  primary                 low          H1    0.2            1201
+       58  primary                 low          H1    0.2            1401
+       59  primary                 low          H1    0.2            1601
+       60  primary                 low          H1    0.2            1801
+       61    shift mild_baseline_shift          H0    0.5               1
+       62    shift mild_baseline_shift          H0    0.5             201
+       63    shift mild_baseline_shift          H0    0.5             401
+       64    shift mild_baseline_shift          H0    0.5             601
+       65    shift mild_baseline_shift          H0    0.5             801
+       66    shift mild_baseline_shift          H0    0.5            1001
+       67    shift mild_baseline_shift          H0    0.5            1201
+       68    shift mild_baseline_shift          H0    0.5            1401
+       69    shift mild_baseline_shift          H0    0.5            1601
+       70    shift mild_baseline_shift          H0    0.5            1801
+       71    shift mild_baseline_shift          H1    0.5               1
+       72    shift mild_baseline_shift          H1    0.5             201
+       73    shift mild_baseline_shift          H1    0.5             401
+       74    shift mild_baseline_shift          H1    0.5             601
+       75    shift mild_baseline_shift          H1    0.5             801
+       76    shift mild_baseline_shift          H1    0.5            1001
+       77    shift mild_baseline_shift          H1    0.5            1201
+       78    shift mild_baseline_shift          H1    0.5            1401
+       79    shift mild_baseline_shift          H1    0.5            1601
+       80    shift mild_baseline_shift          H1    0.5            1801
+ replicate_end packets                                 methods
+           200     200 support|matching|planning_only|rct_only
+           400     200 support|matching|planning_only|rct_only
+           600     200 support|matching|planning_only|rct_only
+           800     200 support|matching|planning_only|rct_only
+          1000     200 support|matching|planning_only|rct_only
+          1200     200 support|matching|planning_only|rct_only
+          1400     200 support|matching|planning_only|rct_only
+          1600     200 support|matching|planning_only|rct_only
+          1800     200 support|matching|planning_only|rct_only
+          2000     200 support|matching|planning_only|rct_only
+           200     200 support|matching|planning_only|rct_only
+           400     200 support|matching|planning_only|rct_only
+           600     200 support|matching|planning_only|rct_only
+           800     200 support|matching|planning_only|rct_only
+          1000     200 support|matching|planning_only|rct_only
+          1200     200 support|matching|planning_only|rct_only
+          1400     200 support|matching|planning_only|rct_only
+          1600     200 support|matching|planning_only|rct_only
+          1800     200 support|matching|planning_only|rct_only
+          2000     200 support|matching|planning_only|rct_only
+           200     200 support|matching|planning_only|rct_only
+           400     200 support|matching|planning_only|rct_only
+           600     200 support|matching|planning_only|rct_only
+           800     200 support|matching|planning_only|rct_only
+          1000     200 support|matching|planning_only|rct_only
+          1200     200 support|matching|planning_only|rct_only
+          1400     200 support|matching|planning_only|rct_only
+          1600     200 support|matching|planning_only|rct_only
+          1800     200 support|matching|planning_only|rct_only
+          2000     200 support|matching|planning_only|rct_only
+           200     200 support|matching|planning_only|rct_only
+           400     200 support|matching|planning_only|rct_only
+           600     200 support|matching|planning_only|rct_only
+           800     200 support|matching|planning_only|rct_only
+          1000     200 support|matching|planning_only|rct_only
+          1200     200 support|matching|planning_only|rct_only
+          1400     200 support|matching|planning_only|rct_only
+          1600     200 support|matching|planning_only|rct_only
+          1800     200 support|matching|planning_only|rct_only
+          2000     200 support|matching|planning_only|rct_only
+           200     200 support|matching|planning_only|rct_only
+           400     200 support|matching|planning_only|rct_only
+           600     200 support|matching|planning_only|rct_only
+           800     200 support|matching|planning_only|rct_only
+          1000     200 support|matching|planning_only|rct_only
+          1200     200 support|matching|planning_only|rct_only
+          1400     200 support|matching|planning_only|rct_only
+          1600     200 support|matching|planning_only|rct_only
+          1800     200 support|matching|planning_only|rct_only
+          2000     200 support|matching|planning_only|rct_only
+           200     200 support|matching|planning_only|rct_only
+           400     200 support|matching|planning_only|rct_only
+           600     200 support|matching|planning_only|rct_only
+           800     200 support|matching|planning_only|rct_only
+          1000     200 support|matching|planning_only|rct_only
+          1200     200 support|matching|planning_only|rct_only
+          1400     200 support|matching|planning_only|rct_only
+          1600     200 support|matching|planning_only|rct_only
+          1800     200 support|matching|planning_only|rct_only
+          2000     200 support|matching|planning_only|rct_only
+           200     200                   support|planning_only
+           400     200                   support|planning_only
+           600     200                   support|planning_only
+           800     200                   support|planning_only
+          1000     200                   support|planning_only
+          1200     200                   support|planning_only
+          1400     200                   support|planning_only
+          1600     200                   support|planning_only
+          1800     200                   support|planning_only
+          2000     200                   support|planning_only
+           200     200                   support|planning_only
+           400     200                   support|planning_only
+           600     200                   support|planning_only
+           800     200                   support|planning_only
+          1000     200                   support|planning_only
+          1200     200                   support|planning_only
+          1400     200                   support|planning_only
+          1600     200                   support|planning_only
+          1800     200                   support|planning_only
+          2000     200                   support|planning_only
+ method_executions
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               800
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400
+               400

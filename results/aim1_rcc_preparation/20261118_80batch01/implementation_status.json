@@ -1,0 +1,39 @@
+{
+  "status": "implemented_locally_checked_not_prepared_not_submitted",
+  "expected_inputs": {
+    "n_S": 70,
+    "x": 42,
+    "n_H": 300,
+    "M": 155,
+    "R_per_setting_scenario": 2000,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "batches": 80,
+  "packets_per_batch": 200,
+  "planned_primary_packets": 12000,
+  "planned_shift_packets": 4000,
+  "planned_method_executions": 56000,
+  "controller_checks_passed": 20,
+  "authority_and_registry_contract_checks": "passed",
+  "shell_syntax_checks": "passed",
+  "actual_patients_generated": 0,
+  "actual_outcomes_generated": 0,
+  "actual_Monte_Carlo_trials": 0,
+  "actual_new_bootstrap_draws": 0,
+  "actual_Aim1_component_streams_reserved": 0,
+  "formal_Aim1_plans_prepared": 0,
+  "Slurm_jobs_submitted": 0,
+  "RCC_accessed": false,
+  "actual_R4000_passing_handoff_checked_on_RCC": false,
+  "full_R4000_handoff_integration": "pending actual completed passing validation",
+  "synthetic_export_cells": {
+    "table3": 12,
+    "table4": 18,
+    "table5": 20,
+    "table6": 20,
+    "table7": 8
+  },
+  "scientific_functions_modified": false,
+  "GitHub_synced_this_turn": false
+}

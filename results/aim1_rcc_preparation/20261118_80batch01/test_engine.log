@@ -1,0 +1,17 @@
+PASS: unfinished validation stops before amendment loading or scheduling.
+PASS: original registry required; exact canonical schedule list retained without reading states.
+PASS: debug, incomplete/nonpassing, wrong-profile and missing-authority cases rejected.
+PASS: explicit engine APIs, locked private scope, R4000 budget, original namespace R5000 preserved.
+PASS: reused function bodies/formals match and scientific kernel closures remain original.
+PASS: typed constructor contract, wrong R and missing amendment-source rejection.
+PASS: seven protocol mutation cases rejected.
+PASS: amended R/B/MC, already-started original workflow, and original plan hash drift rejected.
+Pure unit fixtures only. Component streams, reservoirs, trials, bootstrap and Slurm executions: 0.
+PASS: direct-calibration origin accepted and inconsistent optional-origin/input-hash cases rejected.
+Synthetic unit objects only; component streams, reservoirs, trials, bootstrap and Slurm executions: 0.
+PASS: actual public loader rejects synthetic calibration evidence without changing caller RNG.
+PASS: R4000 private dispatch and original Aim 1/scientific function bodies preserved.
+PASS: cached authority/source drift stops; unchanged fingerprints are not rehashed.
+PASS: public loader rejects synthetic asserted-passing handoff through real evidence authority.
+PASS: installed namespace and caller RNG unchanged.
+Patients, component streams, trials, bootstrap and Slurm executions: 0.

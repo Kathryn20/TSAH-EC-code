@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "scripts/server_aim1/current/run_aim1.sbatch",
+    "scripts/server_aim1/current/collect_aim1.sbatch",
+    "English manual shell example 1",
+    "English manual shell example 2",
+    "English manual shell example 3",
+    "English manual shell example 4"
+  ],
+  "commands_executed": false
+}

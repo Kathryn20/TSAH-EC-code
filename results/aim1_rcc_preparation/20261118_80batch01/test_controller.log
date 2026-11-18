@@ -1,0 +1,26 @@
+Batch 1: 200/200 packets saved; 0.1 seconds this invocation
+Collected 16000 paired packets / 56000 method rows; Tables 3--7 saved.
+Existing collection verified; no packets or tables rerun.
+PASS: 80 fixed batches and 16000/56000 packet/method budgets
+PASS: unsupported dimensions and budgets rejected
+PASS: missing validation stops before output or RNG
+PASS: light pipeline preserves saved scientific scalar results
+PASS: saved lightweight completion accepted
+PASS: software error preserves context and never assigns nonrejection
+PASS: every packet has exactly one frozen batch
+PASS: duplicate and missing batch assignments rejected
+PASS: changed frozen config sources and schedule rejected
+PASS: resume skips 199 completions and resumes same interrupted task
+PASS: completed batch does not rerun packets
+PASS: batch status isolated from other workers
+PASS: incomplete collection retains all requested tasks
+PASS: completed collection is idempotent
+PASS: complete fixture collection exports original Tables 3 to 7
+PASS: all requested manuscript table cells are produced
+PASS: synthetic collection performs no packet computation
+PASS: requested denominators preserve pending packets
+PASS: primary CI remains 95 percent
+PASS: duplicate missing unknown-decision and mixed-M rows rejected
+Fixture authority: test_only/unit_test; not a calibrated or validated design.
+Patient/outcome/trial/bootstrap executions: 0.
+Unit output directory: /private/tmp/aim1-rcc-unit-c16c34821dd 

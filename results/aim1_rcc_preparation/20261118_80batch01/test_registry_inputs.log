@@ -1,0 +1,2 @@
+PASS: additional schedules, original Validation registry and primary-plan reservation are unioned without duplicates.
+Patients, RNG component streams, trials, bootstrap draws and Slurm submissions: 0.

@@ -1,0 +1,8 @@
+"table","test_only","requested_cells","prespecified_cells","manuscript_cells","request_status","execution_status","manuscript_budget_met"
+"table3",TRUE,12,12,12,"all_requested","complete",TRUE
+"table4",TRUE,18,18,18,"all_requested","complete",TRUE
+"table5",TRUE,20,20,20,"all_requested","complete",TRUE
+"table6",TRUE,20,20,20,"all_requested","complete",TRUE
+"table7",TRUE,8,8,8,"all_requested","complete",TRUE
+"sensitivity",TRUE,0,0,14,"not_requested","not_requested",FALSE
+"lock_timing",TRUE,0,0,2,"not_requested","not_requested",FALSE
