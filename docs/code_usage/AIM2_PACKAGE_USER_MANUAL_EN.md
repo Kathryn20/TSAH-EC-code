@@ -105,7 +105,7 @@ source("user/aim2_validation.R")
 validation_input <- aim2_validation_config(
   frozen_design = calibration$frozen_design,
   calibration_evidence = calibration$calibration_evidence,
-  R_validation = 5000L,
+  R_validation = 4000L,
   seed = 2026111103L,  # Replace with a separate prespecified unused seed.
   output_dir = "~/tsahec_runs/validation01",
   rng_registry_dir = NULL  # Or an existing directory of applicable schedules.
@@ -117,7 +117,7 @@ validation$validation_summary
 validation$classification
 ```
 
-Preparation recomputes qualification and checks R=5000 with inherited
+Preparation recomputes qualification and checks R=4000 with inherited
 B=B_boot=1000. It saves a plan without allocating streams or generating patients.
 Without a qualified winner, it saves `readiness.json`, an empty summary and
 `validation_output.rds`, then stops before RNG/data generation. A debug result

@@ -75,7 +75,7 @@ make_production_component_streams <- function(master_seed, R, phase,
   for (name in names(budget)) budget[[name]] <- .simulation_count(budget[[name]], name,
     if (name == "B_boot") 2L else 1L)
   budget <- budget[c("R", "B", "B_boot")]
-  if (formal && !identical(budget, list(R = if (purpose == "calibration") 2000L else 5000L,
+  if (formal && !identical(budget, list(R = if (purpose == "calibration") 2000L else 4000L,
       B = 1000L, B_boot = 1000L))) stop("Formal budget must match the frozen manuscript profile.")
   budget
 }

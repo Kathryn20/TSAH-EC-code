@@ -10,7 +10,7 @@ set.seed(710051L)
 caller <- .Random.seed
 started <- proc.time()[["elapsed"]]
 input <- aim2_validation_config(output_dir = file.path(root, "no_qualified_rule"),
-  seed = 2026111027L, R_validation = 5000L,
+  seed = 2026111027L, R_validation = 4000L,
   calibration_evidence = "results/aim2_local_calibration/20261110_local01/calibration_output.rds")
 stopped <- tryCatch(prepare_aim2_validation(input), error = identity)
 stopifnot(inherits(stopped, "tsah_validation_not_ready"))

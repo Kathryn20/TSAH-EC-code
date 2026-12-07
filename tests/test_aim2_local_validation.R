@@ -50,7 +50,7 @@ run_aim2_local_validation_tests <- function() {
         "both loading methods define the four public interfaces in the chosen scope")
 
   config <- scope$aim2_validation_config("missing-rule", seed = 2026111041L)
-  check(identical(config$R_validation, 5000L) &&
+  check(identical(config$R_validation, 4000L) &&
           identical(config$seed, 2026111041L) && is.null(config$frozen_design) &&
           is.null(config$calibration_evidence) && is.null(config$rng_registry_dir),
         "configuration retains explicit seed, independent budget and absent handoff")
@@ -278,7 +278,7 @@ run_aim2_local_validation_tests <- function() {
       formal_validation_status = "not_performed", formal_trials_executed = 0L)
     unit_cfg <- scope$aim2_validation_config(file.path(scratch, "unit-no-output-created"),
       seed = 2026111041L, frozen_design = unit_bundle,
-      calibration_evidence = unit_evidence, R_validation = 5000L)
+      calibration_evidence = unit_evidence, R_validation = 4000L)
     state <- new.env(parent = emptyenv())
     state$readiness_calls <- list()
     state$save_calls <- list()
