@@ -65,7 +65,7 @@ stopifnot(dir.create("registry"), dir.create("plan"))
 saveRDS(list(test_only = TRUE), "preparation.rds")
 formal_config <- scope$aim2_config("formal_output", calibration_seed = 2026110601L,
   eta_grid = (90:99) / 100, theta_U_grid = seq(.35, .60, by = .05),
-  R_calibration = 2000L, R_validation = 5000L, B = 1000L, B_boot = 1000L,
+  R_calibration = 2000L, R_validation = 4000L, B = 1000L, B_boot = 1000L,
   rng_registry_dir = "registry", validation_seed = 2026110602L)
 stopifnot(identical(scope$prepare_aim2_user(formal_config, mode = "formal",
                                           preparation_file = "preparation.rds"),

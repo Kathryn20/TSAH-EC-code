@@ -28,7 +28,7 @@
 
 # Frozen inputs are R objects or RDS paths. B and B_boot come from the frozen rule.
 aim2_validation_config <- function(output_dir, seed, frozen_design = NULL,
-    calibration_evidence = NULL, R_validation = 5000L, rng_registry_dir = NULL) {
+    calibration_evidence = NULL, R_validation = 4000L, rng_registry_dir = NULL) {
   list(frozen_design = frozen_design, calibration_evidence = calibration_evidence,
     R_validation = R_validation, seed = seed, output_dir = output_dir,
     rng_registry_dir = rng_registry_dir)

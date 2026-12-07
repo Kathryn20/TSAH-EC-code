@@ -112,7 +112,7 @@ run_manuscript_formal_profile_tests <- function() {
     rejects(.production_formal_search_config(current_search,altered),
             paste("a reduced formal numerical budget is rejected:",name))
   }
-  validation_budget <- formal_budget; validation_budget$R <- 5000L
+  validation_budget <- formal_budget; validation_budget$R <- 4000L
   rejects(.production_formal_search_config(current_search,validation_budget),
           "the calibration guard rejects a validation-sized budget")
 
