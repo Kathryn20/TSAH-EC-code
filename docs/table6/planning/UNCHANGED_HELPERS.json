@@ -1,0 +1,12 @@
+[
+  {
+    "file": "R/simulation/aim1_rcc_engine.R",
+    "sha256": "58b6be0b3894609b140b7dea23f18e811fee8c866c6180050634f20f682b1aa6",
+    "role": "unchanged accepted RCC helper"
+  },
+  {
+    "file": "R/simulation/aim1_rcc.R",
+    "sha256": "c50189a8a048619a6e9155f7b0370c8299988e7f1283e437e8c39d58f0433696",
+    "role": "unchanged accepted RCC helper"
+  }
+]

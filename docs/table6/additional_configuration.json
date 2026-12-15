@@ -1,0 +1,22 @@
+{
+  "schema": "tsahec_aim1_x5_shift_config_v1",
+  "validation_review_dir": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK",
+  "validation_dir": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK/workflow",
+  "primary_results_dir": "/example/rcc/tsahec_runs/aim1_n70_x42_M155_R2000_01",
+  "supplementary_results_dir": "/example/rcc/tsahec_runs/supplementary_run01",
+  "output_dir": "/example/rcc/tsahec_runs/aim1_x5_shift_run01",
+  "seeds": [2026112591, 2026112592],
+  "expected": {
+    "n_S": 70,
+    "x": 42,
+    "n_H": 300,
+    "M": 155,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "deltas": [0.25, 0.5],
+  "R": 2000,
+  "batch_size": 200,
+  "prior_rng_schedule_files": [],
+  "save_policy": "paired_light_success_full_error"
+}

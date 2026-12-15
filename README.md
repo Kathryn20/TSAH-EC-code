@@ -8,6 +8,8 @@ Two simulation workflows share one design engine:
 | Aim 2: Calibration | [`user/aim2_calibration.R`](user/aim2_calibration.R) | Candidate `M(x)` maps, complete hybrid evaluation and rule selection |
 | Aim 2: Independent validation | [`user/aim2_validation.R`](user/aim2_validation.R) | Fresh trials under the selected frozen rule |
 
+For the four Stage 2 baseline shifts in **Table 6**, see the [run configurations and verification guide](docs/table6/README.md).
+
 Start with the [short user guide](user/README.md). The entries follow
 **configure → prepare → run**. Sourcing an entry only defines functions.
 The same source directory works locally and on a server; use separate output

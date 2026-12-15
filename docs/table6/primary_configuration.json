@@ -1,0 +1,23 @@
+{
+  "schema": "tsahec_aim1_rcc_config_v1",
+  "validation_review_dir": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK",
+  "validation_dir": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK/workflow",
+  "output_dir": "/example/rcc/tsahec_runs/aim1_n70_x42_M155_R2000_01",
+  "master_seed": 2026112091,
+  "plan_seeds": {
+    "primary": 2026112091,
+    "shift": 2026112092
+  },
+  "expected": {
+    "n_S": 70,
+    "x": 42,
+    "n_H": 300,
+    "M": 155,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "R": 2000,
+  "batch_size": 200,
+  "prior_rng_schedule_files": ["/example/rcc/TSAH-EC-aim1-launch/prior_rng/aim1_debug_20261118_rng_schedule.csv", "/example/rcc/TSAH-EC-aim1-launch/prior_rng/aim1_contract_reservation_20261118_rng_schedule.csv"],
+  "save_policy": "lightweight_success_full_error_context"
+}
