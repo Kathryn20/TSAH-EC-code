@@ -1,0 +1,241 @@
+# Prepare R4000 from genuine calibration evidence; preserve any located R5000 plan.
+validation_prepare_checksums <- function(directory) {
+  previous <- getwd()
+  on.exit(setwd(previous), add = TRUE)
+  setwd(directory)
+  if (!file.exists("SHA256SUMS")) stop("Missing SHA256SUMS: ", directory)
+  output <- system2("sha256sum", c("--quiet", "-c", "SHA256SUMS"), stdout = TRUE, stderr = TRUE)
+  status <- attr(output, "status")
+  if (!is.null(status) && status != 0L) stop("Checksum failure:\n", paste(output, collapse = "\n"))
+  invisible(TRUE)
+}
+
+validation_find_original <- function(roots, calibration_id, explicit_review = "AUTO") {
+  candidates <- if (explicit_review == "AUTO") {
+    sort(unique(unlist(lapply(roots, list.files, pattern = "^validation_plan[.]rds$",
+      recursive = TRUE, full.names = TRUE), use.names = FALSE)))
+  } else normalizePath(file.path(explicit_review, "validation_plan.rds"), mustWork = TRUE)
+  matched <- character()
+  rows <- vector("list", length(candidates))
+  for (i in seq_along(candidates)) {
+    value <- readRDS(candidates[[i]])
+    same <- identical(value$calibration_id, calibration_id)
+    full <- identical(value$schema, "tsah_independent_validation_plan_v1")
+    old <- is.list(value$budget) && identical(value$budget$R, 5000L)
+    if (same && full && file.exists(value$output_dir)) {
+      stop("Validation execution already exists for this calibration: ", value$output_dir)
+    }
+    if (same && full && old) matched <- c(matched, candidates[[i]])
+    rows[[i]] <- data.frame(path = candidates[[i]],
+      schema = if (is.character(value$schema)) value$schema else "unknown",
+      matching_calibration = same, original_R5000 = same && full && old)
+  }
+  if (length(matched) > 1L) stop("Multiple original plans. Set TSAHEC_ORIGINAL_VALIDATION_REVIEW.\n",
+                                paste(matched, collapse = "\n"))
+  if (explicit_review != "AUTO" && !length(matched)) stop("The explicit original plan does not match.")
+  audit <- if (length(rows)) do.call(rbind, rows) else data.frame(path = character(),
+    schema = character(), matching_calibration = logical(), original_R5000 = logical())
+  list(path = if (length(matched)) normalizePath(matched, mustWork = TRUE) else NULL, audit = audit)
+}
+
+validation_check_no_execution <- function(roots, calibration_id) {
+  files <- unique(unlist(lapply(roots, list.files,
+    pattern = "^(classification|validation_status)[.]json$", recursive = TRUE,
+    full.names = TRUE), use.names = FALSE))
+  for (file in files) {
+    value <- jsonlite::read_json(file, simplifyVector = TRUE)
+    if (identical(value$calibration_id, calibration_id) &&
+        is.numeric(value$formal_trial_executions) && any(value$formal_trial_executions > 0L)) {
+      stop("Saved validation execution exists for this calibration: ", file)
+    }
+  }
+  invisible(TRUE)
+}
+
+# Preserve the failed prepare's reserved streams in the NEW review only.
+# Reconstruct scheduler metadata, without regenerating its baseline data.
+validation_reserve_failed_prepare <- function(ns, failed_review, review, evidence, bundle) {
+  failed_review <- normalizePath(failed_review, mustWork = TRUE)
+  files <- file.path(failed_review, c("budget_amendment.rds", "budget_amendment.R", "prepare.log"))
+  if (!all(file.exists(files)) || file.exists(file.path(failed_review, "validation_plan.rds"))) {
+    stop("Use the unchanged failed prepare directory, without a completed validation plan.")
+  }
+  hashes <- ns$trial_batch_source_fingerprints(files)
+  amendment <- readRDS(files[[1L]])
+  if (file.exists(file.path(failed_review, "workflow")) ||
+      !identical(amendment$new_review_dir, failed_review) ||
+      !identical(amendment$new_seed, 2026111786L) ||
+      !identical(amendment$calibration_id, bundle$calibration_id) ||
+      !identical(amendment$bundle_signature, bundle$bundle_signature) ||
+      !any(grepl("Validation batch tasks/budgets/context differ from the sealed plan.",
+                 readLines(files[[3L]], warn = FALSE), fixed = TRUE))) {
+    stop("The failed prepare provenance or zero-execution state does not match.")
+  }
+  module <- new.env(parent = baseenv())
+  sys.source(files[[2L]], envir = module)
+  module$load_validation_budget_engine(files[[1L]])
+  reserved <- ns$make_production_component_streams(amendment$new_seed, 4000L,
+    "validation", evidence$search_spec$rng_schedule$rng_state)$schedule
+  folder <- file.path(review, "failed_prepare_reservation")
+  if (!dir.create(folder)) stop("Cannot create failed-prepare reservation audit.")
+  write.csv(reserved, file.path(folder, "rng_schedule.csv"), row.names = FALSE)
+  ns$.batch4_rds(list(failed_review = failed_review, input_hashes = hashes,
+    seed = amendment$new_seed, requested_R = 4000L, component_states = nrow(reserved),
+    origin = "reconstructed_failed_prepare_scheduler_metadata",
+    formal_validation_trials_executed = 0L, bootstrap_draws_executed = 0L),
+    file.path(folder, "provenance.rds"))
+  stopifnot(nrow(reserved) == 88000L, !anyDuplicated(reserved$rng_state),
+    identical(hashes, ns$trial_batch_source_fingerprints(files)))
+  cat("PASS: retained 88000 failed-prepare stream reservations; no trial execution.\n")
+  invisible(reserved$rng_state)
+}
+
+prepare_validation_budget_amendment <- function(original_review, review, builder) {
+  review <- normalizePath(review, mustWork = TRUE)
+  builder <- normalizePath(builder, mustWork = TRUE)
+  if (any(file.exists(file.path(review,
+      c("budget_amendment.rds", "validation_plan.rds", "rng_registry", "workflow"))))) {
+    stop("Use a fresh amendment review directory.")
+  }
+  if (!requireNamespace("tsahec", quietly = TRUE)) stop("Load the accepted tsahec installation.")
+  ns <- asNamespace("tsahec")
+  stopifnot(identical(ns$.tsahec_package_provenance()$source_commit,
+                     "b5ae76e1d867c6e83cc9a2c3cf78a7e43d68ff51"))
+  server_home <- "@RCC_HOME@"
+  calibration <- file.path(server_home, "tsahec_runs/manuscript_grid155_b5ae76e_01",
+                           "submission_review.mINODY/run")
+  options(tsahec.rng_registry_root = file.path(dirname(calibration), "rng_registry"))
+  calibration_files <- file.path(calibration, c("frozen_design.rds", "calibration_evidence.rds"))
+  bundle <- readRDS(calibration_files[[1L]])
+  evidence <- readRDS(calibration_files[[2L]])
+  ready <- ns$check_validation_readiness(evidence$selection, bundle, evidence)
+  stopifnot(isTRUE(ready$ready), identical(evidence$mode, "formal_calibration"),
+    identical(evidence$test_only, FALSE), identical(evidence$status, "completed_with_winner"),
+    identical(evidence$selected_candidate_id, "candidate-2d3d32b16232d272"),
+    identical(bundle$implementation_spec$B, 1000L), identical(bundle$implementation_spec$B_boot, 1000L))
+  roots <- normalizePath(c(file.path(server_home, "tsahec_runs"),
+    file.path(server_home, "tsahec_server_smoke")), mustWork = TRUE)
+  validation_check_no_execution(roots, bundle$calibration_id)
+  found <- validation_find_original(roots, bundle$calibration_id, original_review)
+  write.csv(found$audit, file.path(review, "original_plan_search.csv"), row.names = FALSE)
+  refs <- list(original_plan_path = NULL, original_plan_md5 = NULL,
+    original_plan_signature = NULL, original_output_dir = NULL, original_master_seed = NULL)
+  original_status <- "not_found"
+  original_states <- character()
+  if (!is.null(found$path)) {
+    old_directory <- dirname(found$path)
+    if (file.exists(file.path(old_directory, "SHA256SUMS"))) validation_prepare_checksums(old_directory)
+    if (dir.exists(file.path(old_directory, "launcher", "execution.lock"))) stop("Original execution lock exists.")
+    original <- readRDS(found$path)
+    ns$.validate_independent_validation_plan(original)
+    stopifnot(identical(original$budget, list(R = 5000L, B = 1000L, B_boot = 1000L)),
+      identical(original$frozen_bundle, bundle), identical(original$calibration_evidence, evidence),
+      !file.exists(original$output_dir))
+    refs <- list(original_plan_path = found$path,
+      original_plan_md5 = unname(tools::md5sum(found$path)),
+      original_plan_signature = original$validation_plan_signature,
+      original_output_dir = original$output_dir, original_master_seed = original$master_seed)
+    original_states <- original$rng_schedule$rng_state
+    original_status <- "verified_unused"
+    rm(original)
+  }
+  cat("Original R5000 plan status:", original_status, "\n")
+  inputs <- c(calibration_files, found$path)
+  input_hashes <- ns$trial_batch_source_fingerprints(inputs)
+  seed <- 2026111787L
+  stopifnot(!seed %in% c(refs$original_master_seed, evidence$search_spec$master_seed))
+  adapter_path <- normalizePath(file.path(review, "budget_amendment.R"), mustWork = TRUE)
+  prepare_path <- normalizePath(file.path(review, "prepare.R"), mustWork = TRUE)
+  amendment_file <- file.path(review, "budget_amendment.rds")
+  amendment <- c(list(schema = "tsahec_validation_budget_amendment_v2", before_execution = TRUE,
+    original_budget = list(R = 5000L, B = 1000L, B_boot = 1000L),
+    amended_budget = list(R = 4000L, B = 1000L, B_boot = 1000L),
+    MC = list(c0 = .05, c1 = .80, confidence = .95)), refs, list(
+    calibration_id = bundle$calibration_id, selected_candidate_id = evidence$selected_candidate_id,
+    frozen_design_id = bundle$frozen_design_id, evidence_signature = bundle$evidence_signature,
+    bundle_signature = bundle$bundle_signature, manuscript_commit = bundle$manuscript_commit,
+    new_seed = seed, new_review_dir = review, adapter_path = adapter_path,
+    adapter_md5 = unname(tools::md5sum(adapter_path)),
+    calibration_evidence_path = normalizePath(calibration_files[[2L]], mustWork = TRUE),
+    calibration_evidence_md5 = unname(tools::md5sum(calibration_files[[2L]])),
+    frozen_bundle_path = normalizePath(calibration_files[[1L]], mustWork = TRUE),
+    frozen_bundle_md5 = unname(tools::md5sum(calibration_files[[1L]])),
+    original_plan_status = original_status, searched_roots = roots))
+  amendment$amendment_signature <- ns$.simulation_signature(amendment)
+  ns$.batch4_rds(amendment, amendment_file)
+  jsonlite::write_json(amendment, file.path(review, "budget_amendment.json"),
+                      auto_unbox = TRUE, pretty = TRUE, digits = 16, null = "null")
+  scope <- new.env(parent = baseenv())
+  sys.source(builder, envir = scope)
+  registry <- file.path(review, "rng_registry")
+  failed_review <- Sys.getenv("TSAHEC_FAILED_PREPARE_REVIEW", unset = file.path(
+    server_home, "tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.ma8Ryi"))
+  failed_states <- validation_reserve_failed_prepare(ns, failed_review, review, evidence, bundle)
+  scope$build_server_rng_registry(registry, c(file.path(dirname(calibration), "rng_registry"), roots))
+  options(tsahec.rng_registry_root = registry)
+  prior_files <- ns$.production_prior_rng_paths()
+  prior_states <- unique(c(ns$.production_prior_states(prior_files),
+                          evidence$search_spec$rng_schedule$rng_state, original_states))
+  stopifnot(all(original_states %in% prior_states), all(failed_states %in% prior_states))
+  adapter <- new.env(parent = baseenv())
+  sys.source(adapter_path, envir = adapter)
+  engine <- adapter$load_validation_budget_engine(amendment_file)
+  target <- ns$query_target_size(bundle$target_rule, 42L,
+    expected_config = bundle$design_spec$planning_config,
+    expected_manuscript_commit = bundle$manuscript_commit)
+  stopifnot(identical(as.integer(target$M), 155L))
+  cat("PASS: genuine calibration evidence, frozen rule and M(42)=155.\n")
+  cat("Preparing R4000 streams and fresh baseline reservoirs.\n")
+  flush.console()
+  workflow <- file.path(review, "workflow")
+  sources <- sort(unique(c(ns$tsah_source_files("production"), prepare_path,
+                            adapter_path, amendment_file, builder)))
+  plan <- engine$make_independent_validation_plan(calibration_evidence = evidence,
+    frozen_bundle = bundle, R = 4000L, master_seed = seed, validation_id = basename(review),
+    output_dir = workflow, prior_rng_schedule_files = prior_files, source_files = sources)
+  schedule <- plan$rng_schedule
+  tasks <- plan$batch$tasks
+  overlap <- intersect(schedule$rng_state, prior_states)
+  stopifnot(nrow(tasks) == 8000L, !anyDuplicated(tasks$task_id),
+    all(table(tasks$scenario_id) == 4000L), nrow(schedule) == 88000L,
+    !anyDuplicated(schedule$rng_state), all(table(schedule$scenario_id) == 44000L),
+    all(schedule$phase == "validation"), length(overlap) == 0L, !file.exists(workflow),
+    identical(bundle, plan$frozen_bundle), identical(evidence, plan$calibration_evidence),
+    identical(input_hashes, ns$trial_batch_source_fingerprints(inputs)))
+  ns$.batch4_rds(plan, file.path(review, "validation_plan.rds"))
+  saved <- readRDS(file.path(review, "validation_plan.rds"))
+  stopifnot(identical(plan, saved))
+  engine$.validate_independent_validation_plan(saved)
+  write.csv(schedule, file.path(review, "rng_schedule.csv"), row.names = FALSE)
+  write.csv(tasks, file.path(review, "requested_tasks.csv"), row.names = FALSE)
+  write.csv(input_hashes, file.path(review, "calibration_inputs.csv"), row.names = FALSE)
+  jsonlite::write_json(ready, file.path(review, "readiness.json"),
+                      auto_unbox = TRUE, pretty = TRUE, null = "null", na = "null")
+  summary <- list(status = "prepared_not_started", validation_id = plan$validation_id,
+    selected_candidate_id = evidence$selected_candidate_id, frozen_design_id = plan$frozen_design_id,
+    M_at_42 = target$M, budget = plan$budget, seed = seed,
+    calibration_seed = evidence$search_spec$master_seed,
+    original_plan_status = original_status, original_reserved_states = length(original_states),
+    failed_prepare_review = failed_review, failed_prepare_reserved_states = length(failed_states),
+    budget_amendment_file = amendment_file, budget_amendment_signature = amendment$amendment_signature,
+    requested_trials = nrow(tasks), component_states = nrow(schedule),
+    prior_sources = length(prior_files), prior_unique_states = length(prior_states),
+    reused_states = length(overlap), baseline_reservoirs = 8000L,
+    formal_validation_trials_executed = 0L, bootstrap_draws_executed = 0L,
+    workflow_dir = workflow, validation_plan_signature = plan$validation_plan_signature)
+  jsonlite::write_json(summary, file.path(review, "preflight.json"),
+                      auto_unbox = TRUE, pretty = TRUE, digits = 16)
+  print(data.frame(scenario = c("H0", "H1"), R = 4000L, B = 1000L, B_boot = 1000L), row.names = FALSE)
+  cat("PASS: amended validation plan; 8000 tasks, 88000 component states.\n")
+  cat("PASS: checked prior and calibration streams have no reuse.\n")
+  cat("PASS: calibration artifacts and any located original plan retain their hashes.\n")
+  cat("Formal validation trials executed: 0; bootstrap draws executed: 0.\n")
+  cat("Validation seed:", seed, "\nReview directory:", review, "\n")
+  invisible(plan)
+}
+
+if (sys.nframe() == 0L) {
+  args <- commandArgs(TRUE)
+  if (length(args) != 3L) stop("Use prepare.R AUTO_OR_ORIGINAL_REVIEW NEW_REVIEW REGISTRY_BUILDER")
+  prepare_validation_budget_amendment(args[[1L]], args[[2L]], args[[3L]])
+}

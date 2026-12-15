@@ -1,0 +1,26 @@
+#!/bin/bash -l
+#SBATCH --job-name=tsahec-validation
+#SBATCH --account=genacc_q
+#SBATCH --partition=genacc_q
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=16G
+#SBATCH --time=3-00:00:00
+#SBATCH --output='@RCC_HOME@/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK/launcher/logs/validation-%j.out'
+#SBATCH --error='@RCC_HOME@/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK/launcher/logs/validation-%j.err'
+
+set -euo pipefail
+export R_LIBS_USER='@RCC_HOME@/TSAH-EC-b5ae76e/R-library:@RCC_HOME@/TSAH-EC-1451614/R-library:@RCC_HOME@/R/x86_64-redhat-linux-gnu-library/4.2'
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+review='@RCC_HOME@/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK'
+mode=${1:-run}
+case "$mode" in
+  run|resume) ;;
+  *) printf 'Use run or resume.\n' >&2; exit 2 ;;
+esac
+cd "$review"
+sha256sum --quiet -c SHA256SUMS
+cd "$review/launcher"
+sha256sum --quiet -c SHA256SUMS
+exec /usr/bin/time -v -o "$review/launcher/logs/resources-${SLURM_JOB_ID}.txt" '/usr/lib64/R/bin/Rscript' --vanilla '@RCC_HOME@/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK/launcher/validation_job.R' "$mode" "$review"

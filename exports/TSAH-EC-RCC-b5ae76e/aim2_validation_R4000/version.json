@@ -1,0 +1,102 @@
+{
+  "package": "tsahec",
+  "version": "0.1.0",
+  "source_commit": "b5ae76e1d867c6e83cc9a2c3cf78a7e43d68ff51",
+  "source_package_sha256": "1ff3086ab2acba33eaf48ff0329b2410d8a63cbd203e4b6b0dd20ef68ef6cdc2",
+  "runtime": {
+    "R_version": "4.5.2",
+    "platform": "x86_64-redhat-linux-gnu",
+    "package_versions": {
+      "brglm2": "1.1.1",
+      "detectseparation": "0.4.0",
+      "jsonlite": "2.0.0"
+    }
+  },
+  "launcher_bundle": "aim2-validation-R4000-b5ae76e-rccfix2",
+  "amendment_fields": {
+    "schema": "tsahec_validation_budget_amendment_v2",
+    "before_execution": true,
+    "original_budget": {
+      "R": 5000,
+      "B": 1000,
+      "B_boot": 1000
+    },
+    "amended_budget": {
+      "R": 4000,
+      "B": 1000,
+      "B_boot": 1000
+    },
+    "MC": {
+      "c0": 0.05,
+      "c1": 0.8,
+      "confidence": 0.95
+    },
+    "original_plan_status": "not_found",
+    "new_seed": 2026111787,
+    "calibration_id": "submission_review.mINODY",
+    "selected_candidate_id": "candidate-2d3d32b16232d272",
+    "frozen_design_id": "calibrated-design-62a01616b4daaebc",
+    "evidence_signature": "789b9cfbc3a98853aede6a88de686ac0",
+    "bundle_signature": "d4cb743a615bb49aa4ed0b176b45d0f3",
+    "manuscript_commit": "477eec39a34b0099c05dc3c0a0e1c1dd83cebe76",
+    "adapter_md5": "e4f6d3962fb816c33b29306f2152f808",
+    "calibration_evidence_md5": "405e28a986f92c6414d33255a7efdac5",
+    "frozen_bundle_md5": "1c57665a74abd1f784889a3e40ce883b",
+    "amendment_signature": "35765dda4719d4aaf9a9d59f8989b583"
+  },
+  "validation_id": "validation_R4000_review.kOzeDK",
+  "validation_plan_signature": "53ddab642476c4c1b106d600f9422058",
+  "validation_plan_rds_sha256": "9d40da88bcd65c1864063140f256a5b144bda4942dc4c7f550dfa5598d9cba2f",
+  "amendment_rds_sha256": "9a1aa3ab04a9eeb98e0cd82e774ba3dcaf554b027ee9db27b42fdd0852069183",
+  "amendment_json_sha256": "e64431590e960e973538938e4e3d4d1b603d7de90d0c797ed72e4fca5fa99193",
+  "requested_tasks_sha256": "7ee5754f6393d96cbce49c34f38319b5f48a77545404265fc0ac2877171ade8c",
+  "plan_input_md5": {
+    "build_rng_registry.R": "29ae7277f545f5e6629d5511ccccd237",
+    "calibration_candidates.R": "055f7345bde4622c1d19681072772194",
+    "calibration_contract.R": "1ec4bb6f4997b865d97cdb99a7def37d",
+    "calibration_handoff.R": "fd54c4532b0bd431143751109d40e4f9",
+    "calibration_production.R": "0a0e2ae0ca18aeeff21a90fa4cb754ef",
+    "calibration_selection.R": "e724c8f68e911a3c7945d6a7025c0eda",
+    "data_generation.R": "bd04d331a705b4408a1dea019c7c513c",
+    "design_config.R": "49408a56f0c086026acff893eb7ca035",
+    "design_recruitment.R": "4bbdaee3a98868e83170c3c26b7eba2d",
+    "design_reference.R": "139571716a9cc5a8db3cdbe3af1271ff",
+    "design_stage1.R": "1d5041be5f045d260762cd733bc94ef5",
+    "design_target_size.R": "460e1cd2447322300ef3ddd0846481cb",
+    "ec_information.R": "f00ffd22440e1014ce3c5b4680025e3b",
+    "final_analysis.R": "8bf61fcb8af03e6ef0f292e5664a881d",
+    "installed_runtime.R": "d2f67e60a0ab5a81174dbe1cb910a72d",
+    "matching_planning.R": "b1e4a587766a1e279b521ff1a6a8d850",
+    "matching_selector.R": "0873f26e8c189e3a0375c212b532f459",
+    "planning_helpers.R": "18efe2fbdf1205dae3b29d040d3b54c7",
+    "production_runtime.R": "ea2fa37a67f2a9f853c41b198acccfd3",
+    "runtime_support.R": "4975402e2c205483d8595420e48a8e91",
+    "simulate_complete_trial.R": "05122a65aceaec61911f35918d1654e2",
+    "simulation_audit.R": "b48cd0a87627dd7be812f0f4fbcdca7b",
+    "simulation_data.R": "ba5bef8d94cb8cf4bcf65d1add95a88b",
+    "simulation_replay.R": "3e2a63698bf620dd0b2fc70c98d8dd09",
+    "simulation_replicates.R": "1345da4def36eec42aa5c1daf9ed7376",
+    "simulation_reservoir.R": "982de838ee93de2dcff9a7bcbb46e596",
+    "simulation_runtime.R": "4fe12d86f03c9e278a32e9ccf58923e7",
+    "simulation_summary.R": "d8dcc11384167053336fa365c2da7f4b",
+    "source_ps.R": "bb87796ae7870b0b764d614c274bc02d",
+    "stage2_implementation.R": "be1ee3c1259559e18caa5d52c36e8667",
+    "target_size_planning.R": "d68cd602ec7c0476ffbe45056dd54391",
+    "validation_assessment.R": "03e2b7a4bf789c5cf36e2222d98f32af",
+    "validation_entry.R": "f6f1cc11d7319d1f449492acf06e4530",
+    "validation_frozen.R": "27d18acb002e27cabe26f17822643923",
+    "validation_production.R": "f89b5d320fc739cac50c41f25f1fd251",
+    "budget_amendment.R": "e4f6d3962fb816c33b29306f2152f808",
+    "budget_amendment.rds": "b6823ba947846db5b5bc04774566a7cc",
+    "prepare.R": "c403f860061d64dbdd17726830aea271"
+  },
+  "review_copy_sha256": {
+    "preflight.json": "a6bbaceff4f1a043cbb7d3b580670355c83d5d5d29355d191c647b1cb39ab237",
+    "launcher/launch_configuration.json": "cbfd18aa7de2c708680acd5687ab4dd8318a45aa9a972361c93443acd1b10efd",
+    "workflow/validation_plan.json": "afeb679424e96c8a6e47d7d0a7208ef63c67cdf66c8e9ebd4a64a6aa3be0c8c7",
+    "workflow/validation_status.json": "7510ef57f087f5cc6fa20a58b6338ae1b30384f9a1e340dcb3dc696bf6ab28c5",
+    "workflow/classification.json": "da6a4e2f3d985eac4e1952e675a0f4efee17521be7eae4a7d32cf65530ba330a",
+    "workflow/summary_groups.csv": "a8eac39e838b8624c7026bb71a216006da915eeeefc8cef43ca7ebe95de35437",
+    "workflow/trial_records.csv": "ecc36381e7b3a27ce9dca3e587ab35e69b8ec42ab30b285ee7281a96f9fe6daf"
+  }
+}

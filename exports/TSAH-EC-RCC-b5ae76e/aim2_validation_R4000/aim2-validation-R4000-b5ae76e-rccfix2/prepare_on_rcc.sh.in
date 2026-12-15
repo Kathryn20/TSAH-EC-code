@@ -1,0 +1,41 @@
+#!/bin/bash
+# Prepare the prospectively amended validation budget; zero trial executions.
+(
+  set -euo pipefail
+
+  directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+  server_home=@RCC_HOME@
+  deploy="$server_home/TSAH-EC-b5ae76e"
+  root="$server_home/tsahec_runs/manuscript_grid155_b5ae76e_01"
+  builder="$server_home/aim2-calibration-b5ae76e-rccfix1/build_rng_registry.R"
+  (cd "$directory" && sha256sum -c SHA256SUMS)
+
+  if [ -n "${TSAHEC_ORIGINAL_VALIDATION_REVIEW:-}" ]; then
+    original=$(cd "$TSAHEC_ORIGINAL_VALIDATION_REVIEW" && pwd -P)
+    test -r "$original/validation_plan.rds"
+  else
+    original=AUTO
+  fi
+  test -r "$deploy/R-library/tsahec/DESCRIPTION"
+  test -r "$builder"
+
+  export R_LIBS_USER="$deploy/R-library:$server_home/TSAH-EC-1451614/R-library:$HOME/R/x86_64-redhat-linux-gnu-library/4.2"
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+  review=$(mktemp -d "$root/validation_R4000_review.XXXXXX")
+  cp "$directory/prepare.R" "$directory/budget_amendment.R" "$review/"
+  printf 'New review directory: %s\n' "$review"
+
+  /usr/bin/time -v /usr/bin/Rscript --vanilla "$review/prepare.R" \
+    "$original" "$review" "$builder" 2>&1 | tee "$review/prepare.log"
+
+  cd "$review"
+  sha256sum prepare.R budget_amendment.R budget_amendment.rds budget_amendment.json \
+    validation_plan.rds rng_schedule.csv requested_tasks.csv calibration_inputs.csv \
+    readiness.json preflight.json original_plan_search.csv rng_registry/registry_sources.csv \
+    rng_registry/registry_provenance.rds failed_prepare_reservation/rng_schedule.csv \
+    failed_prepare_reservation/provenance.rds > SHA256SUMS
+  sha256sum -c SHA256SUMS
+  printf '\nPASS: R4000 preparation files and SHA256 checks completed.\n'
+  printf 'Review directory: %s\n' "$review"
+  df -h "$review"
+)

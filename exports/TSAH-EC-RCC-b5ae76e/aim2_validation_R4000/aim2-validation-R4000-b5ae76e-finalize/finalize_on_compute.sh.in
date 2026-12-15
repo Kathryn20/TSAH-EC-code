@@ -1,0 +1,78 @@
+#!/bin/bash
+# Complete derived metadata, then test the existing Slurm launcher. No submission.
+(
+  set -euo pipefail
+  directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+  review=${1:-@RCC_HOME@/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK}
+  (cd "$directory" && sha256sum -c SHA256SUMS)
+  if [ -z "${SLURM_JOB_ID:-}" ] || [[ $(hostname) == *login* ]]; then
+    printf 'STOP: run this step in a compute-node allocation.\n' >&2
+    exit 1
+  fi
+  if [[ ! ${SLURM_MEM_PER_NODE:-} =~ ^[0-9]+$ ]] || [ "$SLURM_MEM_PER_NODE" -lt 32768 ]; then
+    printf 'STOP: request the checked 32G compute allocation.\n' >&2
+    exit 1
+  fi
+  command -v sinfo >/dev/null
+  command -v sbatch >/dev/null
+  for option in v d; do
+    cap=$(ulimit -"$option")
+    if [ "$cap" != unlimited ] && [ "$cap" -lt 33554432 ]; then
+      printf 'STOP: process limit %s is %s KiB; inspect compute resource limits.\n' "$option" "$cap" >&2
+      exit 1
+    fi
+  done
+  test -s "$review/validation_plan.rds"
+  test ! -e "$review/workflow"
+  test ! -e "$review/launcher/execution.lock"
+  lock="$review/prepare_finalization.lock"
+  if ! mkdir "$lock"; then
+    printf 'STOP: inspect the existing finalization lock: %s\n' "$lock" >&2
+    exit 1
+  fi
+  owner="${SLURM_JOB_ID}:$$:$(hostname)"
+  printf '%s\n' "$owner" > "$lock/owner"
+  release_lock() {
+    if [ -r "$lock/owner" ] && [ "$(cat "$lock/owner")" = "$owner" ]; then
+      rm "$lock/owner"
+      rmdir "$lock"
+    fi
+  }
+  trap release_lock EXIT
+  export R_LIBS_USER="@RCC_HOME@/TSAH-EC-b5ae76e/R-library:@RCC_HOME@/TSAH-EC-1451614/R-library:$HOME/R/x86_64-redhat-linux-gnu-library/4.2"
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+  attempt=$(mktemp -d "$review/finalize_attempt.XXXXXX")
+  cp "$directory/finalize_prepare.R" "$directory/finalize_on_compute.sh" "$attempt/"
+  printf 'Slurm job: %s | Host: %s | Audit: %s\n' "$SLURM_JOB_ID" "$(hostname)" "$attempt"
+  if [ ! -e "$review/SHA256SUMS" ]; then
+    /usr/bin/time -v -o "$attempt/finalization_resources.txt" \
+      /usr/bin/Rscript --vanilla "$attempt/finalize_prepare.R" "$review" "$attempt" \
+      2>&1 | tee "$attempt/finalization.log"
+    (
+      cd "$review"
+      sha256sum validation_plan.rds prepare.R prepare.log budget_amendment.R \
+        budget_amendment.rds budget_amendment.json original_plan_search.csv \
+        rng_registry/registry_sources.csv rng_registry/registry_provenance.rds \
+        failed_prepare_reservation/rng_schedule.csv failed_prepare_reservation/provenance.rds \
+        rng_schedule.csv requested_tasks.csv calibration_inputs.csv readiness.json preflight.json \
+        "${attempt##*/}/finalize_prepare.R" "${attempt##*/}/finalize_on_compute.sh" \
+        "${attempt##*/}/preserved_inputs.csv" "${attempt##*/}/finalization_result.rds" \
+        > "$attempt/SHA256SUMS.review"
+      sha256sum -c "$attempt/SHA256SUMS.review"
+      test ! -e SHA256SUMS
+      mv "$attempt/SHA256SUMS.review" SHA256SUMS
+    )
+  else
+    (cd "$review" && sha256sum -c SHA256SUMS)
+    printf 'Existing completion manifest verified; metadata not rewritten.\n'
+  fi
+  export TSAHEC_VALIDATION_REVIEW="$review"
+  preflight=@RCC_HOME@/aim2-validation-R4000-b5ae76e-rccfix2/preflight_on_rcc.sh
+  test -r "$preflight"
+  /usr/bin/time -v -o "$attempt/preflight_resources.txt" \
+    /bin/bash "$preflight" 2>&1 | tee "$attempt/preflight.log"
+  printf '\nPASS: preparation finalized and submission preflight passed; no validation job submitted.\n'
+  printf 'Review: %s\nLauncher: %s\nAudit: %s\n' "$review" "$review/launcher/submit_validation.sbatch" "$attempt"
+  if [ -r "$attempt/finalization_resources.txt" ]; then cat "$attempt/finalization_resources.txt"; fi
+  cat "$attempt/preflight_resources.txt"
+)

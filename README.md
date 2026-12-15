@@ -16,6 +16,13 @@ paths and registered random streams. Existing server deployments are unchanged.
 The [Aim 1 manual](docs/code_usage/AIM1_USER_MANUAL_EN.md) covers the validated
 rule handoff, prespecified sensitivities and Tables 3–7.
 
+## December 7 manuscript · independent validation
+
+The package default is 5,000 trials per scenario. For Table 7, a prospective
+[budget amendment and RCC workflow](exports/TSAH-EC-RCC-b5ae76e/aim2_validation_R4000/README.md)
+set the budget to 4,000 under H0 and 4,000 under H1 before validation began.
+The archive includes checks for the source files and the separately shared results.
+
 ## Code map
 
 | Directory | Responsibility |

@@ -1,0 +1,51 @@
+#!/bin/bash
+# Submit the verified saved plan once. This script is not executed locally.
+(
+  set -euo pipefail
+  review=@RCC_HOME@/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK
+  launcher="$review/launcher"
+  submit="$launcher/submit_validation.sbatch"
+
+  test -r "$submit"
+  (cd "$review" && sha256sum --quiet -c SHA256SUMS)
+  (cd "$launcher" && sha256sum --quiet -c SHA256SUMS)
+
+  if [ -e "$review/workflow" ] || [ -e "$launcher/execution.lock" ]; then
+    printf 'STOP: validation workflow or execution lock exists; inspect before submitting.\n' >&2
+    exit 1
+  fi
+
+  record="$launcher/submission"
+  if ! mkdir "$record"; then
+    printf 'STOP: a submission record exists; do not submit again.\n%s\n' "$record" >&2
+    if [ -r "$record/job_id.txt" ]; then cat "$record/job_id.txt"; fi
+    exit 1
+  fi
+  # Keep this reservation even if submission status is ambiguous.
+  date -u '+%Y-%m-%dT%H:%M:%SZ' > "$record/submitted_at_utc.txt"
+  cp "$submit" "$record/submitted_script.sbatch"
+  cp "$launcher/launch_configuration.json" "$record/launch_configuration.json"
+  cp "$review/SHA256SUMS" "$record/review_SHA256SUMS"
+  cp "$launcher/SHA256SUMS" "$record/launcher_SHA256SUMS"
+  printf 'sbatch --parsable --propagate=NONE %s\n' "$submit" > "$record/command.txt"
+
+  if ! sbatch --parsable --propagate=NONE "$submit" \
+      > "$record/sbatch.stdout" 2> "$record/sbatch.stderr"; then
+    cat "$record/sbatch.stderr" >&2
+    printf 'STOP: submission status requires inspection; record retained. Do not resubmit.\n' >&2
+    exit 1
+  fi
+
+  reply=$(cat "$record/sbatch.stdout")
+  job_id=${reply%%;*}
+  if [[ ! "$job_id" =~ ^[0-9]+$ ]]; then
+    printf 'STOP: unexpected sbatch reply; inspect %s, do not resubmit.\n' "$record" >&2
+    exit 1
+  fi
+  printf '%s\n' "$job_id" > "$record/job_id.txt"
+  printf 'stage\tjob_id\nvalidation\t%s\n' "$job_id" > "$record/job_ids.tsv"
+  printf 'Submitted batch job %s\n' "$job_id"
+  printf 'Job ID record: %s\n' "$record/job_id.txt"
+  printf 'Trial output: %s/workflow\n' "$review"
+  printf 'Run log: %s/logs/validation-%s.out\n' "$launcher" "$job_id"
+)
