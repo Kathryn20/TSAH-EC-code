@@ -1,0 +1,20 @@
+{
+  "schema": "tsahec_supplementary_rcc_config_v1",
+  "validation_review_dir": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK",
+  "validation_dir": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK/workflow",
+  "primary_results_dir": "/example/rcc/tsahec_runs/aim1_n70_x42_M155_R2000_01",
+  "output_dir": "/example/rcc/tsahec_runs/supplementary_run01",
+  "seeds": [2026112491, 2026112492, 2026112493, 2026112494, 2026112495, 2026112496, 2026112497],
+  "expected": {
+    "n_S": 70,
+    "x": 42,
+    "n_H": 300,
+    "M": 155,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "R": 2000,
+  "batch_size": 200,
+  "prior_rng_schedule_files": [],
+  "save_policy": "light_success_preserved_shared_conduct_full_error"
+}

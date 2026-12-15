@@ -33,3 +33,8 @@ implementation. Public function names and loader entry paths are retained;
 implementation files are now grouped by responsibility. See the
 [migration table](docs/code_usage/CODE_MIGRATION_20261106.md).
 
+## Supplementary analyses
+
+The [supplementary analysis guide](docs/supplementary/README.md) links the seven
+sensitivity settings, frozen configuration, reporting functions and collection
+recovery. It also shows how to verify the original tables from saved records.
