@@ -1,0 +1,40 @@
+{
+  "github_base": "a9a2b689e4f3c3f62b8198eb32b123cf78e69565",
+  "primary_source": "fd5d1c6eb20a7bba9d0d50c0bfe24f7130138b14",
+  "engine_source": "b5ae76e1d867c6e83cc9a2c3cf78a7e43d68ff51",
+  "engine_package": "tsahec 0.1.0",
+  "runtime": {
+    "R": "4.5.2",
+    "platform": "x86_64-redhat-linux-gnu",
+    "brglm2": "1.1.1",
+    "detectseparation": "0.4.0",
+    "jsonlite": "2.0.0"
+  },
+  "deployment_archives": {
+    "TSAH-EC-aim1-RCC-fd5d1c6.tar.gz": {
+      "sha256": "d364042f55ded6aaf9ba925f9eeb534305e0db217626dbaa8922dd88501d6581",
+      "manifest_entries": 75
+    },
+    "TSAH-EC-aim1-launch.tar.gz": {
+      "sha256": "7adf844b39b3561cb4885c6047428365880810313de6ab465689ec84a4db697d",
+      "manifest_entries": 6
+    },
+    "TSAH-EC-aim1-x5-shift-20261125.tar.gz": {
+      "sha256": "03874545ea27c72587b3eb71d37f7a3b74968c1461c6e59ebf104ec87510b128",
+      "manifest_entries": 35
+    }
+  },
+  "primary": {
+    "study": "bab94e7d7e44edc1f2e4b176b9992271",
+    "collection": "7b83bdd2026574078e1d26c86ec69f24"
+  },
+  "additional": {
+    "study": "ab703191b6e79bcbc575ad665eafcf29",
+    "collection": "1d4c1d910da591d4d7e2babb3aeb8dde"
+  },
+  "manuscript_december_7": {
+    "commit": "c5fcee9b7ab825107bca38bfde95bbda0b302c12",
+    "path": "tables/simulation_result_shells_baseline_shift.tex",
+    "blob": "ce7226a3b8c11fd7c98ae2918c29620840f1b249"
+  }
+}

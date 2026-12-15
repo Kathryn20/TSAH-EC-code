@@ -1,0 +1,156 @@
+{
+  "schema": "tsahec_supplementary_execution_plan_v1",
+  "status": "implemented_locally_tested_not_prepared_on_RCC",
+  "date": "2026-11-24",
+  "github_commit": "a9a2b689e4f3c3f62b8198eb32b123cf78e69565",
+  "manuscript_commit": "694d696a462ed4579394ac8a582de58c10506556",
+  "installed_package_commit": "b5ae76e1d867c6e83cc9a2c3cf78a7e43d68ff51",
+  "profile": {
+    "n_S": 70,
+    "x": 42,
+    "n_H": 300,
+    "expected_M": 155,
+    "M_source": "original_passing_Aim2_handoff",
+    "lambda_value": 0.5,
+    "p0": 0.45,
+    "p1": 0.6,
+    "experimental_prior": [
+      1,
+      1
+    ],
+    "control_prior": [
+      4.5,
+      5.5
+    ],
+    "kappa": 0.5,
+    "rho_min": 0.1,
+    "xi": 0.5,
+    "alpha_star": 0.05,
+    "coverage_level": 0.95,
+    "cc_cap": "M",
+    "source_model": "six_main_effects",
+    "prediction": "Normal",
+    "method": "support",
+    "R_per_setting_per_scenario": 2000,
+    "B": 1000,
+    "B_boot": 1000
+  },
+  "settings": [
+    {
+      "sensitivity": "kappa_030",
+      "changed_field": "kappa",
+      "changed_value": 0.3,
+      "shared_conduct": true,
+      "master_seed": 2026112491
+    },
+    {
+      "sensitivity": "kappa_070",
+      "changed_field": "kappa",
+      "changed_value": 0.7,
+      "shared_conduct": true,
+      "master_seed": 2026112492
+    },
+    {
+      "sensitivity": "rho_min_025",
+      "changed_field": "rho_min",
+      "changed_value": 0.25,
+      "shared_conduct": false,
+      "master_seed": 2026112493
+    },
+    {
+      "sensitivity": "no_truncation",
+      "changed_field": "weight_truncation",
+      "changed_value": false,
+      "shared_conduct": false,
+      "master_seed": 2026112494
+    },
+    {
+      "sensitivity": "omit_x5",
+      "changed_field": "source_covariates",
+      "changed_value": "X1,X2,X3,X4,X6",
+      "shared_conduct": false,
+      "master_seed": 2026112495
+    },
+    {
+      "sensitivity": "historical_minus_020",
+      "changed_field": "historical_logit_shift",
+      "changed_value": -0.2,
+      "shared_conduct": false,
+      "master_seed": 2026112496
+    },
+    {
+      "sensitivity": "historical_plus_020",
+      "changed_field": "historical_logit_shift",
+      "changed_value": 0.2,
+      "shared_conduct": false,
+      "master_seed": 2026112497
+    }
+  ],
+  "budget": {
+    "setting_count": 7,
+    "scenario_cells": 14,
+    "scenario_analyses": 28000,
+    "shared_conduct_pairs": 4000,
+    "ordinary_scenario_packets": 20000,
+    "batch_count": 120,
+    "paired_batches": 20,
+    "ordinary_batches": 100,
+    "paired_batch_size_in_pairs": 200,
+    "paired_batch_scenario_analyses": 400,
+    "ordinary_batch_size": 200,
+    "expected_unique_component_states_current_scheme": 256000,
+    "additional_S5_analyses": 0,
+    "additional_S3_S4_trials": 0
+  },
+  "resources_proposed": {
+    "account": "genacc_q",
+    "partition": "genacc_q",
+    "cpus_per_task": 1,
+    "array": "1-120%10",
+    "prepare_memory_gib": 32,
+    "prepare_hours": 2,
+    "worker_memory_gib": 16,
+    "worker_hours": 24,
+    "collect_memory_gib": 16,
+    "collect_hours": 12
+  },
+  "execution": {
+    "seed_reservations": 0,
+    "prepared_plans": 0,
+    "new_patients_generated": 0,
+    "new_trials": 0,
+    "new_bootstrap_draws": 0,
+    "rcc_jobs_submitted": 0,
+    "implementation_status": "implemented_local_tests_before_RCC_prepare",
+    "scope": "formal_RNG_reservations_and_RCC_operations_only"
+  },
+  "tables": {
+    "S1": "settings_only",
+    "S2": "new_runs",
+    "S3": "existing_Aim1_and_original_independent_validation",
+    "S4": "existing_stable_Aim1",
+    "S5": "same_kappa_runs_as_S2"
+  },
+  "source_verification": {
+    "relevant_files_checked": 16,
+    "all_match": true,
+    "original_rcc_files_not_freshly_downloaded": true
+  },
+  "current_output_roots": {
+    "primary": "/example/rcc/tsahec_runs/aim1_n70_x42_M155_R2000_01",
+    "validation": "/example/rcc/tsahec_runs/manuscript_grid155_b5ae76e_01/validation_R4000_review.kOzeDK"
+  },
+  "future_output_root_proposed": "/example/rcc/tsahec_runs/supplementary_run01",
+  "base_github_commit": "a9a2b689e4f3c3f62b8198eb32b123cf78e69565",
+  "extension_version": "supplementary_20261124_local_files_SHA256",
+  "seed_status": "prespecified_not_reserved_for_formal_runs",
+  "local_acceptance": {
+    "test_only_scenario_packets": 2,
+    "reference_final_analyses": 1,
+    "bootstrap_draws": 300,
+    "reserved_test_component_states": 20,
+    "controller_checks": 30,
+    "reporting_checks": 23,
+    "scientific_checks": 10
+  }
+}

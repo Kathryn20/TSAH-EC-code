@@ -1,0 +1,8 @@
+sensitivity,changed_field,changed_value,method,n_S,x,n_H,expected_M,lambda_value,R_per_scenario,B,B_boot,scenario_ids,shared_conduct_across_scenarios,scenario_analyses,batch_ids,batch_count,tables,seed_status,execution_status,master_seed_default
+kappa_030,kappa,0.3,support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",true,4000,1-10,10,"S2,S5",prespecified_not_reserved,planning_only,2026112491
+kappa_070,kappa,0.7,support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",true,4000,11-20,10,"S2,S5",prespecified_not_reserved,planning_only,2026112492
+rho_min_025,rho_min,0.25,support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",false,4000,21-40,20,S2,prespecified_not_reserved,planning_only,2026112493
+no_truncation,weight_truncation,false,support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",false,4000,41-60,20,S2,prespecified_not_reserved,planning_only,2026112494
+omit_x5,source_covariates,"X1,X2,X3,X4,X6",support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",false,4000,61-80,20,S2,prespecified_not_reserved,planning_only,2026112495
+historical_minus_020,historical_logit_shift,-0.2,support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",false,4000,81-100,20,S2,prespecified_not_reserved,planning_only,2026112496
+historical_plus_020,historical_logit_shift,0.2,support,70,42,300,155,0.5,2000,1000,1000,"H0,H1",false,4000,101-120,20,S2,prespecified_not_reserved,planning_only,2026112497

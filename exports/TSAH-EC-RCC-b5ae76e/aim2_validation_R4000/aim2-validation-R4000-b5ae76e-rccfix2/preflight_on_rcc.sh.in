@@ -1,0 +1,82 @@
+#!/bin/bash
+# Prepare and inspect a saved validation plan before submission.
+(
+  set -euo pipefail
+  shopt -s nullglob
+
+  directory=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+  server_home=@RCC_HOME@
+  deploy="$server_home/TSAH-EC-b5ae76e"
+  run_parent="$server_home/tsahec_runs/manuscript_grid155_b5ae76e_01"
+  rscript=/usr/bin/Rscript
+
+  (cd "$directory" && sha256sum -c SHA256SUMS)
+
+  if [ -n "${TSAHEC_VALIDATION_REVIEW:-}" ]; then
+    review="$TSAHEC_VALIDATION_REVIEW"
+  else
+    plans=("$run_parent"/validation_R4000_review.*/validation_plan.rds)
+    if [ "${#plans[@]}" -ne 1 ]; then
+      printf 'STOP: found %s validation plans. Set TSAHEC_VALIDATION_REVIEW to the intended review directory.\n' \
+        "${#plans[@]}" >&2
+      if [ "${#plans[@]}" -gt 0 ]; then
+        printf '%s\n' "${plans[@]}" >&2
+      fi
+      exit 1
+    fi
+    review=$(dirname "${plans[0]}")
+  fi
+
+  review=$(cd "$review" && pwd -P)
+  test -r "$review/validation_plan.rds"
+  test -r "$review/SHA256SUMS"
+  test -r "$deploy/R-library/tsahec/DESCRIPTION"
+  (cd "$review" && sha256sum -c SHA256SUMS)
+
+  export R_LIBS_USER="$deploy/R-library:$server_home/TSAH-EC-1451614/R-library:$HOME/R/x86_64-redhat-linux-gnu-library/4.2"
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+  "$rscript" --vanilla "$directory/configure.R" "$review"
+  launcher="$review/launcher"
+  submit="$launcher/submit_validation.sbatch"
+  test -r "$submit"
+  test -r "$launcher/SHA256SUMS"
+  bash -n "$submit"
+  (cd "$launcher" && sha256sum -c SHA256SUMS)
+
+  sinfo -h -p genacc_q -o '%l' > "$launcher/partition_limit.txt"
+  printf '\nPartition time limit\n'
+  cat "$launcher/partition_limit.txt"
+
+  "$rscript" --vanilla - "$launcher/partition_limit.txt" <<'RSCRIPT'
+value <- trimws(readLines(commandArgs(TRUE)[[1L]], warn = FALSE))
+value <- unique(value[nzchar(value)])
+if (length(value) != 1L) {
+  stop("Expected exactly one genacc_q partition time limit.")
+}
+if (toupper(value) == "INFINITE") {
+  cat("PASS: genacc_q permits the requested 72-hour allocation.\n")
+} else {
+  if (!grepl("^([0-9]+-)?[0-9]+:[0-9]{2}:[0-9]{2}$", value)) {
+    stop("Unrecognized partition time limit: ", value)
+  }
+  parts <- strsplit(value, "-", fixed = TRUE)[[1L]]
+  days <- if (length(parts) == 2L) as.numeric(parts[[1L]]) else 0
+  clock <- as.numeric(strsplit(tail(parts, 1L), ":", fixed = TRUE)[[1L]])
+  if (any(!is.finite(c(days, clock))) || any(clock[2:3] >= 60)) {
+    stop("Invalid partition time limit: ", value)
+  }
+  hours <- 24 * days + clock[[1L]] + clock[[2L]] / 60 + clock[[3L]] / 3600
+  if (hours < 72) {
+    stop("genacc_q permits ", value, "; the generated script requests 72 hours. Review resources before submission.")
+  }
+  cat("PASS: genacc_q permits the requested 72-hour allocation.\n")
+}
+RSCRIPT
+
+  sbatch --test-only "$submit" 2>&1 | tee "$launcher/slurm_preflight.log"
+  printf '\nPASS: saved validation plan and Slurm submission checks completed.\n'
+  printf 'Review directory: %s\n' "$review"
+  printf 'Slurm script: %s\n' "$submit"
+  printf 'Validation trials executed by this preflight: 0\n'
+)

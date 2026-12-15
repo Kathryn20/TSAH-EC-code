@@ -1,0 +1,60 @@
+{
+  "base_github_commit": "a9a2b689e4f3c3f62b8198eb32b123cf78e69565",
+  "science_package_commit": "b5ae76e1d867c6e83cc9a2c3cf78a7e43d68ff51",
+  "base_rcc_workflow_commit": "fd5d1c6",
+  "extension_version": "supplementary_RCC_20261124",
+  "manuscript_reporting_commit": "694d696a462ed4579394ac8a582de58c10506556",
+  "frozen_design_manuscript_commit": "477eec39a34b0099c05dc3c0a0e1c1dd83cebe76",
+  "package_sha256": "1ff3086ab2acba33eaf48ff0329b2410d8a63cbd203e4b6b0dd20ef68ef6cdc2",
+  "budget": {
+    "batches": 120,
+    "scenario_analyses": 28000,
+    "R_per_setting_scenario": 2000,
+    "B": 1000,
+    "B_boot": 1000,
+    "paired_batches": 20,
+    "ordinary_batches": 100,
+    "expected_component_states": 256000
+  },
+  "formal_seeds": {
+    "kappa_030": 2026112491,
+    "kappa_070": 2026112492,
+    "rho_min_025": 2026112493,
+    "no_truncation": 2026112494,
+    "omit_x5": 2026112495,
+    "historical_minus_020": 2026112496,
+    "historical_plus_020": 2026112497
+  },
+  "local_test_reserved_states": 20,
+  "local_test_reservation_file": "provenance/local_test_rng_schedule.csv",
+  "package": "tsahec 0.1.0",
+  "rcc_archive_sha256": "b7c86d0015baa671eecdad1d4bda63906d7e0db2c6f9040b5773dec7533def0c",
+  "recovery_archive_sha256": "9414b33ef13502401dcef4336c0050c76c2ddc566c403688338b2c13bd98c7a7",
+  "study_signature": "8bd5603dd5a4f1d50bc740d57aa47324",
+  "collection_signature": "e4707dcf7ca32b6abb5da27ed6899143",
+  "runtime": {
+    "R": "4.5.2",
+    "platform": "x86_64-redhat-linux-gnu",
+    "brglm2": "1.1.1",
+    "detectseparation": "0.4.0",
+    "jsonlite": "2.0.0"
+  },
+  "validation_id": "validation_R4000_review.kOzeDK",
+  "frozen_design_id": "calibrated-design-62a01616b4daaebc",
+  "rule_id": "candidate-2d3d32b16232d272",
+  "review_copy_sha256": {
+    "collection.rds": "7fbdf179c36c07d9577472340a7817bb01094e205039e040d0656672c1a5a9e9",
+    "configuration.json": "96e4dd719573ca26c45b44e30176e13ef2579c74553c93f1f518913ee8c1d2d8",
+    "frozen.rds": "ff1f9d8e6a30b4ed9cdbd2f92b28e73363e0b6ad39c6071dcc888b5a0453359e",
+    "method_records.csv": "ca78605f74fd6a7b2c37336f6fa9c91ddfbf9ae868e7b0253f6c080d9c291433",
+    "preparation.json": "5dab4116a0b36f8e2545bf0f43f831c4602b20f54c3e56b6186d5af316b20386",
+    "tables/existing_result_status.csv": "a9a1b9e7b66b199a926786c7207d7c81558d30959f9867a89c5fcc42ef1dd8ef",
+    "tables/new_run_status.csv": "0b7fdf6297674c97316b79e3c150d4072186beef9c924c91f8c5394b43f3b9c7",
+    "tables/tableS1_settings.csv": "68e42f1d5c26f0b2b5f3a3f061de591f01d9b9cb5a55a9880dbe633f5ba11ee1",
+    "tables/tableS2_sensitivity.csv": "1954f4705332fcfdba6d87693d31f77c2a1885bc751b0c5329a4a06562e759ab",
+    "tables/tableS3_fallback_limits.csv": "aec6123cb9afe94e46337f2f9b9905e0d8f4132ce6a167446d54820c42a453fb",
+    "tables/tableS4_bootstrap_se.csv": "61e83f24f777717295cc55251defacccf8a19e773d77c6fe01c0b3507f0a82de",
+    "tables/tableS5_lock_timing.csv": "cef4f7e7783b4672be08d32925b92cd26a78943bcc3439b944130e87c3fe6a9b",
+    "task_status.csv": "022c5b7f515c879d452c23d55f2dea185a9bb1c84dd996d35712c50e320e67e8"
+  }
+}
