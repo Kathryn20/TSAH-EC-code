@@ -2,6 +2,44 @@
 
 **Question.** What does a second, outcome-blind recruitment decision change, and how much room is left to implement that decision? This is a separate baseline-only experiment. It does not replace Aim 1, validate Aim 2 or change any frozen source, production target, analysis rule or randomization probabilities in an ongoing trial.
 
+## Follow one simulated trial from the forecast to the remaining assignments
+
+This is replicate 1 from the R timing experiment, not a patient dataset, a typical trial, or a proposed default. The response count 42 out of 70 is an **input** that sets the experimental target at 155. The 70 baseline records were not selected for having 42 responses. None of these 70 patients is included in the randomized comparison.
+
+There are 300 candidate historical records. The median forecast of the effective sample size (ESS) is 118.139. The initial number of concurrent controls (CCs) is max(16, ceiling(155 − 118.139)) = 37. No historical patients are selected for the final analysis at this point. Compare three ways of running the trial with the same initial allocation list. The shifted rows use the same one-SD change in X5 throughout Stage 2.
+
+| Stage 2 case mix | Check after each arm reaches | Minimum E / CC | Actual E / CC | Historical IDs selected | ESS at check | Final CC target | E / CC still needed | Final ESS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unchanged | 50% | 78 / 19 | 78 / 20 | 152 | 125.05 | 37 | 77 / 17 | 145.71 |
+| Shifted | 50% | 78 / 19 | 78 / 20 | 164 | 60.76 | 95 | 77 / 75 | 77.69 |
+| Shifted | 70% | 109 / 26 | 109 / 28 | 164 | 60.80 | 95 | 46 / 67 | 77.16 |
+
+E denotes experimental treatment. In the shifted 50% row, 164 records pass screening but their weights are unequal. The resulting ESS is only 60.76. The team raises the total CC target from 37 to ceiling(155 − 60.76) = 95. **58 is the increase in the target, not the number of CCs still to recruit.** With 20 already enrolled, 75 more are needed: 17 from the original plan and 58 added at reassessment.
+
+Delaying the check to 70% leaves 67 CCs and 46 experimental patients to enroll. The final targets are unchanged, but controls now account for 59.3% of remaining assignments instead of 49.3%. These are alternative trial designs, not two opportunities to change the same trial. Equal counts of selected records need not mean identical IDs. Each design fixes its selected IDs at its own checkpoint and re-estimates weights only at completion.
+
+This particular increase was large: at the one-SD shift and 50% check, 60 of 1,200 replicates required at least 58 extra CCs. Across all 1,200 paths with that shift, 106, 55 and 24 fell below the final ESS benchmark at 30%, 50% and 70%, respectively. In contrast, 9, 102 and 572 needed more CC than experimental assignments after the pause. These counts concern a planning benchmark and remaining assignments, not statistical power or actual accrual failures.
+
+After the full R run below, reproduce these rows and counts from the repository root:
+
+```r
+z <- read.csv("../lt-run/replicates.csv")
+x <- subset(z, replicate_id == 1 &
+            ((shift_SD == 0 & kappa == .5) | (shift_SD == 1 & kappa %in% c(.5,.7))))
+cols <- c("shift_SD", "kappa", "forecast_ESS", "planned_CC", "threshold_E",
+          "threshold_CC", "E_at_lock", "CC_at_lock", "n_locked", "operational_ESS",
+          "final_CC", "topup_size", "remaining_E", "remaining_CC", "final_ESS")
+print(round(x[cols], 3), row.names = FALSE)
+u <- subset(z, shift_SD == 1)
+stopifnot(nrow(u) == 3600, all(table(u$kappa) == 1200),
+          all(u$remaining_CC == u$final_CC - u$CC_at_lock),
+          all(u$topup_size == u$final_CC - u$planned_CC),
+          sum(u$kappa == .5 & u$topup_size >= 58) == 60)
+print(aggregate(cbind(P_I_below_M, P_CC_gt_E) ~ kappa, u, sum))
+```
+
+See [the separate paired analysis](POLICY_DECOMPOSITION.md) for comparisons holding the timing and selected ECs fixed.
+
 ## Reproduce from the repository root
 
 Base tested: a9a2b689e4f3c3f62b8198eb32b123cf78e69565. Use a full checkout and the project's prototype dependencies. Reference environment: R 4.5.0, brglm2 0.9.2, detectseparation 0.4.0, jsonlite 1.9.1. No additional R packages required. Use fresh output directories outside the repository.
