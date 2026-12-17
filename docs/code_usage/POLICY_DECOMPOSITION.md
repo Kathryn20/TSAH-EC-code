@@ -38,6 +38,28 @@ The fixed increment is a **post hoc benchmark**: the earlier, separate R timing 
 
 At one SD and 50%, L minus P changes RMSE by +0.00077 pp (paired MCSE 0.00264), T minus L by −0.29260 pp (0.00284). T versus A: 68.461 versus 69.434 CCs, 161 versus 385 shortfalls, difference −5.60 pp (0.4674); RMSE difference +0.00151 pp (0.00184). The more severe shortfall difference is only −0.70 pp (0.1834). This is neither an equivalence test nor a claim of uniform improvement.
 
+## How many additional controls could the trial recruit?
+
+The number 32 plays two different roles. A fixed increase adds 32 even if the reassessment finds no deficit. A **limit** of 32 lets the team add 0 to 32 according to the reassessment. Both respect the existing maximum of M. We chose 32 for comparison with the retrospective fixed increase above, not as an optimal budget. This is a separate post hoc sensitivity analysis; the proposed trial rule is unchanged.
+
+To reproduce it after the simulation above (or from its existing records.npy and run.json):
+
+    python tests/test_recruitment_limit.py
+    python development/pilots/recruitment_limit.py ../policy-4000
+
+[All 12 cells](recruitment_limit.csv) are from the same 4,000 paired IDs in this experiment. They are not the 2,000 trials per cell of Table 6 or the 1,200 of the timing pilot. No archived R records are required. The table here uses the 50% checkpoint.
+
+| Shift (SD) | Mean increase requested | 90th percentile | Requests above 32 | Below M: adaptive | Below M: limited to 32 | Below M: fixed +32 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3.01 | 10 | 2 | 9 | 9 | 0 |
+| 0.4 | 6.60 | 18 | 26 | 349 | 349 | 29 |
+| 1 | 31.03 | 50 | 1,804 | 161 | 454 | 385 |
+| 2 | 79.68 | 99 | 3,994 | 849 | 3,986 | 3,986 |
+
+The increase is the updated concurrent-control quota minus the initial quota, including zeros. The 90th percentile is the smallest integer covering at least 90% of requests (ordered observation 3,600). At 1 SD, 388 requests exceeded 50. A request above 32 is not itself a shortfall: the latter is determined after the final refit. A limit of 32 reduced the mean increase from 31.03 to 25.52 and changed the number below 155 by 293 (293 limited only, 0 adaptive only; +7.325 percentage points, paired MCSE 0.412). Counts below 139.5 changed from 43 to 84, and RMSE from 5.440 to 5.484 percentage points. Neither threshold measures power.
+
+For each replicate the limited quota is min(T quota, initial quota + 32). Where T requests more than 32, use the entire A record; otherwise use T. This is exact for these simulations because both policies use identical data through the checkpoint, external IDs, random priorities for the remaining assignments and the same refit for a given quota. The quota decision uses only baseline information. Do not truncate the count while keeping the original weights, choose by final performance, or apply the shortcut to a different limit. A direct run of finish(min(final, plan + 32)) reproduced all seven measures exactly in all 12 cells. In the CSV, diff_pp and mcse_pp use the mean and sample SD divided by the square root of the number of pairs, respectively, of 100 times the limited-minus-adaptive shortfall indicator difference. A zero empirical MCSE means no observed discordance, not zero uncertainty. These simulations do not assess delays, a limit on the fraction of remaining allocations, or the performance of a binding cap in a particular clinical trial.
+
 ## Reference results
 
 | Shift (SD) | Time | Rule | Mean CC | Shortfall % | Large gap % | RMSE pp | MCSE pp |
