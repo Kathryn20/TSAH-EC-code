@@ -31,4 +31,6 @@ See [archive instructions](../SUBMISSION_CHECK.md). Run only on unmodified files
 
     python3 development/pilots/check_table6_precision.py F01 F02
 
-This additional read-only check requires the two frozen Table 6 exports. It reports bias, empirical SD, mean and RMS bootstrap SE, RMSE, coverage among available intervals, missing intervals, fallback and rejection counts. The reader was tested with synthetic fixtures. An actual check against the private exports is still pending. It does not replace the authors' archive verification.
+This additional read-only check requires the two frozen Table 6 exports. It reports bias, empirical SD, mean and RMS bootstrap SE, RMSE, coverage among available intervals, missing intervals, fallback and rejection counts. We tested the reader with synthetic fixtures and ran it on the original exports after verifying their SHA-256 digests. The [precision summary](table6_precision.csv) has 16 rows: two strategies, two hypotheses and four shifts. The [recruitment summary](table6_recruitment.csv) reports the post hoc paired comparisons under the alternative, including the number of trials in which the uncapped increase exceeded each reserve. These are the 2,000-pair comparisons in Table 6, **not** the separate simulations with 4,000 pairs described above.
+
+The [verification notes](../SUBMISSION_CHECK.md) include instructions and describe the limits of these checks. The separate comparison of two candidate rules at calibration is not verified by the Table 6 or independent validation exports.
