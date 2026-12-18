@@ -83,6 +83,7 @@ def selected(rows, levels, n=N):
                     and int(r["checkpoint_index"]) == e + c and 0 <= op <= 300.000001
                     and nc == max(initial, math.ceil(M - op)), label + ": checkpoint")
             pair["majority"] = nc - c > M - e
+            pair["over_e"], pair["over_c"] = e - te, c - tc
         else:
             require(nc == initial, label + ": plan-only top-up")
         pair[method] = (nc, nc + ess)
@@ -99,6 +100,9 @@ def metrics(group):
     s, p = ([row[key][1] for row in pairs] for key in METHODS)
     delta = [(x < M) - (y < M) for x, y in zip(s, p)]
     inc = sorted(row["support"][0] - row["planning_only"][0] for row in pairs)
+    positive = [v for v in inc if v > 0]
+    beyond_e = sum(row["over_e"] > 0 for row in pairs)
+    beyond_c = sum(row["over_c"] > 0 for row in pairs)
     return {
         "n": len(pairs),
         "short_P": sum(v < M for v in p), "short_S": sum(v < M for v in s),
@@ -109,6 +113,12 @@ def metrics(group):
         "diff_pp": 100*fmean(delta), "paired_mcse_pp": 100*stdev(delta)/math.sqrt(len(delta)),
         "mean_extra_CC": fmean(inc), "p90_extra_CC": inc[math.ceil(.9*len(inc))-1],
         "remaining_CC_majority_S": sum(row["majority"] for row in pairs),
+        "at_both_thresholds": len(pairs) - beyond_e - beyond_c,
+        "above_E_threshold": beyond_e, "above_CC_threshold": beyond_c,
+        "any_extra_CC": len(positive),
+        "mean_extra_if_positive": fmean(positive) if positive else None,
+        # Uncapped demand above a reserve, not shortfalls after imposing a cap.
+        **{f"extra_gt_{b}": sum(x > b for x in inc) for b in (7, 10, 15, 18)},
     }
 
 

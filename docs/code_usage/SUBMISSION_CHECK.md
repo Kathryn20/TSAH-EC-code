@@ -1,9 +1,9 @@
 # Pre-submission numerical review: what reassessment changes
 
-**Status: independent reconstruction completed; comparison with the private exports pending.**
-The calculations support retaining the reported main results. No production code, target,
-randomization rule, or original result was changed. The extra analysis below is descriptive.
-Please confirm its counts using the original CSVs before moving new numbers into the paper.
+**Status: selected numerical checks passed on the four original December exports.**
+The additional analyses are descriptive. No production code, randomization rule, trial
+record or primary result was changed. The validation of the selected rule is separate
+from the original comparison between calibration candidates, which is not in these files.
 
 ## What a trial team would want to know
 
@@ -12,8 +12,8 @@ when we find out? The initial plan can save enrollments relative to a fully rand
 second stage. The later check cannot reduce that initial commitment. It gives the team a
 chance to recruit more concurrent controls if the first forecast was too optimistic.
 
-The following are the **same fixed inputs and random streams as Table 6**, reconstructed
-independently. Each row concerns 2,000 simulated trials under the alternative at moderate
+These results were reconstructed independently and checked against the original
+Table 6 exports. Each row concerns 2,000 simulated trials under the alternative at moderate
 overlap, with 155 experimental patients and a 50% checkpoint in each arm. P uses the initial
 quota and selects external controls at the end. S selects them at the checkpoint and can
 increase that quota. These policies differ in both selection time and recruitment.
@@ -46,7 +46,29 @@ Carlo standard error is the sample SD of these differences divided by the square
 streams. Shortfall frequency need not increase monotonically: both the size of the increase
 and the weights fitted at the end change with the patient mix.
 
-### Suggested Results text after checking the exports
+### What the checkpoint and the recruitment budget mean
+
+In the prespecified 0.4 SD setting, the following post hoc results use the original
+2,000 pairs under H1. Both arms were exactly at their thresholds in 345 trials.
+The experimental arm was above its threshold in 877; control was above it in 778.
+These are mutually exclusive under the first joint crossing rule. The excess accrual
+in one arm **before** reassessment is distinct from a change in the total control quota.
+
+For example, in replicate 470 the forecast ESS was 118.57. The initial targets were
+155 and 37. The thresholds were 78 and 19 but the counts at reassessment were 88
+and 19. The 168 selected historical patients had an ESS of 107.79. The revised CC
+target was 48: 11 extra, but 29 still to enroll, alongside 67 experimental patients.
+The final refit on the same EC set gave ESS 139.14. No second adjustment was made.
+This is an illustration, not an estimate of a typical trial.
+
+The mean increase was 6.718 over all trials and 10.915 among the 1,231 requiring
+an increase. With no additional budget constraint, increases strictly exceeded 7,
+10, 15 or 18 in 758, 558, 304 or 182 trials, respectively. These are counts above a
+reserve **relative to each trial's initial quota**, not a fixed total enrollment
+limit or the results of rerunning with a cap. The cap experiment (4,000 paths) is
+separate. The 0.4 SD results do not imply that 18 is a general recommendation.
+
+### Interpretation of the exploratory 2 SD setting
 
 > An average above 155 did not mean that every trial reached the planning target. With a
 > two-standard-deviation shift, the final number of concurrent controls plus the effective
@@ -148,8 +170,21 @@ totals. It prints bias and RMSE for comparison. To inspect only the new diagnost
 
     python3 development/pilots/check_control_shortfalls.py F01 F02
 
-The CSV readers were tested with constructed boundary cases and independently
-reconstructed inputs, not the four private exports. A mismatch should be investigated
+For the numerical summaries that support the case-mix comparison, run:
+
+    python3 tests/test_table6_precision.py
+    python3 development/pilots/table6_recruitment.py F01 F02
+    python3 development/pilots/check_table6_precision.py F01 F02
+
+The last two commands emit the [recruitment](diagnostics/table6_recruitment.csv)
+and [precision](diagnostics/table6_precision.csv) CSVs to stdout. The first checks the
+worked example and summarizes uncapped demand, overshoot and shortfall counts under H1.
+The second covers both hypotheses. Each row uses the scenario-specific true marginal
+risk difference on the probability scale; bias, SD, RMSE and SE are in percentage
+points. Coverage is for two-sided 95% Wald intervals. Monte Carlo errors describe
+simulation uncertainty. No confidential exports are needed to read the summaries.
+
+The CSV readers were tested on the original exports. A mismatch should be investigated
 before publication; retain the file hashes and report the first discrepancy rather
 than modifying the input files. These checks complement, not replace, the authors'
 [Table 6](https://github.com/Kathryn20/TSAH-EC-code/tree/12fea95e8053d01ee76401513bb4c365222e866a/docs/table6),

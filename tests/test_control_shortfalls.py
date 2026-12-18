@@ -71,6 +71,33 @@ class Check(unittest.TestCase):
         self.assertEqual(m["diff_pp"], 0)
         self.assertAlmostEqual(m["paired_mcse_pp"], 100 / 6**.5)
 
+    def test_reserves_and_thresholds(self):
+        data = example()
+        for r, extra, e, c in zip(data[::2], (7, 10, 15, 18),
+                                  (78, 78, 79, 83), (21, 20, 20, 20)):
+            r.update(n_e_op=str(e), n_cc_op=str(c), checkpoint_index=str(e+c),
+                     n_cc_final=str(40+extra), topup_count=str(extra), ess_op=str(115-extra))
+        groups, _ = audit.selected(data, {"moderate": 0}, n=4)
+        m = audit.metrics(groups[0])
+        self.assertEqual([m[f"extra_gt_{b}"] for b in (7,10,15,18)], [3,2,1,0])
+        self.assertEqual(m["any_extra_CC"], 4)
+        self.assertEqual(m["mean_extra_if_positive"], 12.5)
+        self.assertEqual((m["above_E_threshold"], m["above_CC_threshold"],
+                          m["at_both_thresholds"]), (2,1,1))
+        data[0].update(n_e_op="79", checkpoint_index="100")
+        with self.assertRaisesRegex(ValueError, "checkpoint"):
+            audit.selected(data, {"moderate": 0}, n=4)
+
+    def test_zero_demand(self):
+        for_zero = example()
+        for r in for_zero[::2]:
+            r.update(n_cc_final="40", topup_count="0", ess_op="115")
+        groups, _ = audit.selected(for_zero, {"moderate": 0}, n=4)
+        m = audit.metrics(groups[0])
+        self.assertEqual(m["any_extra_CC"], 0)
+        self.assertIsNone(m["mean_extra_if_positive"])
+        self.assertEqual(m["p90_extra_CC"], 0)
+
     def test_invalid_records(self):
         for field, bad in (("final_ec_ess", "nan"), ("final_fallback_used", "TRUE"),
                            ("rule_id", "new"), ("packet_id", "p3"), ("n_cc_op", "19"),
