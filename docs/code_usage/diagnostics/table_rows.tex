@@ -1,0 +1,72 @@
+% Numeric regression fixtures for the four supplementary tables. No manuscript text.
+\label{tab:timingaccuracy}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Below 155 (\%)} & \multicolumn{3}{c}{RMSE (points)} & \multicolumn{2}{c}{70\% vs.\ 30\%}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Shift & 30\% & 50\% & 70\% & 30\% & 50\% & 70\% & Change & MCSE\\
+\midrule
+0   & 0.425 & 0.225 & 0.150 & 5.412 & 5.412 & 5.410 & \(-0.0020\) & 0.00075\\
+0.4 & 10.100 & 8.725 & 6.875 & 5.464 & 5.467 & 5.467 & \(+0.0033\) & 0.00181\\
+1   & 8.975 & 4.025 & 1.950 & 5.452 & 5.440 & 5.435 & \(-0.0169\) & 0.00288\\
+2   & 23.450 & 21.225 & 19.000 & 5.508 & 5.519 & 5.527 & \(+0.0190\) & 0.00138\\
+\bottomrule
+\end{tabular*}
+
+\label{tab:weightbalance}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & Mean & \multicolumn{2}{c}{Max.\ SMD} & Median & Met & Max.\ SMD \(>0.10\)\\
+\cmidrule(lr){3-4}
+Shift & \(\omega_{EC}\) & Median & 90th pct. & SMD for \(X_5\) & target & among those meeting it\\
+\midrule
+0   & 0.775 & 0.025 & 0.046 & 0.011 & 3,991 & 5 (0.13\%)\\
+0.4 & 0.744 & 0.059 & 0.148 & 0.040 & 3,651 & 655 (17.94\%)\\
+1   & 0.608 & 0.108 & 0.187 & 0.088 & 3,839 & 2,150 (56.00\%)\\
+2   & 0.276 & 0.217 & 0.398 & 0.132 & 3,151 & 3,047 (96.70\%)\\
+\bottomrule
+\end{tabular*}
+
+\label{tab:stronger}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Original model} & \multicolumn{5}{c}{Stronger prognostic effect}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+ & \multicolumn{2}{c}{Hybrid} & \multicolumn{2}{c}{Hybrid} & \multicolumn{2}{c}{CC only} & Bias difference\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Shift & Bias & RMSE & Bias & RMSE & Bias & RMSE & (paired MCSE)\\
+\midrule
+\multicolumn{8}{@{}l}{\textit{No treatment effect}}\\
+0   & 0.000 & 5.456 & \(-0.002\) & 5.366 & 0.027 & 9.062 & \(-0.029\) (0.022)\\
+0.4 & \(-0.023\) & 5.523 & 0.077 & 5.447 & 0.025 & 8.784 & 0.052 (0.022)\\
+1   & 0.074 & 5.513 & 1.733 & 5.731 & 0.066 & 7.310 & 1.667 (0.019)\\
+2   & 0.067 & 5.620 & 1.338 & 5.424 & 0.026 & 5.736 & 1.312 (0.013)\\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Treatment benefit}}\\
+0   & 0.000 & 5.412 & 0.000 & 5.323 & 0.028 & 9.035 & \(-0.029\) (0.022)\\
+0.4 & \(-0.023\) & 5.467 & 0.079 & 5.328 & 0.027 & 8.708 & 0.052 (0.022)\\
+1   & 0.074 & 5.440 & 1.733 & 5.516 & 0.066 & 7.140 & 1.667 (0.019)\\
+2   & 0.067 & 5.519 & 1.338 & 5.090 & 0.026 & 5.415 & 1.312 (0.013)\\
+\bottomrule
+\end{tabular*}
+
+\label{tab:boundcheck}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrl@{}}
+\toprule
+ & & \multicolumn{2}{c}{Below 155} & \multicolumn{2}{c}{Majority to control} & Both limits\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Database & Time & Count & Upper (\%) & Count & Upper (\%) & met?\\
+\midrule
+P10 & 30\% & 100 & 31.67 & 0 & 1.53 & No\\
+    & 50\% & 70 & 23.53 & 1 & 2.08 & No\\
+    & 70\% & 64 & 21.86 & 44 & 16.18 & No\\
+\addlinespace
+P50 & 30\% & 52 & 18.48 & 0 & 1.53 & No\\
+    & 50\% & 20 & 8.95 & 6 & 4.19 & Yes\\
+    & 70\% & 14 & 7.00 & 143 & 42.91 & No\\
+\addlinespace
+P90 & 30\% & 30 & 12.04 & 0 & 1.53 & No\\
+    & 50\% & 14 & 7.00 & 0 & 1.53 & Yes\\
+    & 70\% & 14 & 7.00 & 8 & 4.93 & Yes\\
+\bottomrule
+\end{tabular*}
